@@ -1,0 +1,54 @@
+'use strict';
+// Checks the team and role rules for every group size from 1 to 80 players.
+const assert = require('assert');
+const g = require('../game');
+let checks = 0;
+for (let n = 1; n <= 80; n++) {
+  for (let rep = 0; rep < 20; rep++) {
+    const ids = Array.from({ length: n }, (_, i) => 'p' + i);
+    const teams = g.assignTeams(ids, null);
+    const flat = teams.flatMap((t) => t.members.map((m) => m.id)).sort();
+    assert.deepStrictEqual(flat, ids.slice().sort(), 'everyone is placed exactly once');
+    assert.strictEqual(teams.length, Math.max(1, Math.min(10, n, Math.round(n / 4))));
+    const sizes = teams.map((t) => t.members.length);
+    assert.ok(Math.max(...sizes) - Math.min(...sizes) <= 1, 'team sizes differ by at most one');
+    for (const t of teams) {
+      const all = t.members.flatMap((m) => m.roles);
+      for (const r of g.ROLES) assert.ok(all.includes(r), `team of ${t.members.length} covers ${r}`);
+      if (t.members.length === 4) assert.deepStrictEqual(t.members.map((m) => m.roles.join()).sort(), ['finance', 'manager', 'marketing', 'operations']);
+      if (t.members.length >= 4) assert.ok(t.members.every((m) => m.roles.length === 1));
+      assert.strictEqual(t.members.filter((m) => m.roles[0] === 'manager').length, 1, 'one Business Manager per team');
+    }
+    checks++;
+  }
+}
+// 40 players: ten teams of four
+{
+  const t = g.assignTeams(Array.from({ length: 40 }, (_, i) => 'p' + i), null);
+  assert.strictEqual(t.length, 10); assert.ok(t.every((x) => x.members.length === 4));
+}
+// randomness: the same player should not always land in the same team or role
+{
+  const seenTeam = new Set(), seenRole = new Set();
+  for (let i = 0; i < 300; i++) {
+    const t = g.assignTeams(Array.from({ length: 40 }, (_, k) => 'p' + k), null);
+    t.forEach((x) => x.members.forEach((m) => { if (m.id === 'p0') { seenTeam.add(x.id); seenRole.add(m.roles[0]); } }));
+  }
+  assert.strictEqual(seenTeam.size, 10); assert.strictEqual(seenRole.size, 4);
+}
+// host override, late arrivals and removals
+{
+  assert.strictEqual(g.teamCount(23, 10), 10); assert.strictEqual(g.teamCount(3, 10), 3); assert.strictEqual(g.teamCount(0, null), 0);
+  const t = g.assignTeams(['a', 'b', 'c', 'd', 'e', 'f', 'g'], null);         // 4 + 3
+  const small = t.find((x) => x.members.length === 3);
+  assert.ok(small.members.some((m) => m.roles.join() === 'manager,operations'));
+  const joined = g.addToSmallest(t, 'late');
+  assert.strictEqual(joined, small); assert.ok(small.members.every((m) => m.roles.length === 1));
+  assert.deepStrictEqual(small.members.find((m) => m.id === 'late').roles, ['operations']);
+  const fin = small.members.find((m) => m.roles[0] === 'finance').id;
+  g.removeFromTeams(t, fin);
+  assert.ok(small.members.find((m) => m.roles[0] === 'marketing').roles.includes('finance'));
+  const five = g.assignTeams(['a', 'b', 'c', 'd', 'e'], 1)[0];
+  assert.strictEqual(five.members.filter((m) => m.roles[0] === 'marketing').length, 2);
+}
+console.log('logic tests passed:', checks, 'random assignments checked for 1 to 80 players');

@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#060D24">
+<title>Join The Café Dilemma</title>
+<link rel="stylesheet" href="app.css">
+<style>
+html{font-size:17px}
+.phone{max-width:27rem;margin:0 auto;min-height:100vh;min-height:100dvh;padding:1rem 1.2rem 2rem;display:flex;flex-direction:column;gap:1.2rem}
+.p-brand{display:flex;align-items:center;gap:.5rem;font-weight:700}.p-brand .ic{color:var(--blue-hi);width:1.5em;height:1.5em}
+.p-brand .room{margin-left:auto;font-size:.8rem;font-weight:700;padding:.15rem .6rem;border-radius:2rem;border:1px solid var(--line);color:var(--ink2)}
+.conn{padding:.55rem .8rem;border-radius:.6rem;background:rgba(229,54,143,.16);border:1px solid rgba(229,54,143,.55);font-size:.9rem;font-weight:600}
+.view{display:grid;gap:1rem;align-content:start;flex:1}
+.view h1{font-size:2.3rem;font-weight:800;overflow-wrap:anywhere}
+.lede{font-size:1.1rem;color:var(--ink2)}
+#joinForm{display:grid;gap:.9rem;margin-top:.4rem}
+#code{text-transform:uppercase;letter-spacing:.3em;font-weight:700}
+.big{font-size:1.2rem;padding:.9rem 1.2rem;border-radius:.8rem;width:100%}
+.linkbtn{background:none;border:0;color:var(--ink3);text-decoration:underline;font-size:.9rem;padding:.6rem;justify-self:center}
+
+/* waiting room */
+#v-wait{justify-items:center;text-align:center;padding-top:1.5rem}
+.cupwait{width:8rem;height:8rem;border-radius:50%;display:grid;place-items:center;background:rgba(46,123,255,.14);border:1px solid var(--line)}
+.cupwait svg{width:4.6rem;height:4.6rem;overflow:visible}
+.cupwait .st{stroke:var(--blue-hi);stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.cupwait .steam path{animation:steam 2.8s ease-in-out infinite}.cupwait .steam path:nth-child(2){animation-delay:.7s}.cupwait .steam path:nth-child(3){animation-delay:1.4s}
+@keyframes steam{0%{opacity:0;transform:translateY(3px)}40%{opacity:1}100%{opacity:0;transform:translateY(-6px)}}
+.count{padding:.9rem 1.4rem;display:flex;align-items:baseline;gap:.6rem;font-size:1.05rem;color:var(--ink2)}
+.count b{font-size:2.4rem;font-weight:800;color:#fff;line-height:1}
+
+/* team and role */
+.teamcard{padding:1.1rem 1.3rem;display:flex;align-items:center;justify-content:space-between;border-color:var(--blue);background:linear-gradient(160deg,rgba(46,123,255,.38),rgba(16,29,71,.9))}
+.teamcard>span:first-child{font-size:1.05rem;font-weight:650;color:var(--ink2);overflow-wrap:anywhere;min-width:0}.teamcard b{display:block;color:#fff;font-size:2.4rem;font-weight:800;line-height:1.05}
+.teamcard .n{font-size:4.6rem;font-weight:800;line-height:.9;letter-spacing:-.04em}
+.rolecard{padding:1rem 1.1rem;display:grid;grid-template-columns:auto 1fr;gap:.2rem .9rem;align-items:center}
+.rolecard .ric{grid-row:span 2;width:3.2rem;height:3.2rem;border-radius:.8rem;display:grid;place-items:center;background:rgba(46,123,255,.24);color:var(--blue-hi)}.rolecard .ric .ic{width:1.9rem;height:1.9rem}
+.rolecard h2{font-size:1.3rem;font-weight:750}.rolecard p{color:var(--ink2);font-size:1rem}
+#rRoles{display:grid;gap:.6rem}
+.mates h2{font-size:1rem;font-weight:700;color:var(--ink2);margin-bottom:.45rem}
+.mates ul{display:grid;gap:.4rem}
+.mates li{display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap;padding:.55rem .8rem;border-radius:.7rem;border:1px solid var(--line);background:rgba(6,13,36,.5)}
+.mates li b{overflow-wrap:anywhere}.mates li .tags{display:flex;gap:.3rem;flex-wrap:wrap}
+.nextstep{padding:.8rem 1rem;border-left:.25rem solid var(--blue);background:rgba(46,123,255,.12);border-radius:0 .6rem .6rem 0;font-weight:600}
+#v-role.reveal .teamcard{animation:pop .6s cubic-bezier(.2,.9,.25,1.25) both}
+#v-role.reveal #rRoles,#v-role.reveal .mates,#v-role.reveal .nextstep{animation:rise .5s ease-out .35s both}
+@keyframes pop{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:none}}
+@keyframes rise{from{opacity:0;transform:translateY(.8rem)}to{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-cup" viewBox="0 0 24 24"><path d="M5 9h12v4a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5zM17 10h1.5a2 2 0 0 1 0 4H17M8 3v3M12 3v3M4 21h14"/></symbol>
+<symbol id="i-manager" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 13h18"/></symbol>
+<symbol id="i-finance" viewBox="0 0 24 24"><path d="M4 20V4M4 20h16M8 16v-4M12 16V8M16 16v-6"/></symbol>
+<symbol id="i-marketing" viewBox="0 0 24 24"><path d="M3 10v4a1 1 0 0 0 1 1h2l8 4V5L6 9H4a1 1 0 0 0-1 1zM18 9a4 4 0 0 1 0 6M7 15l1 5h2"/></symbol>
+<symbol id="i-ops" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></symbol>
+</svg>
+
+<main class="phone">
+  <header class="p-brand"><svg class="ic"><use href="#i-cup"/></svg><span>The Café Dilemma</span><span class="room" id="pRoom" hidden></span></header>
+  <p class="conn" id="conn" role="status" hidden></p>
+
+  <section class="view" id="v-join">
+    <p class="kicker">RMIT FinTech Club</p>
+    <h1>Join the game</h1>
+    <p class="lede">Should your café accept MoMo? Enter your name to take a seat on the management team.</p>
+    <form id="joinForm" novalidate>
+      <div class="fld" id="codeFld"><label for="code">Room code</label><input id="code" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ABCD"></div>
+      <div class="fld"><label for="name">Your name</label><input id="name" maxlength="24" autocomplete="given-name" placeholder="For example, Linh N."></div>
+      <p class="err" id="joinErr" role="alert" hidden></p>
+      <button class="btn primary big" id="joinBtn" type="submit">Join</button>
+    </form>
+    <p class="fine">Your name is only used to show you to the host and your teammates during this workshop.</p>
+  </section>
+
+  <section class="view" id="v-wait" hidden>
+    <div class="cupwait" aria-hidden="true"><svg viewBox="0 0 48 48"><g class="steam st"><path d="M17 12c-2-3 2-4 0-7"/><path d="M24 12c-2-3 2-4 0-7"/><path d="M31 12c-2-3 2-4 0-7"/></g><path class="st" d="M10 18h26v9a11 11 0 0 1-11 11h-4a11 11 0 0 1-11-11zM36 21h3a4 4 0 0 1 0 8h-3M8 43h30"/></svg></div>
+    <h1>You're in, <span id="wName"></span></h1>
+    <p class="lede">Waiting for the host to start the game.</p>
+    <p class="panel count num"><b id="wCount">1</b><span id="wLabel">player has joined</span></p>
+    <p class="fine">Keep this page open. Your team and your role appear here when the game starts.</p>
+    <button class="linkbtn" id="leaveBtn" type="button">Leave the game</button>
+  </section>
+
+  <section class="view" id="v-role" hidden>
+    <p class="kicker">Your seat at Campus Café</p>
+    <div class="panel teamcard"><span><span id="rName"></span>, you are on<b>Team</b></span><span class="n num" id="rTeam"></span></div>
+    <div id="rRoles"></div>
+    <p class="fine" id="rMerged" hidden>Your team is smaller than four, so you cover more than one role.</p>
+    <div class="mates"><h2>Your teammates</h2><ul id="rMates"></ul></div>
+    <p class="nextstep">Find your teammates and sit together. Round 1 begins when the host is ready.</p>
+  </section>
+
+  <section class="view" id="v-late" hidden>
+    <h1>The game has already started</h1>
+    <p class="lede">You're on the list, <span id="lName"></span>. The host will add you to a team in a moment.</p>
+    <p class="fine">Keep this page open.</p>
+    <button class="linkbtn" id="leaveBtn2" type="button">Leave the game</button>
+  </section>
+
+  <section class="view" id="v-end" hidden>
+    <h1 id="endTitle"></h1>
+    <p class="lede" id="endText"></p>
+    <button class="btn primary big" id="againBtn" type="button">Join again</button>
+  </section>
+</main>
+
+<script src="config.js"></script>
+<script src="shared.js"></script>
+<script>
+(function(){
+'use strict';
+var $=function(s){return document.querySelector(s)};
+var KEY='cafe-player-v1', ROLES=window.CAFE_ROLES, esc=window.cafeEsc;
+var roomParam=(new URLSearchParams(location.search).get('room')||'').toUpperCase().replace(/[^A-Z]/g,'').slice(0,4);
+var creds=null, pendingJoin=null, resumeTries=0, resumeT=0, lastView='', shownRole='', net;
+
+try{creds=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
+if(creds&&(!creds.room||!creds.id||!creds.token))creds=null;
+if(creds&&roomParam&&creds.room!==roomParam)creds=null;      // scanned a different room: join fresh
+function saveCreds(){try{creds?localStorage.setItem(KEY,JSON.stringify(creds)):localStorage.removeItem(KEY)}catch(e){}}
+
+function show(id){
+  ['v-join','v-wait','v-role','v-late','v-end'].forEach(function(v){$('#'+v).hidden=v!==id});
+  if(lastView!==id){lastView=id;window.scrollTo(0,0)}
+}
+function setRoomChip(code){var c=$('#pRoom');c.hidden=!code;c.textContent=code?'Room '+code:''}
+function joinError(msg){var e=$('#joinErr');e.hidden=!msg;e.textContent=msg||'';$('#joinBtn').disabled=false;$('#joinBtn').textContent='Join'}
+function showJoin(msg){
+  $('#codeFld').hidden=!!roomParam;setRoomChip(roomParam);
+  if(creds&&creds.name&&!$('#name').value)$('#name').value=creds.name;
+  show('v-join');joinError(msg||'');
+}
+function end(title,text){$('#endTitle').textContent=title;$('#endText').textContent=text;show('v-end')}
+function tag(r){var R=ROLES[r];return R?'<span class="roletag"><svg class="ic"><use href="#'+R.icon+'"/></svg>'+esc(R.short)+'</span>':''}
+
+function render(s){
+  setRoomChip(s.room);
+  if(s.phase==='lobby'){
+    $('#wName').textContent=s.you.name;$('#wCount').textContent=s.count;$('#wLabel').textContent=s.count===1?'player has joined':'players have joined';
+    shownRole='';show('v-wait');return;
+  }
+  if(s.you.late||!s.team){$('#lName').textContent=s.you.name;show('v-late');return}
+  $('#rName').textContent=s.you.name;$('#rTeam').textContent=s.team.id;
+  $('#rRoles').innerHTML=s.you.roles.map(function(r){var R=ROLES[r];return R?'<div class="panel rolecard"><div class="ric"><svg class="ic"><use href="#'+R.icon+'"/></svg></div><h2>'+esc(R.name)+'</h2><p>'+esc(R.desc)+'</p></div>':''}).join('');
+  $('#rMerged').hidden=s.you.roles.length<2;
+  var mates=s.team.members.filter(function(m){return !m.you});
+  $('#rMates').innerHTML=mates.length?mates.map(function(m){return '<li><b>'+esc(m.name)+'</b><span class="tags">'+m.roles.map(tag).join('')+'</span></li>'}).join(''):'<li>You are the only member of this team for now.</li>';
+  var sig=s.team.id+':'+s.you.roles.join(',');
+  var v=$('#v-role');if(shownRole!==sig&&lastView!=='v-role'){v.classList.remove('reveal');void v.offsetWidth;v.classList.add('reveal')}
+  shownRole=sig;show('v-role');
+}
+
+function tryResume(){if(creds&&net.isOpen())net.send({type:'resume',room:creds.room,id:creds.id,token:creds.token})}
+
+net=window.CafeNet.connect({
+  onOpen:function(){
+    if(creds)tryResume();
+    else if(pendingJoin)net.send(pendingJoin);
+  },
+  onStatus:function(st,tries){
+    var c=$('#conn');
+    if(st==='open'){if(!resumeT)c.hidden=true;return}
+    if(st==='retrying'&&tries>=2){c.hidden=false;c.textContent=tries>=4?'Still connecting. The game server may be waking up, which can take up to a minute.':'Connecting to the game…'}
+  },
+  onMessage:function(m){
+    if(m.type==='joined'){creds={room:m.room,id:m.id,token:m.token,name:m.name};pendingJoin=null;saveCreds();return}
+    if(m.type==='state'){resumeTries=0;clearTimeout(resumeT);resumeT=0;$('#conn').hidden=true;if(creds){creds.name=m.you.name;saveCreds()}render(m);return}
+    if(m.type==='removed'){
+      var name=creds&&creds.name;creds=null;saveCreds();
+      if(m.reason==='left'){if(name)$('#name').value=name;showJoin('');}
+      else end('You were removed from the game','The host took you off the player list. If that was a mistake, join again.');
+      return;
+    }
+    if(m.type==='closed'){creds=null;saveCreds();end('This game has ended','Thanks for playing The Café Dilemma.');$('#againBtn').hidden=true;return}
+    if(m.type==='error'){
+      if(creds&&!pendingJoin){
+        if(m.code==='room_not_found'&&resumeTries<40){   // the server may have restarted: wait for the host to restore the room
+          resumeTries++;$('#conn').hidden=false;$('#conn').textContent='Reconnecting to the game…';
+          clearTimeout(resumeT);resumeT=setTimeout(tryResume,3000);return;
+        }
+        clearTimeout(resumeT);resumeT=0;$('#conn').hidden=true;
+        var keep=creds.name;creds=null;saveCreds();$('#name').value=keep||'';
+        showJoin(m.code==='room_not_found'?'That game room is no longer open. Scan the new code on the big screen.':'Join the game again.');
+        return;
+      }
+      pendingJoin=null;joinError(m.message||'Could not join. Try again.');
+    }
+  }
+});
+
+$('#joinForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  var name=$('#name').value.replace(/\s+/g,' ').trim();
+  var code=roomParam||$('#code').value.toUpperCase().replace(/[^A-Z]/g,'');
+  if(code.length!==4){joinError('Enter the four-letter room code shown on the big screen.');$('#code').focus();return}
+  if(!name){joinError('Type your name first.');$('#name').focus();return}
+  joinError('');creds=null;
+  pendingJoin={type:'join',room:code,name:name};
+  $('#joinBtn').disabled=true;$('#joinBtn').textContent=net.isOpen()?'Joining…':'Connecting…';
+  net.send(pendingJoin);
+});
+function leave(){net.send({type:'leave'})}
+$('#leaveBtn').addEventListener('click',leave);$('#leaveBtn2').addEventListener('click',leave);
+$('#againBtn').addEventListener('click',function(){showJoin('')});
+
+if(creds){setRoomChip(creds.room);$('#wName').textContent=creds.name||'';$('#wLabel').textContent='Reconnecting…';$('#wCount').textContent='';show('v-wait')}
+else showJoin('');
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+/* The Café Dilemma: shared look for the host screen and the player phones.
+   Dark navy stage, one sans family, electric blue for anything you can press,
+   magenta only for the MoMo case and time warnings, green/red kept for money. */
+:root{--bg:#060D24;--bg2:#0B1638;--surface:#101D47;--raised:#182B66;--line:rgba(150,178,255,.2);--ink:#fff;--ink2:#BCC8EA;--ink3:#8A9BC9;--blue:#2E7BFF;--blue-hi:#80B1FF;--magenta:#E5368F;--magenta-hi:#FF85C4;--green:#2FD08A;--red:#FF5C6C;
+--font:"Avenir Next","Segoe UI Variable Display","Segoe UI","Helvetica Neue",system-ui,-apple-system,Roboto,Arial,sans-serif;color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html{height:100%}
+body{min-height:100%;margin:0;background:radial-gradient(70rem 42rem at 88% -12%,rgba(46,123,255,.24),transparent 62%),radial-gradient(40rem 30rem at -8% 108%,rgba(229,54,143,.12),transparent 60%),var(--bg);background-attachment:fixed;color:var(--ink);font-family:var(--font);font-size:1rem;line-height:1.45;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul,ol,figure,dl,dd{margin:0;padding:0}ul,ol{list-style:none}h1,h2,h3{text-wrap:balance;line-height:1.1;letter-spacing:-.015em}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:.16rem solid var(--blue-hi);outline-offset:.14rem}
+.num{font-variant-numeric:tabular-nums}.fine{font-size:.85rem;color:var(--ink3)}
+.ic{width:1.25em;height:1.25em;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.kicker{font-size:.95rem;font-weight:650;color:var(--blue-hi)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:.62rem 1.1rem;border-radius:.6rem;border:1px solid var(--line);background:rgba(46,123,255,.1);font-weight:600;font-size:.95rem;transition:background .15s,border-color .15s,transform .1s}
+.btn:hover{background:rgba(46,123,255,.24);border-color:var(--blue-hi)}.btn:active{transform:translateY(1px)}
+.btn.primary{background:var(--blue);border-color:var(--blue)}.btn.primary:hover{background:#4A8DFF}
+.btn.danger{border-color:rgba(255,92,108,.6);color:#FFB3BB;background:rgba(255,92,108,.08)}
+.btn:disabled{opacity:.42;cursor:not-allowed}
+.panel{background:linear-gradient(180deg,rgba(24,43,102,.72),rgba(16,29,71,.72));border:1px solid var(--line);border-radius:1rem}
+.fld{display:grid;gap:.35rem}.fld label{font-size:.9rem;font-weight:650;color:var(--ink2)}
+.fld input{width:100%;padding:.8rem .9rem;border-radius:.7rem;border:1px solid var(--line);background:rgba(6,13,36,.6);font-size:1.15rem}
+.fld input:focus{border-color:var(--blue-hi);outline:none;box-shadow:0 0 0 .18rem rgba(46,123,255,.4)}
+.err{color:#FFB3BB;font-weight:600;font-size:.95rem}
+.roletag{display:inline-flex;align-items:center;gap:.3rem;padding:.12rem .5rem;border-radius:2rem;background:rgba(46,123,255,.2);border:1px solid rgba(128,177,255,.4);font-size:.78rem;font-weight:650;white-space:nowrap;color:#DCE8FF}
+.roletag .ic{width:1em;height:1em}
+dialog{border:1px solid var(--line);border-radius:1rem;background:#0D1A3D;color:#fff;padding:1.4rem 1.5rem;max-width:min(34rem,92vw)}
+dialog::backdrop{background:rgba(3,7,20,.72)}
+dialog h2{font-size:1.4rem;margin-bottom:.6rem}dialog p{color:var(--ink2);margin-bottom:.6rem}
+dialog .acts{display:flex;justify-content:flex-end;gap:.5rem;margin-top:1rem;flex-wrap:wrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
