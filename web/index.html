@@ -8,16 +8,16 @@
 <link rel="stylesheet" href="app.css">
 <style>
 html{font-size:17px}
-.phone{max-width:27rem;margin:0 auto;min-height:100vh;min-height:100dvh;padding:1rem 1.2rem 2rem;display:flex;flex-direction:column;gap:1.2rem}
+.phone{max-width:27rem;margin:0 auto;min-height:100vh;min-height:100dvh;padding:1rem 1.2rem 2rem;display:flex;flex-direction:column;gap:1.1rem}
 .p-brand{display:flex;align-items:center;gap:.5rem;font-weight:700}.p-brand .ic{color:var(--blue-hi);width:1.5em;height:1.5em}
 .p-brand .room{margin-left:auto;font-size:.8rem;font-weight:700;padding:.15rem .6rem;border-radius:2rem;border:1px solid var(--line);color:var(--ink2)}
 .conn{padding:.55rem .8rem;border-radius:.6rem;background:rgba(229,54,143,.16);border:1px solid rgba(229,54,143,.55);font-size:.9rem;font-weight:600}
 .view{display:grid;gap:1rem;align-content:start;flex:1}
-.view h1{font-size:2.3rem;font-weight:800;overflow-wrap:anywhere}
-.lede{font-size:1.1rem;color:var(--ink2)}
+.view h1{font-size:2.1rem;font-weight:800;overflow-wrap:anywhere}
+.lede{font-size:1.08rem;color:var(--ink2)}
 #joinForm{display:grid;gap:.9rem;margin-top:.4rem}
 #code{text-transform:uppercase;letter-spacing:.3em;font-weight:700}
-.big{font-size:1.2rem;padding:.9rem 1.2rem;border-radius:.8rem;width:100%}
+.big{font-size:1.15rem;padding:.9rem 1.2rem;border-radius:.8rem;width:100%}
 .linkbtn{background:none;border:0;color:var(--ink3);text-decoration:underline;font-size:.9rem;padding:.6rem;justify-self:center}
 
 /* waiting room */
@@ -47,6 +47,38 @@ html{font-size:17px}
 #v-role.reveal #rRoles,#v-role.reveal .mates,#v-role.reveal .nextstep{animation:rise .5s ease-out .35s both}
 @keyframes pop{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:none}}
 @keyframes rise{from{opacity:0;transform:translateY(.8rem)}to{opacity:1;transform:none}}
+
+/* seat bar: team, role and countdown, pinned while the game runs */
+.seat{position:sticky;top:0;z-index:5;margin:0 -1.2rem;padding:.55rem 1.2rem;display:flex;align-items:center;gap:.4rem;flex-wrap:wrap;background:rgba(6,13,36,.94);border-bottom:1px solid var(--line)}
+.seat .tm{font-weight:800;font-size:.95rem;padding:.14rem .6rem;border-radius:2rem;background:var(--blue);white-space:nowrap}
+.seat .clock{margin-left:auto;font-size:1.5rem;font-weight:800;line-height:1}.seat .clock.low,.seat .clock.over{color:var(--magenta-hi)}
+.seat .clock.over{font-size:1rem}
+
+/* briefing */
+.story{display:grid;gap:.65rem;font-size:1.05rem;color:var(--ink2)}.story strong{color:#fff}
+.offer{padding:1rem 1.1rem;border-color:rgba(229,54,143,.65);background:linear-gradient(165deg,rgba(229,54,143,.2),rgba(16,29,71,.9) 50%)}
+.offer h2{font-size:1.25rem;font-weight:750}.offer h3{margin:.7rem 0 .3rem;font-size:.85rem;color:var(--magenta-hi);font-weight:650}
+.offer ul{display:grid;gap:.25rem;font-size:1rem}.offer li::before{content:"✓";color:var(--magenta-hi);font-weight:800;margin-right:.5rem}
+.offer .cost{display:flex;align-items:baseline;gap:.7rem}.offer .cost b{font-size:2rem;font-weight:800;line-height:1}.offer .cost span{color:var(--ink2);font-size:.95rem}
+.figs{padding:.9rem 1rem}.figs h2{font-size:1rem;font-weight:700;margin-bottom:.4rem}.figs h2+dl{margin-bottom:.7rem}
+.figs dl{display:grid;grid-template-columns:1fr auto;gap:.3rem .8rem;font-size:.95rem}.figs dt{color:var(--ink2)}.figs dd{font-weight:700;text-align:right;white-space:nowrap}
+.assume{display:grid;gap:.25rem;font-size:.88rem;color:var(--ink2);padding-left:1.1rem;list-style:disc}
+details.figs summary{font-weight:700;cursor:pointer}details.figs[open] summary{margin-bottom:.6rem}
+
+/* round 1 */
+.opts{display:grid;gap:.6rem}
+.optb{display:grid;grid-template-columns:auto 1fr;gap:.15rem .85rem;align-items:center;text-align:left;width:100%;padding:.85rem 1rem;border-radius:.9rem;border:1px solid var(--line);background:linear-gradient(180deg,rgba(24,43,102,.8),rgba(16,29,71,.8))}
+.optb .l{grid-row:span 3;align-self:start;width:2.9rem;height:2.9rem;border-radius:.75rem;display:grid;place-items:center;font-size:1.7rem;font-weight:800;background:rgba(46,123,255,.22);color:var(--blue-hi)}
+.optb .t{font-size:1.25rem;font-weight:800}.optb .d{color:var(--ink2);font-size:.95rem;line-height:1.3}
+.optb .who{display:flex;flex-wrap:wrap;gap:.25rem;margin-top:.25rem}.optb .who span{font-size:.75rem;font-weight:700;padding:.08rem .5rem;border-radius:2rem;background:rgba(128,177,255,.25);border:1px solid rgba(128,177,255,.5)}.optb .who span.me{background:var(--blue);border-color:var(--blue)}
+.optb[aria-pressed="true"]{border-color:var(--blue);background:linear-gradient(180deg,rgba(46,123,255,.36),rgba(16,29,71,.85))}.optb[aria-pressed="true"] .l{background:var(--blue);color:#fff}
+.optb:disabled{cursor:default;opacity:.55}.optb.final{opacity:1;border-color:#fff;border-width:2px}
+.lockedbox{padding:1rem 1.1rem;border-color:#fff;border-width:2px;background:linear-gradient(160deg,rgba(46,123,255,.4),rgba(16,29,71,.9));display:grid;gap:.2rem}
+.lockedbox span{font-size:.9rem;font-weight:650;color:var(--ink2)}.lockedbox b{font-size:1.7rem;font-weight:800;line-height:1.1}
+.mgrnote{font-size:.95rem;color:var(--ink2);text-align:center}
+.steps{display:grid;gap:.4rem;counter-reset:s;font-size:.95rem;color:var(--ink2)}
+.steps li{counter-increment:s;display:grid;grid-template-columns:1.6rem 1fr;gap:.5rem;line-height:1.3}
+.steps li::before{content:counter(s);width:1.45rem;height:1.45rem;border-radius:50%;background:rgba(46,123,255,.3);color:#fff;font-size:.78rem;font-weight:700;display:grid;place-items:center}
 </style>
 </head>
 <body>
@@ -61,6 +93,7 @@ html{font-size:17px}
 <main class="phone">
   <header class="p-brand"><svg class="ic"><use href="#i-cup"/></svg><span>The Café Dilemma</span><span class="room" id="pRoom" hidden></span></header>
   <p class="conn" id="conn" role="status" hidden></p>
+  <div class="seat" id="seat" hidden><span class="tm num" id="seatTeam"></span><span id="seatRoles" style="display:flex;gap:.3rem;flex-wrap:wrap"></span><span class="clock num" id="seatClock" hidden></span></div>
 
   <section class="view" id="v-join">
     <p class="kicker">RMIT FinTech Club</p>
@@ -90,7 +123,54 @@ html{font-size:17px}
     <div id="rRoles"></div>
     <p class="fine" id="rMerged" hidden>Your team is smaller than four, so you cover more than one role.</p>
     <div class="mates"><h2>Your teammates</h2><ul id="rMates"></ul></div>
-    <p class="nextstep">Find your teammates and sit together. Round 1 begins when the host is ready.</p>
+    <p class="nextstep">Find your teammates and sit together. The case briefing begins when the host is ready.</p>
+  </section>
+
+  <section class="view" id="v-brief" hidden>
+    <p class="kicker">Case briefing</p>
+    <h1>Should Campus Café accept MoMo?</h1>
+    <div class="story">
+      <p>Welcome to <strong>Campus Café</strong>, a coffee shop located near a university. The café has a stable customer base and currently accepts cash and bank QR transfers, both with no transaction fee in this simulation.</p>
+      <p>One day, the management team receives a partnership proposal from MoMo.</p>
+      <p>In exchange, Campus Café must pay a <strong>transaction fee of 1%</strong> on every order paid through MoMo.</p>
+      <p><strong>Your mission is to decide whether the potential benefits justify the additional costs.</strong></p>
+    </div>
+    <div class="panel offer">
+      <h2>MoMo Partnership Offer</h2>
+      <h3>Benefits</h3>
+      <ul><li>Payment convenience</li><li>Transaction management</li><li>Customer exposure</li><li>Potential marketing opportunities</li></ul>
+      <h3>Cost</h3>
+      <p class="cost"><b class="num">1%</b><span>transaction fee on every order paid through MoMo</span></p>
+      <p class="fine" style="margin-top:.6rem">This offer and its fee are hypothetical. They are not MoMo's actual pricing.</p>
+    </div>
+    <div class="panel figs"><h2>Campus Café today</h2><dl class="num" data-figs="today"></dl><h2>If MoMo is accepted</h2><dl class="num" data-figs="momo"></dl></div>
+    <ul class="assume" data-figs="assume"></ul>
+    <p class="nextstep">Read the case with your role in mind. Round 1 starts when the host is ready.</p>
+  </section>
+
+  <section class="view" id="v-r1" hidden>
+    <p class="kicker">Round 1</p>
+    <h1>Initial decision</h1>
+    <p class="lede" id="r1Lede">What should Campus Café do? Tap the option you recommend, then discuss it with your team.</p>
+    <div class="panel lockedbox" id="r1Locked" hidden><span>Team decision locked in</span><b id="r1LockedWhat"></b><span id="r1LockedBy"></span></div>
+    <div class="opts" id="r1Opts"></div>
+    <button class="btn primary big" id="lockBtn" type="button" hidden></button>
+    <button class="btn big" id="unlockBtn" type="button" hidden>Change the team decision</button>
+    <p class="mgrnote" id="r1Note"></p>
+    <ol class="steps">
+      <li>Discuss the proposal according to your management role.</li>
+      <li>Consider potential benefits, costs and risks.</li>
+      <li>Select one initial decision.</li>
+      <li>Record your decision on the team worksheet.</li>
+    </ol>
+    <details class="panel figs"><summary>Case data</summary><h2>Campus Café today</h2><dl class="num" data-figs="today"></dl><h2>If MoMo is accepted</h2><dl class="num" data-figs="momo"></dl></details>
+  </section>
+
+  <section class="view" id="v-done" hidden>
+    <p class="kicker">Round 1 is closed</p>
+    <h1>Your team's initial decision</h1>
+    <div class="panel lockedbox"><span id="dTeam"></span><b id="dWhat"></b><span id="dDesc"></span></div>
+    <p class="nextstep">Stay on this page. New market information is on its way.</p>
   </section>
 
   <section class="view" id="v-late" hidden>
@@ -113,36 +193,44 @@ html{font-size:17px}
 (function(){
 'use strict';
 var $=function(s){return document.querySelector(s)};
-var KEY='cafe-player-v1', ROLES=window.CAFE_ROLES, esc=window.cafeEsc;
+var KEY='cafe-player-v1', ROLES=window.CAFE_ROLES, OPT=window.CAFE_OPTIONS, FIG=window.CAFE_FIGURES, Clock=window.CafeClock, esc=window.cafeEsc;
+var VIEWS=['v-join','v-wait','v-role','v-brief','v-r1','v-done','v-late','v-end'];
 var roomParam=(new URLSearchParams(location.search).get('room')||'').toUpperCase().replace(/[^A-Z]/g,'').slice(0,4);
-var creds=null, pendingJoin=null, resumeTries=0, resumeT=0, lastView='', shownRole='', net;
+var creds=null, pendingJoin=null, resumeTries=0, resumeT=0, lastView='', shownRole='', last=null, net;
 
 try{creds=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
 if(creds&&(!creds.room||!creds.id||!creds.token))creds=null;
 if(creds&&roomParam&&creds.room!==roomParam)creds=null;      // scanned a different room: join fresh
 function saveCreds(){try{creds?localStorage.setItem(KEY,JSON.stringify(creds)):localStorage.removeItem(KEY)}catch(e){}}
 
+// static case data
+document.querySelectorAll('[data-figs]').forEach(function(el){var k=el.getAttribute('data-figs');
+  el.innerHTML=k==='assume'?FIG.assume.map(function(a){return '<li>'+esc(a)+'</li>'}).join(''):FIG[k].map(function(r){return '<dt>'+esc(r[0])+'</dt><dd>'+esc(r[1])+'</dd>'}).join('')});
+
 function show(id){
-  ['v-join','v-wait','v-role','v-late','v-end'].forEach(function(v){$('#'+v).hidden=v!==id});
+  VIEWS.forEach(function(v){$('#'+v).hidden=v!==id});
   if(lastView!==id){lastView=id;window.scrollTo(0,0)}
 }
 function setRoomChip(code){var c=$('#pRoom');c.hidden=!code;c.textContent=code?'Room '+code:''}
 function joinError(msg){var e=$('#joinErr');e.hidden=!msg;e.textContent=msg||'';$('#joinBtn').disabled=false;$('#joinBtn').textContent='Join'}
 function showJoin(msg){
-  $('#codeFld').hidden=!!roomParam;setRoomChip(roomParam);
+  $('#codeFld').hidden=!!roomParam;setRoomChip(roomParam);$('#seat').hidden=true;last=null;
   if(creds&&creds.name&&!$('#name').value)$('#name').value=creds.name;
   show('v-join');joinError(msg||'');
 }
-function end(title,text){$('#endTitle').textContent=title;$('#endText').textContent=text;show('v-end')}
+function end(title,text){$('#seat').hidden=true;last=null;$('#endTitle').textContent=title;$('#endText').textContent=text;show('v-end')}
 function tag(r){var R=ROLES[r];return R?'<span class="roletag"><svg class="ic"><use href="#'+R.icon+'"/></svg>'+esc(R.short)+'</span>':''}
 
-function render(s){
-  setRoomChip(s.room);
-  if(s.phase==='lobby'){
-    $('#wName').textContent=s.you.name;$('#wCount').textContent=s.count;$('#wLabel').textContent=s.count===1?'player has joined':'players have joined';
-    shownRole='';show('v-wait');return;
-  }
-  if(s.you.late||!s.team){$('#lName').textContent=s.you.name;show('v-late');return}
+function paintClock(){
+  var c=$('#seatClock');
+  if(!last||!last.timer||$('#seat').hidden){c.hidden=true;return}
+  var t=last.timer,l=Clock.left(t),started=t.running||l<t.dur;
+  c.hidden=!started;if(!started)return;
+  var over=l<=0;c.textContent=over?"Time's up":Clock.text(l);
+  c.classList.toggle('over',over);c.classList.toggle('low',!over&&l<=10000&&t.running);
+}
+
+function renderRole(s){
   $('#rName').textContent=s.you.name;$('#rTeam').textContent=s.team.id;
   $('#rRoles').innerHTML=s.you.roles.map(function(r){var R=ROLES[r];return R?'<div class="panel rolecard"><div class="ric"><svg class="ic"><use href="#'+R.icon+'"/></svg></div><h2>'+esc(R.name)+'</h2><p>'+esc(R.desc)+'</p></div>':''}).join('');
   $('#rMerged').hidden=s.you.roles.length<2;
@@ -151,6 +239,47 @@ function render(s){
   var sig=s.team.id+':'+s.you.roles.join(',');
   var v=$('#v-role');if(shownRole!==sig&&lastView!=='v-role'){v.classList.remove('reveal');void v.offsetWidth;v.classList.add('reveal')}
   shownRole=sig;show('v-role');
+}
+function renderR1(s){
+  var r=s.r1||{choice:null,mine:null,canLock:false,votes:[],managerName:'',lockedBy:''},locked=!!r.choice;
+  $('#r1Opts').innerHTML=['A','B','C'].map(function(k){
+    var who=r.votes.filter(function(v){return v.pick===k}).map(function(v){return '<span class="'+(v.you?'me':'')+'">'+(v.you?'You':esc(v.name))+'</span>'}).join('');
+    return '<button class="optb'+(locked&&r.choice===k?' final':'')+'" type="button" data-pick="'+k+'" aria-pressed="'+((locked?r.choice:r.mine)===k?'true':'false')+'"'+(locked?' disabled':'')+'><span class="l">'+k+'</span><span class="t">'+esc(OPT[k].title)+'</span><span class="d">'+esc(OPT[k].desc)+'</span><span class="who">'+who+'</span></button>'}).join('');
+  $('#r1Locked').hidden=!locked;
+  if(locked){$('#r1LockedWhat').textContent='Option '+r.choice+': '+OPT[r.choice].title;$('#r1LockedBy').textContent='Locked in by '+(r.lockedBy||'your Business Manager')+'.'}
+  $('#r1Lede').textContent=locked?'Your team has committed. Note the decision on your team worksheet.':'What should Campus Café do? Tap the option you recommend, then discuss it with your team.';
+  var lb=$('#lockBtn'),ub=$('#unlockBtn'),note=$('#r1Note');
+  lb.hidden=!(r.canLock&&!locked);ub.hidden=!(r.canLock&&locked);
+  if(r.canLock&&!locked){lb.disabled=!r.mine;lb.textContent=r.mine?'Lock in '+r.mine+': '+OPT[r.mine].title+' for the team':'Tap an option to lock in';
+    note.textContent='You are the Business Manager. Hear your team out, then lock in one decision.'}
+  else if(r.canLock)note.textContent='You can change it until the host closes Round 1.';
+  else if(!locked)note.textContent=r.managerName?'Only your Business Manager, '+r.managerName+', can lock in the team decision.':'Your Business Manager locks in the team decision.';
+  else note.textContent='';
+  show('v-r1');
+}
+function renderDone(s){
+  var c=s.r1&&s.r1.choice;
+  $('#dTeam').textContent='Team '+s.team.id;
+  $('#dWhat').textContent=c?'Option '+c+': '+OPT[c].title:'No decision locked in';
+  $('#dDesc').textContent=c?OPT[c].desc:'Your team did not lock in a decision before the round closed.';
+  show('v-done');
+}
+function render(s){
+  last=s;Clock.sync(s.now);setRoomChip(s.room);
+  if(s.phase==='lobby'){
+    $('#seat').hidden=true;
+    $('#wName').textContent=s.you.name;$('#wCount').textContent=s.count;$('#wLabel').textContent=s.count===1?'player has joined':'players have joined';
+    shownRole='';show('v-wait');return;
+  }
+  if(s.you.late||!s.team){$('#seat').hidden=true;$('#lName').textContent=s.you.name;show('v-late');return}
+  var stage=s.stage||'roles';
+  $('#seat').hidden=stage==='roles';
+  $('#seatTeam').textContent='Team '+s.team.id;$('#seatRoles').innerHTML=s.you.roles.map(tag).join('');
+  if(stage==='brief')show('v-brief');
+  else if(stage==='r1')renderR1(s);
+  else if(stage==='r1done')renderDone(s);
+  else renderRole(s);
+  paintClock();
 }
 
 function tryResume(){if(creds&&net.isOpen())net.send({type:'resume',room:creds.room,id:creds.id,token:creds.token})}
@@ -176,6 +305,7 @@ net=window.CafeNet.connect({
     }
     if(m.type==='closed'){creds=null;saveCreds();end('This game has ended','Thanks for playing The Café Dilemma.');$('#againBtn').hidden=true;return}
     if(m.type==='error'){
+      if(m.code==='not_manager'||m.code==='round_closed')return;
       if(creds&&!pendingJoin){
         if(m.code==='room_not_found'&&resumeTries<40){   // the server may have restarted: wait for the host to restore the room
           resumeTries++;$('#conn').hidden=false;$('#conn').textContent='Reconnecting to the game…';
@@ -205,6 +335,13 @@ $('#joinForm').addEventListener('submit',function(e){
 function leave(){net.send({type:'leave'})}
 $('#leaveBtn').addEventListener('click',leave);$('#leaveBtn2').addEventListener('click',leave);
 $('#againBtn').addEventListener('click',function(){showJoin('')});
+$('#r1Opts').addEventListener('click',function(e){
+  var b=e.target.closest('[data-pick]');if(!b||b.disabled||!last||!last.r1)return;
+  var k=b.dataset.pick;net.send({type:'r1:vote',pick:last.r1.mine===k?null:k});
+});
+$('#lockBtn').addEventListener('click',function(){if(last&&last.r1&&last.r1.mine)net.send({type:'r1:lock',choice:last.r1.mine})});
+$('#unlockBtn').addEventListener('click',function(){net.send({type:'r1:lock',choice:null})});
+setInterval(paintClock,250);
 
 if(creds){setRoomChip(creds.room);$('#wName').textContent=creds.name||'';$('#wLabel').textContent='Reconnecting…';$('#wCount').textContent='';show('v-wait')}
 else showJoin('');

@@ -29,6 +29,29 @@ const CODE_LETTERS = 'ABCDEFGHJKLMNPQRSTUVWXYZ';   // no I or O, they look like 
 
 const rooms = new Map();
 
+// The game after Start moves through these stages. Each timed stage has its own countdown.
+const STAGES = ['roles', 'brief', 'r1', 'r1done'];
+const TIMER_SEC = { brief: 180, r1: 240 };
+const CHOICES = ['A', 'B', 'C'];
+
+function freshTimers() {
+  const t = {};
+  Object.keys(TIMER_SEC).forEach((k) => { t[k] = { dur: TIMER_SEC[k] * 1000, left: TIMER_SEC[k] * 1000, endsAt: 0, running: false }; });
+  return t;
+}
+function timerLeft(t) { return t.running ? Math.max(0, t.endsAt - Date.now()) : t.left; }
+function timerView(t) {
+  const left = timerLeft(t);
+  return { dur: t.dur, left, endsAt: t.endsAt, running: t.running && left > 0 };
+}
+function timerStart(t) { let left = timerLeft(t); if (left <= 0) left = t.dur; t.left = left; t.endsAt = Date.now() + left; t.running = true; }
+function timerPause(t) { t.left = timerLeft(t); t.running = false; }
+function timerReset(t) { t.left = t.dur; t.running = false; t.endsAt = 0; }
+function freshR1() { return { choice: null, by: null, votes: {} }; }
+function ensureRound(room) { room.teams.forEach((t) => { if (!t.r1) t.r1 = freshR1(); }); }
+function teamOf(room, p) { return room.teams.find((t) => t.id === p.team) || null; }
+function managerOf(team) { return team.members.find((m) => m.roles.includes('manager')) || null; }
+
 /* ---------- helpers ---------- */
 function send(ws, obj) {
   if (ws.readyState === 1) ws.send(JSON.stringify(obj));
@@ -75,7 +98,7 @@ function lanAddresses() {
 
 /* ---------- room model ---------- */
 function makeRoom(code, hostKey) {
-  const room = { code, hostKey, phase: 'lobby', players: new Map(), teams: [], teamTarget: null, hosts: new Set(), touched: Date.now() };
+  const room = { code, hostKey, phase: 'lobby', stage: 'roles', timers: freshTimers(), players: new Map(), teams: [], teamTarget: null, hosts: new Set(), touched: Date.now() };
   rooms.set(code, room);
   return room;
 }
@@ -91,16 +114,27 @@ function syncTeams(room) {
 }
 function hostView(room) {
   return {
-    type: 'host:state', room: room.code, phase: room.phase, teamTarget: room.teamTarget, maxPlayers: MAX_PLAYERS,
+    type: 'host:state', room: room.code, phase: room.phase, stage: room.stage, now: Date.now(), teamTarget: room.teamTarget, maxPlayers: MAX_PLAYERS,
+    timers: { brief: timerView(room.timers.brief), r1: timerView(room.timers.r1) },
     players: Array.from(room.players.values()).map((p) => ({ id: p.id, name: p.name, connected: p.sockets.size > 0, team: p.team, roles: p.roles, late: p.late })),
-    teams: room.teams.map((t) => ({ id: t.id, members: t.members.map((m) => ({ id: m.id, roles: m.roles })) })),
+    teams: room.teams.map((t) => ({ id: t.id, members: t.members.map((m) => ({ id: m.id, roles: m.roles })), r1: t.r1 ? { choice: t.r1.choice, by: t.r1.by, votes: Object.assign({}, t.r1.votes) } : freshR1() })),
     lan: lanAddresses(), port: PORT,
   };
 }
 function playerView(room, p) {
   const team = room.teams.find((t) => t.id === p.team);
+  const timer = room.timers[room.stage] ? timerView(room.timers[room.stage]) : null;
+  let r1 = null;
+  if (team && team.r1) {
+    const mgr = managerOf(team), mgrP = mgr ? room.players.get(mgr.id) : null, byP = team.r1.by ? room.players.get(team.r1.by) : null;
+    r1 = {
+      choice: team.r1.choice, mine: team.r1.votes[p.id] || null, canLock: !!mgr && mgr.id === p.id,
+      managerName: mgrP ? mgrP.name : '', lockedBy: team.r1.choice ? (byP ? byP.name : 'the host') : '',
+      votes: team.members.filter((m) => team.r1.votes[m.id]).map((m) => { const q = room.players.get(m.id); return { name: q ? q.name : '', pick: team.r1.votes[m.id], you: m.id === p.id }; }),
+    };
+  }
   return {
-    type: 'state', room: room.code, phase: room.phase, count: room.players.size,
+    type: 'state', room: room.code, phase: room.phase, stage: room.stage, now: Date.now(), timer, r1, count: room.players.size,
     you: { id: p.id, name: p.name, team: p.team, roles: p.roles, late: p.late },
     team: team ? {
       id: team.id,
@@ -125,7 +159,11 @@ function dropPlayer(room, p, reason) {
   p.sockets.forEach((ws) => { send(ws, { type: 'removed', reason }); ws.player = null; ws.room = null; });
   p.sockets.clear();
   room.players.delete(p.id);
-  if (room.phase !== 'lobby') { game.removeFromTeams(room.teams, p.id); syncTeams(room); }
+  if (room.phase !== 'lobby') {
+    const team = game.removeFromTeams(room.teams, p.id);
+    if (team && team.r1) delete team.r1.votes[p.id];
+    syncTeams(room);
+  }
 }
 
 /* ---------- restoring a room after a server restart ---------- */
@@ -146,7 +184,12 @@ function validSnapshot(s) {
       if (!m || !ids.has(m.id) || !Array.isArray(m.roles) || !m.roles.length || m.roles.length > 4) return false;
       if (!m.roles.every((r) => game.ROLES.includes(r))) return false;
     }
+    if (t.r1 != null) {
+      if (typeof t.r1 !== 'object' || (t.r1.choice != null && !CHOICES.includes(t.r1.choice))) return false;
+      if (t.r1.votes != null && (typeof t.r1.votes !== 'object' || !Object.keys(t.r1.votes).every((k) => ids.has(k) && CHOICES.includes(t.r1.votes[k])))) return false;
+    }
   }
+  if (s.stage != null && !STAGES.includes(s.stage)) return false;
   return true;
 }
 function restoreRoom(s) {
@@ -158,7 +201,20 @@ function restoreRoom(s) {
     q.late = !!p.late && s.phase === 'started';
     room.players.set(q.id, q);
   });
-  room.teams = s.phase === 'started' ? s.teams.map((t) => ({ id: t.id, members: t.members.map((m) => ({ id: m.id, roles: m.roles.slice() })) })) : [];
+  room.teams = s.phase === 'started' ? s.teams.map((t) => ({
+    id: t.id, members: t.members.map((m) => ({ id: m.id, roles: m.roles.slice() })),
+    r1: t.r1 ? { choice: t.r1.choice || null, by: typeof t.r1.by === 'string' && room.players.has(t.r1.by) ? t.r1.by : null, votes: Object.assign({}, t.r1.votes || {}) } : freshR1(),
+  })) : [];
+  room.stage = s.phase === 'started' && s.stage ? s.stage : 'roles';
+  if (s.timers && typeof s.timers === 'object') {
+    Object.keys(TIMER_SEC).forEach((k) => {
+      const v = s.timers[k], t = room.timers[k];
+      if (!v || typeof v !== 'object') return;
+      const left = Number(v.left), endsAt = Number(v.endsAt);
+      if (Number.isFinite(left)) t.left = Math.max(0, Math.min(t.dur, left));
+      if (v.running === true && Number.isFinite(endsAt) && endsAt > Date.now() && endsAt - Date.now() <= t.dur) { t.endsAt = endsAt; t.running = true; }
+    });
+  }
   syncTeams(room);
   return room;
 }
@@ -214,13 +270,14 @@ const handlers = {
     const room = hostRoom(ws); if (!room || room.phase !== 'lobby') return;
     if (!room.players.size) return fail(ws, 'no_players', 'Nobody has joined yet.');
     room.teams = game.assignTeams(Array.from(room.players.keys()), room.teamTarget);
-    room.phase = 'started';
+    room.phase = 'started'; room.stage = 'roles'; room.timers = freshTimers();
+    ensureRound(room);
     syncTeams(room);
     broadcast(room);
   },
   'host:lobby'(ws) {
     const room = hostRoom(ws); if (!room) return;
-    room.phase = 'lobby'; room.teams = [];
+    room.phase = 'lobby'; room.teams = []; room.stage = 'roles'; room.timers = freshTimers();
     room.players.forEach((p) => { p.late = false; });
     syncTeams(room);
     broadcast(room);
@@ -230,7 +287,34 @@ const handlers = {
     room.players.forEach((p) => {
       if (p.late && game.addToSmallest(room.teams, p.id)) p.late = false;
     });
+    ensureRound(room);
     syncTeams(room);
+    broadcast(room);
+  },
+  // Move the whole game to another stage. The host can go forwards or backwards at any time.
+  'host:stage'(ws, m) {
+    const room = hostRoom(ws); if (!room || room.phase !== 'started' || !STAGES.includes(m.stage) || m.stage === room.stage) return;
+    const from = room.stage;
+    if (room.timers[from]) timerPause(room.timers[from]);
+    room.stage = m.stage;
+    ensureRound(room);
+    // Opening Round 1 for the first time starts its countdown straight away.
+    if (m.stage === 'r1' && from !== 'r1done') { const t = room.timers.r1; if (!t.running && t.left === t.dur) timerStart(t); }
+    broadcast(room);
+  },
+  'host:timer'(ws, m) {
+    const room = hostRoom(ws); if (!room || room.phase !== 'started') return;
+    const t = room.timers[room.stage]; if (!t) return;
+    if (m.action === 'start') timerStart(t); else if (m.action === 'pause') timerPause(t); else if (m.action === 'reset') timerReset(t); else return;
+    broadcast(room);
+  },
+  // The host records (or clears) a team's Round 1 decision, for example when a Business Manager's phone is offline.
+  'host:r1'(ws, m) {
+    const room = hostRoom(ws); if (!room || room.phase !== 'started') return;
+    const team = room.teams.find((t) => t.id === m.team); if (!team) return;
+    if (m.choice !== null && !CHOICES.includes(m.choice)) return;
+    ensureRound(room);
+    team.r1.choice = m.choice; team.r1.by = null;
     broadcast(room);
   },
   'host:remove'(ws, m) {
@@ -274,6 +358,24 @@ const handlers = {
     if (!p) return fail(ws, 'not_in_room', 'You are no longer in this game. Join again.');
     if (ws.player && ws.player !== p) ws.player.sockets.delete(ws);
     p.sockets.add(ws); ws.role = 'player'; ws.room = room; ws.player = p;
+    broadcast(room);
+  },
+  // Round 1: every member can recommend an option; only the Business Manager locks in the team decision.
+  'r1:vote'(ws, m) {
+    const room = ws.room, p = ws.player; if (!room || !p || room.phase !== 'started' || room.stage !== 'r1') return;
+    const team = teamOf(room, p); if (!team || !team.r1 || team.r1.choice) return;
+    if (m.pick === null) delete team.r1.votes[p.id]; else if (CHOICES.includes(m.pick)) team.r1.votes[p.id] = m.pick; else return;
+    broadcast(room);
+  },
+  'r1:lock'(ws, m) {
+    const room = ws.room, p = ws.player; if (!room || !p || room.phase !== 'started') return;
+    if (room.stage !== 'r1') return fail(ws, 'round_closed', 'Round 1 is closed.');
+    const team = teamOf(room, p); if (!team || !team.r1) return;
+    const mgr = managerOf(team);
+    if (!mgr || mgr.id !== p.id) return fail(ws, 'not_manager', 'Only the Business Manager can lock in the team decision.');
+    if (m.choice === null) { team.r1.choice = null; team.r1.by = null; }
+    else if (CHOICES.includes(m.choice)) { team.r1.choice = m.choice; team.r1.by = p.id; team.r1.votes[p.id] = m.choice; }
+    else return;
     broadcast(room);
   },
   leave(ws) {

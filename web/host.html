@@ -66,6 +66,55 @@ h1{font-size:2.4rem;font-weight:800}h2{font-size:1.5rem;font-weight:750}
 .trow b{font-size:.92rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.trow .tags{display:flex;flex-direction:column;align-items:flex-end;gap:.15rem}.trow .roletag{font-size:.72rem;padding:.08rem .45rem}
 .trow.off b{opacity:.5}.trow.off b::after{content:" (offline)";font-weight:500;font-size:.75rem}
 .tcard .none{color:var(--ink3);font-size:.9rem}
+/* stage stepper and countdown in the top bar */
+.steps-nav{display:flex;gap:.3rem;margin-left:.4rem}
+.steps-nav button{display:flex;align-items:center;gap:.4rem;padding:.3rem .7rem;border-radius:.55rem;border:1px solid transparent;background:rgba(150,178,255,.07);color:var(--ink3);font-size:.82rem;font-weight:650;white-space:nowrap}
+.steps-nav button b{width:1.35rem;height:1.35rem;border-radius:50%;display:grid;place-items:center;background:rgba(150,178,255,.14);font-size:.75rem}
+.steps-nav button.done{color:var(--ink2)}.steps-nav button.done b{background:rgba(46,123,255,.35);color:#fff}
+.steps-nav button.now{background:rgba(46,123,255,.22);border-color:var(--blue);color:#fff}.steps-nav button.now b{background:var(--blue);color:#fff}
+.steps-nav small{font-weight:700;color:var(--magenta-hi)}
+.timer{display:flex;align-items:center;gap:.4rem}.timer output{font-size:2rem;font-weight:750;min-width:5.2rem;text-align:right;line-height:1;letter-spacing:-.02em}
+.timer.low output,.timer.over output{color:var(--magenta-hi)}.timer.over output{animation:blink 1s steps(2) infinite}
+.icb{width:2.2rem;height:2.2rem;display:grid;place-items:center;border-radius:.55rem;border:1px solid var(--line);background:rgba(46,123,255,.1)}.icb:hover{background:rgba(46,123,255,.28)}
+
+/* case briefing */
+#h-brief{grid-template-rows:auto minmax(0,1fr);align-content:start;gap:.9rem}
+.briefgrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:1.6rem;align-items:start}
+.story{display:grid;gap:.55rem;font-size:1.12rem;line-height:1.38;color:var(--ink2)}.story strong{color:#fff}.story .mission{color:#fff;font-weight:650;border-left:.25rem solid var(--blue);padding-left:.9rem}
+.pay{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin-top:.8rem}.pay li{padding:.5rem .9rem}.pay b{display:block;font-size:1.05rem}.pay span{color:var(--ink2);font-size:.88rem}
+.offer{padding:.85rem 1.2rem;border-color:rgba(229,54,143,.65);background:linear-gradient(165deg,rgba(229,54,143,.22),rgba(16,29,71,.9) 46%);display:grid;grid-template-columns:1fr auto;gap:.4rem 1.5rem;align-items:center}
+.offer h3{font-size:1.35rem;font-weight:750;grid-column:1/-1}
+.offer ul{display:grid;gap:.1rem;font-size:1rem}.offer li::before{content:"✓";color:var(--magenta-hi);font-weight:800;margin-right:.45rem}
+.offer .cost{text-align:center;padding:.5rem .9rem;border-radius:.7rem;background:rgba(6,13,36,.6);border:1px solid var(--line)}.offer .cost b{display:block;font-size:2.4rem;font-weight:800;line-height:1}.offer .cost span{font-size:.8rem;color:var(--ink2)}
+.offer .fine{grid-column:1/-1}
+.dash{padding:.8rem 1.1rem;display:grid;gap:.45rem;margin-top:.7rem}
+.dash h3{font-size:1rem;font-weight:700}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem}
+.metric{padding:.35rem .7rem;border-radius:.6rem;background:rgba(6,13,36,.55);border:1px solid var(--line)}.metric dt{font-size:.76rem;color:var(--ink2);line-height:1.2}.metric dd{font-size:1.12rem;font-weight:750;white-space:nowrap}
+.metrics.momo .metric{border-color:rgba(229,54,143,.5)}
+.assume{display:grid;gap:.1rem;font-size:.84rem;color:var(--ink2);padding-left:1.1rem;list-style:disc;margin-top:.8rem}
+
+/* round 1 */
+#h-r1{grid-template-rows:auto minmax(0,1fr) auto;gap:.9rem}
+.r1grid{display:grid;grid-template-columns:minmax(0,1fr) 20rem;gap:1.4rem;align-items:stretch}
+.options{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.opt{display:flex;flex-direction:column;gap:.45rem;padding:1.1rem 1.3rem;border-radius:1rem;border:1px solid var(--line);background:linear-gradient(180deg,rgba(24,43,102,.8),rgba(16,29,71,.8))}
+.opt .letter{width:3.6rem;height:3.6rem;border-radius:.9rem;display:grid;place-items:center;font-size:2.2rem;font-weight:800;background:rgba(46,123,255,.22);color:var(--blue-hi)}
+.opt .oname{font-size:1rem;font-weight:700;color:var(--blue-hi);margin-top:.4rem}.opt .otitle{font-size:1.7rem;font-weight:800;line-height:1.05}.opt .odesc{color:var(--ink2);font-size:1.05rem;line-height:1.35}
+.opt .who{margin-top:auto;padding-top:.6rem;display:flex;flex-wrap:wrap;gap:.3rem;min-height:2.2rem;align-items:center}.opt .who span{font-size:.85rem;font-weight:700;padding:.12rem .55rem;border-radius:2rem;background:var(--blue);white-space:nowrap}.opt .who em{font-style:normal;color:var(--ink3);font-size:.9rem}
+.opt .tally{font-size:1rem;font-weight:700;color:var(--ink2)}.opt .tally b{font-size:1.6rem;color:#fff}
+.side{display:grid;gap:.8rem;align-content:start}
+.stepsbox{padding:.8rem 1rem}.stepsbox h3,.figbox h3{font-size:1rem;font-weight:700;margin-bottom:.4rem}
+.stepsbox ol{display:grid;gap:.4rem;counter-reset:s}.stepsbox li{counter-increment:s;display:grid;grid-template-columns:1.6rem 1fr;gap:.5rem;font-size:.95rem;color:var(--ink2);line-height:1.25}
+.stepsbox li::before{content:counter(s);width:1.5rem;height:1.5rem;border-radius:50%;background:rgba(46,123,255,.3);color:#fff;font-size:.8rem;font-weight:700;display:grid;place-items:center}
+.figbox{padding:.75rem 1rem}.figbox dl{display:grid;grid-template-columns:1fr auto;gap:.14rem .8rem;font-size:.86rem}.figbox dt{color:var(--ink2)}.figbox dd{font-weight:700;text-align:right;white-space:nowrap}
+.tstrip{padding:.6rem 1rem;display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1rem}
+.tstrip p{font-size:1rem;font-weight:650;color:var(--ink2)}.tstrip p b{font-size:1.5rem;color:#fff}
+.tchips{display:flex;flex-wrap:wrap;gap:.35rem}
+.tchip{padding:.3rem .65rem;border-radius:.55rem;border:1px solid var(--line);background:rgba(6,13,36,.5);font-size:.88rem;font-weight:650;display:inline-flex;gap:.35rem;align-items:center;white-space:nowrap;color:var(--ink2)}
+.tchip:hover{border-color:var(--blue-hi)}.tchip.ok{border-color:var(--blue);background:rgba(46,123,255,.3);color:#fff}.tchip .ic{width:1em;height:1em}
+.recrow{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin:.4rem 0}.recrow .btn{flex-direction:column;gap:.1rem;padding:.7rem .5rem}.recrow .btn b{font-size:1.5rem}.recrow .btn[aria-pressed="true"]{background:var(--blue);border-color:var(--blue)}
+@media (max-width:1000px){.steps-nav{order:5;flex-basis:100%;margin:0}.briefgrid,.r1grid{grid-template-columns:1fr}.options{grid-template-columns:1fr}}
 @media (max-width:1000px){body{height:auto;overflow:auto}#h-lobby{grid-template-columns:1fr}.tgrid{grid-template-columns:repeat(2,minmax(0,1fr))}main{padding:1rem}.bar{flex-wrap:wrap;padding:.6rem 1rem}}
 @media (max-width:520px){.tgrid{grid-template-columns:1fr}}
 </style>
@@ -73,6 +122,10 @@ h1{font-size:2.4rem;font-weight:800}h2{font-size:1.5rem;font-weight:750}
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
 <symbol id="i-cup" viewBox="0 0 24 24"><path d="M5 9h12v4a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5zM17 10h1.5a2 2 0 0 1 0 4H17M8 3v3M12 3v3M4 21h14"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z" fill="currentColor"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3"/></symbol>
+<symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v5h5"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
 <symbol id="i-full" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
 <symbol id="i-manager" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 13h18"/></symbol>
 <symbol id="i-finance" viewBox="0 0 24 24"><path d="M4 20V4M4 20h16M8 16v-4M12 16V8M16 16v-6"/></symbol>
@@ -84,7 +137,13 @@ h1{font-size:2.4rem;font-weight:800}h2{font-size:1.5rem;font-weight:750}
   <div class="brand"><svg class="ic"><use href="#i-cup"/></svg><span>The Café Dilemma</span></div>
   <span class="badge host">Host control</span>
   <span class="badge num" id="roomBadge" hidden></span>
+  <nav class="steps-nav" id="stepsNav" aria-label="Game stages" hidden></nav>
   <span class="sp"></span>
+  <div class="timer" id="timer" hidden>
+    <output class="num" id="tClock" aria-label="Countdown">00:00</output>
+    <button class="icb" id="tToggle" type="button" aria-label="Start timer"><svg class="ic"><use href="#i-play"/></svg></button>
+    <button class="icb" id="tReset" type="button" aria-label="Reset timer"><svg class="ic"><use href="#i-reset"/></svg></button>
+  </div>
   <span class="status off" id="status" role="status"><i></i><span id="statusText">Connecting…</span></span>
   <button class="btn" id="fullBtn" type="button"><svg class="ic"><use href="#i-full"/></svg>Fullscreen</button>
 </header>
@@ -130,11 +189,63 @@ h1{font-size:2.4rem;font-weight:800}h2{font-size:1.5rem;font-weight:750}
 
   <section class="view" id="h-teams" hidden>
     <div class="thead">
-      <div><p class="kicker">Game started</p><h2 id="tSummary">Teams and roles</h2></div>
-      <div class="acts"><button class="btn" id="qrBtn" type="button">Show join code</button><button class="btn" id="lobbyBtn" type="button">Back to lobby</button></div>
+      <div><p class="kicker">Teams and roles</p><h2 id="tSummary">Teams and roles</h2></div>
+      <div class="acts"><button class="btn" id="qrBtn" type="button">Show join code</button><button class="btn" id="lobbyBtn" type="button">Back to lobby</button><button class="btn primary" id="toBrief" type="button">Next: Case briefing</button></div>
     </div>
     <div class="panel latebar" id="lateBar" hidden><b id="lateText"></b><button class="btn primary" id="lateBtn" type="button">Add them to teams</button></div>
     <ol class="tgrid" id="tGrid"></ol>
+  </section>
+
+  <section class="view" id="h-brief" hidden>
+    <div class="thead">
+      <div><p class="kicker">Case briefing</p><h2>Should Campus Café accept MoMo?</h2></div>
+      <div class="acts"><button class="btn primary" id="toR1" type="button">Start Round 1</button></div>
+    </div>
+    <div class="briefgrid">
+      <div>
+        <div class="story">
+          <p>Welcome to <strong>Campus Café</strong>, a coffee shop located near a university. The café has a stable customer base and currently accepts cash and bank QR transfers.</p>
+          <p>One day, the management team receives a partnership proposal from MoMo.</p>
+          <p>MoMo offers additional payment options, transaction management tools, potential customer exposure and marketing opportunities.</p>
+          <p>In exchange, Campus Café must pay a <strong>transaction fee of 1%</strong> on every order paid through MoMo.</p>
+          <p class="mission">Your mission is to decide whether the potential benefits justify the additional costs.</p>
+        </div>
+        <ul class="pay" aria-label="Payment methods accepted today">
+          <li class="panel"><b>Cash</b><span>Accepted today. No transaction fee.</span></li>
+          <li class="panel"><b>Bank QR Transfer</b><span>Accepted today. No transaction fee.</span></li>
+        </ul>
+        <ul class="assume" id="mAssume" aria-label="Assumptions"></ul>
+      </div>
+      <div>
+        <aside class="panel offer">
+          <h3>MoMo Partnership Offer</h3>
+          <ul><li>Payment convenience</li><li>Transaction management</li><li>Customer exposure</li><li>Potential marketing opportunities</li></ul>
+          <p class="cost"><b class="num">1%</b><span>fee on every MoMo order</span></p>
+          <p class="fine">This offer and its fee are hypothetical, not MoMo's actual pricing.</p>
+        </aside>
+        <div class="panel dash">
+          <h3>Campus Café today</h3><dl class="metrics num" id="mToday"></dl>
+          <h3 style="color:var(--magenta-hi)">If MoMo is accepted</h3><dl class="metrics momo num" id="mMomo"></dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="view" id="h-r1" hidden>
+    <div class="thead">
+      <div><p class="kicker" id="r1Kicker">Round 1</p><h2 id="r1Title">Initial decision: what should Campus Café do?</h2></div>
+      <div class="acts"><button class="btn" id="reopenR1" type="button" hidden>Reopen Round 1</button><button class="btn primary" id="closeR1" type="button">Close Round 1</button></div>
+    </div>
+    <div class="r1grid">
+      <div class="options" id="r1Cards"></div>
+      <div class="side">
+        <div class="panel stepsbox"><h3>Discuss with your team</h3>
+          <ol><li>Discuss the proposal according to your management role.</li><li>Consider potential benefits, costs and risks.</li><li>Select one initial decision.</li><li>Record your decision on the team worksheet.</li></ol>
+        </div>
+        <div class="panel figbox"><h3>Key figures</h3><dl class="num" id="r1Figs"></dl></div>
+      </div>
+    </div>
+    <div class="panel tstrip"><p id="r1Count"></p><div class="tchips" id="r1Chips"></div><span class="fine" id="r1Hint">Select a team to record its decision for it.</span></div>
   </section>
 </main>
 
@@ -147,14 +258,15 @@ h1{font-size:2.4rem;font-weight:800}h2{font-size:1.5rem;font-weight:750}
 (function(){
 'use strict';
 var $=function(s){return document.querySelector(s)};
-var KEY='cafe-host-v1', PINKEY='cafe-host-pin', ROLES=window.CAFE_ROLES, esc=window.cafeEsc, Net=window.CafeNet;
+var KEY='cafe-host-v1', PINKEY='cafe-host-pin', ROLES=window.CAFE_ROLES, OPT=window.CAFE_OPTIONS, FIG=window.CAFE_FIGURES, Clock=window.CafeClock, esc=window.cafeEsc, Net=window.CafeNet;
+var VIEWS=['h-setup','h-lobby','h-teams','h-brief','h-r1'], STEPS=[['roles','Teams'],['brief','Briefing'],['r1','Round 1']], lastLeft=-1, actx=null;
 var saved=null, state=null, pinRequired=false, restoring=false, lastQr='', seen={}, net, failCount=0;
 try{saved=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
 if(saved&&(!saved.room||!saved.hostKey))saved=null;
 function store(){try{saved?localStorage.setItem(KEY,JSON.stringify(saved)):localStorage.removeItem(KEY)}catch(e){}}
 function pin(){var v=$('#pin').value.trim();if(v){try{sessionStorage.setItem(PINKEY,v)}catch(e){}return v}try{return sessionStorage.getItem(PINKEY)||''}catch(e){return ''}}
 
-function show(id){['h-setup','h-lobby','h-teams'].forEach(function(v){$('#'+v).hidden=v!==id})}
+function show(id){VIEWS.forEach(function(v){$('#'+v).hidden=v!==id})}
 function setupError(msg){var e=$('#setupErr');e.hidden=!msg;e.textContent=msg||''}
 function tag(r){var R=ROLES[r];return R?'<span class="roletag"><svg class="ic"><use href="#'+R.icon+'"/></svg>'+esc(R.short)+'</span>':''}
 
@@ -180,7 +292,55 @@ function joinUrl(){
 function qrSvg(text){var q=qrcode(0,'M');q.addData(text);q.make();return q.createSvgTag({cellSize:8,margin:2,scalable:true})}
 
 /* ---------- rendering ---------- */
+// static case data
+$('#mToday').innerHTML=FIG.today.map(function(r){return '<div class="metric"><dt>'+esc(r[0])+'</dt><dd>'+esc(r[1])+'</dd></div>'}).join('');
+$('#mMomo').innerHTML=FIG.momo.map(function(r){return '<div class="metric"><dt>'+esc(r[0])+'</dt><dd>'+esc(r[1])+'</dd></div>'}).join('');
+$('#mAssume').innerHTML=FIG.assume.map(function(a){return '<li>'+esc(a)+'</li>'}).join('');
+$('#r1Figs').innerHTML=FIG.today.slice(0,3).concat(FIG.momo).map(function(r){return '<dt>'+esc(r[0])+'</dt><dd>'+esc(r[1])+'</dd>'}).join('');
+
+function curTimer(){return state&&state.phase==='started'&&state.timers?state.timers[state.stage]||null:null}
+function paintTimer(){
+  var t=curTimer(),box=$('#timer');box.hidden=!t;if(!t){lastLeft=-1;return}
+  var l=Clock.left(t);
+  $('#tClock').textContent=Clock.text(l);
+  box.classList.toggle('low',t.running&&l>0&&l<=10000);box.classList.toggle('over',l<=0);
+  $('#tToggle').innerHTML='<svg class="ic"><use href="#i-'+(t.running&&l>0?'pause':'play')+'"/></svg>';
+  $('#tToggle').setAttribute('aria-label',t.running&&l>0?'Pause timer':'Start timer');
+  if(lastLeft>0&&l<=0&&t.running)beep();
+  lastLeft=l;
+}
+function beep(){
+  try{var C=window.AudioContext||window.webkitAudioContext;if(!C)return;actx=actx||new C();if(actx.state==='suspended')actx.resume();
+    [0,.28,.56].forEach(function(d,i){var o=actx.createOscillator(),g=actx.createGain();o.frequency.value=i===2?1175:880;
+      g.gain.setValueAtTime(.0001,actx.currentTime+d);g.gain.exponentialRampToValueAtTime(.3,actx.currentTime+d+.02);g.gain.exponentialRampToValueAtTime(.0001,actx.currentTime+d+.24);
+      o.connect(g);g.connect(actx.destination);o.start(actx.currentTime+d);o.stop(actx.currentTime+d+.26)})}catch(e){}
+}
+function renderSteps(){
+  var nav=$('#stepsNav'),on=state&&state.phase==='started';nav.hidden=!on;if(!on)return;
+  var cur=state.stage==='brief'?1:(state.stage==='r1'||state.stage==='r1done')?2:0,late=state.players.filter(function(p){return p.late}).length;
+  nav.innerHTML=STEPS.map(function(sx,i){var target=sx[0]==='r1'&&state.stage==='r1done'?'r1done':sx[0];
+    return '<button type="button" class="'+(i<cur?'done':i===cur?'now':'')+'" data-stage="'+target+'"'+(i===cur?' aria-current="step"':'')+'><b>'+(i<cur?'✓':i+1)+'</b>'+sx[1]+(i===0&&late?' <small>+'+late+' late</small>':'')+'</button>'}).join('');
+}
+function renderRound(){
+  var done=state.stage==='r1done',T=state.teams,decided=T.filter(function(t){return t.r1&&t.r1.choice});
+  $('#r1Kicker').textContent=done?'Round 1 is closed':'Round 1';
+  $('#r1Title').textContent=done?'Initial decisions':'Initial decision: what should Campus Café do?';
+  $('#closeR1').hidden=done;$('#reopenR1').hidden=!done;
+  $('#r1Cards').innerHTML=['A','B','C'].map(function(k){
+    var who=T.filter(function(t){return t.r1&&t.r1.choice===k});
+    return '<div class="opt"><span class="letter">'+k+'</span><span class="oname">OPTION '+k+'</span><span class="otitle">'+esc(OPT[k].title.toUpperCase())+'</span><span class="odesc">'+esc(OPT[k].desc)+'</span>'+
+      (done?'<span class="tally"><b class="num">'+who.length+'</b> '+(who.length===1?'team':'teams')+'</span><span class="who">'+(who.length?who.map(function(t){return '<span>Team '+t.id+'</span>'}).join(''):'<em>No team chose this</em>')+'</span>':'')+'</div>'}).join('');
+  $('#r1Count').innerHTML=done
+    ?(decided.length===T.length?'All <b class="num">'+T.length+'</b> teams decided':'<b class="num">'+(T.length-decided.length)+'</b> without a decision')
+    :'<b class="num">'+decided.length+'</b> of '+T.length+' teams have locked in';
+  $('#r1Chips').innerHTML=T.map(function(t){var c=t.r1&&t.r1.choice;
+    return '<button type="button" class="tchip'+(c?' ok':'')+'" data-rec-team="'+t.id+'">Team '+t.id+(c?(done?' <b>'+c+'</b>':' <svg class="ic"><use href="#i-check"/></svg>'):'')+'</button>'}).join('');
+  $('#r1Hint').textContent=done?'Select a team to correct its recorded decision.':'Decisions stay hidden until you close the round. Select a team to record one for it.';
+  show('h-r1');
+}
+
 function render(){
+  renderSteps();paintTimer();
   if(!state){show('h-setup');$('#roomBadge').hidden=true;return}
   $('#roomBadge').hidden=false;$('#roomBadge').textContent='Room '+state.room;
   var url=joinUrl();
@@ -201,6 +361,8 @@ function render(){
     $('#startBtn').disabled=!n;
     show('h-lobby');return;
   }
+  if(state.stage==='brief'){show('h-brief');return}
+  if(state.stage==='r1'||state.stage==='r1done'){renderRound();return}
   var byId={};P.forEach(function(p){byId[p.id]=p});
   var late=P.filter(function(p){return p.late}),placed=n-late.length,off=P.filter(function(p){return !p.connected&&!p.late}).length;
   $('#tSummary').textContent=placed+(placed===1?' player in ':' players in ')+state.teams.length+(state.teams.length===1?' team':' teams')+(off?' ('+off+' offline)':'');
@@ -218,7 +380,10 @@ function render(){
 var dlg=$('#dlg'),pendingOk=null;
 function openDlg(html){$('#dlgBody').innerHTML=html;if(!dlg.open)dlg.showModal()}
 function confirmBox(title,body,ok,danger,fn){pendingOk=fn;openDlg('<h2 id="dlgTitle">'+esc(title)+'</h2><p>'+esc(body)+'</p><div class="acts"><button class="btn" data-dlg="cancel" type="button">Cancel</button><button class="btn '+(danger?'danger':'primary')+'" data-dlg="ok" type="button">'+esc(ok)+'</button></div>')}
-dlg.addEventListener('click',function(e){var b=e.target.closest('[data-dlg]');if(!b)return;dlg.close();var f=pendingOk;pendingOk=null;if(b.dataset.dlg==='ok'&&f)f()});
+dlg.addEventListener('click',function(e){
+  var r=e.target.closest('[data-rec]');
+  if(r){dlg.close();net.send({type:'host:r1',team:+r.dataset.team,choice:r.dataset.rec==='none'?null:r.dataset.rec});return}
+  var b=e.target.closest('[data-dlg]');if(!b)return;dlg.close();var f=pendingOk;pendingOk=null;if(b.dataset.dlg==='ok'&&f)f()});
 dlg.addEventListener('close',function(){pendingOk=null});
 
 /* ---------- connection ---------- */
@@ -239,7 +404,7 @@ net=Net.connect({
   onMessage:function(m){
     if(m.type==='hello'){pinRequired=!!m.pinRequired;$('#pinFld').hidden=!pinRequired;return}
     if(m.type==='host:ready'){saved={room:m.room,hostKey:m.hostKey,snapshot:saved&&saved.room===m.room?saved.snapshot:null};store();restoring=false;setupError('');return}
-    if(m.type==='host:state'){state=m;if(saved){saved.snapshot=m;store()}render();return}
+    if(m.type==='host:state'){Clock.sync(m.now);state=m;if(saved){saved.snapshot=m;store()}render();return}
     if(m.type==='closed'){saved=null;state=null;seen={};store();render();return}
     if(m.type==='error'){
       if(m.code==='room_not_found'&&saved){
@@ -279,6 +444,25 @@ document.addEventListener('click',function(e){
   if(state.phase==='lobby'){net.send({type:'host:remove',id:id});return}
   confirmBox('Remove '+p.name+'?','They leave their team and their role is shared among the teammates who remain.','Remove player',true,function(){net.send({type:'host:remove',id:id})});
 });
+function goStage(st){net.send({type:'host:stage',stage:st})}
+$('#stepsNav').addEventListener('click',function(e){var b=e.target.closest('[data-stage]');if(b&&state&&b.dataset.stage!==state.stage)goStage(b.dataset.stage)});
+$('#toBrief').addEventListener('click',function(){goStage('brief')});
+$('#toR1').addEventListener('click',function(){goStage('r1')});
+$('#reopenR1').addEventListener('click',function(){goStage('r1')});
+$('#closeR1').addEventListener('click',function(){
+  var miss=state.teams.filter(function(t){return !(t.r1&&t.r1.choice)});
+  if(!miss.length){goStage('r1done');return}
+  confirmBox('Close Round 1 now?',(miss.length===1?'Team '+miss[0].id+' has':miss.length+' teams have')+' not locked in a decision yet: '+miss.map(function(t){return 'Team '+t.id}).join(', ')+'. You can still record a decision for them afterwards, or reopen the round.','Close Round 1',false,function(){goStage('r1done')});
+});
+$('#tToggle').addEventListener('click',function(){var t=curTimer();if(!t)return;try{var C=window.AudioContext||window.webkitAudioContext;if(C){actx=actx||new C()}}catch(e){}
+  net.send({type:'host:timer',action:t.running&&Clock.left(t)>0?'pause':'start'})});
+$('#tReset').addEventListener('click',function(){net.send({type:'host:timer',action:'reset'})});
+$('#r1Chips').addEventListener('click',function(e){
+  var b=e.target.closest('[data-rec-team]');if(!b)return;var id=+b.dataset.recTeam,t=state.teams.filter(function(x){return x.id===id})[0];if(!t)return;
+  var cur=t.r1&&t.r1.choice;
+  openDlg('<h2 id="dlgTitle">Record the decision of Team '+id+'</h2><p>Use this when a team decided on paper or its Business Manager is offline.</p><div class="recrow">'+['A','B','C'].map(function(k){return '<button class="btn" type="button" data-rec="'+k+'" data-team="'+id+'" aria-pressed="'+(cur===k?'true':'false')+'"><b>'+k+'</b>'+esc(OPT[k].title)+'</button>'}).join('')+'</div><div class="acts">'+(cur?'<button class="btn danger" type="button" data-rec="none" data-team="'+id+'">Clear the decision</button>':'')+'<button class="btn" data-dlg="cancel" type="button">Cancel</button></div>');
+});
+setInterval(paintTimer,250);
 $('#fullBtn').addEventListener('click',function(){
   var d=document,el=d.documentElement;
   try{if(d.fullscreenElement||d.webkitFullscreenElement)(d.exitFullscreen||d.webkitExitFullscreen).call(d);else{var r=(el.requestFullscreen||el.webkitRequestFullscreen).call(el);if(r&&r.catch)r.catch(function(){})}}catch(err){}

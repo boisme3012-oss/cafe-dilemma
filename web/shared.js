@@ -9,6 +9,27 @@
     operations: { name: 'Operations Representative', short: 'Operations', icon: 'i-ops',       desc: 'Evaluates payment experience, transaction management and operational efficiency.' }
   };
 
+  window.CAFE_OPTIONS = {
+    A: { title: 'Reject',      desc: 'Continue accepting cash and bank QR transfers without adding MoMo.' },
+    B: { title: 'Accept',      desc: 'Add MoMo as an official payment method.' },
+    C: { title: 'Run a pilot', desc: 'Test MoMo for seven days before making a permanent decision.' }
+  };
+
+  // Case data shown in the briefing and during the rounds. No break-even or profit answers here.
+  window.CAFE_FIGURES = {
+    today: [['Existing daily orders', '100'], ['Average order value', 'VND 50,000'], ['Profit per order before MoMo fees', 'VND 20,000'], ['Existing daily revenue', 'VND 5,000,000'], ['Existing daily profit', 'VND 2,000,000']],
+    momo:  [['Existing orders switching to MoMo', '40 per day'], ['Potential additional orders', '0–5 per day'], ['MoMo transaction fee', '1%']],
+    assume: ['One order is equivalent to one cup of coffee.', 'All additional orders are paid through MoMo.', 'Existing demand remains unchanged.', 'There are no additional implementation costs in this simplified model.', 'The figures are hypothetical and are used for educational purposes only.']
+  };
+
+  // Countdown helpers. The server sends its own clock with every update so all screens agree.
+  var clockOffset = 0;
+  window.CafeClock = {
+    sync: function (serverNow) { if (typeof serverNow === 'number') clockOffset = serverNow - Date.now(); },
+    left: function (t) { if (!t) return 0; return t.running ? Math.max(0, t.endsAt - (Date.now() + clockOffset)) : t.left; },
+    text: function (ms) { var s = Math.max(0, Math.ceil(ms / 1000)); return (s < 600 ? '0' : '') + Math.floor(s / 60) + ':' + (s % 60 < 10 ? '0' : '') + (s % 60); }
+  };
+
   window.cafeEsc = function (s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];

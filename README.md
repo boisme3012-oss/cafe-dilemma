@@ -1,11 +1,17 @@
-# The Café Dilemma: bản nhiều người chơi (bước 1)
+# The Café Dilemma: bản nhiều người chơi
 
 Bản này tách thành hai giao diện:
 
 - **Màn hình ban tổ chức** (`host.html`): tạo phòng, hiện mã QR, xem ai đã vào, bấm Start để chia đội và chia vai.
 - **Điện thoại người chơi** (`index.html`): quét QR, nhập tên, bấm Join, vào phòng chờ, rồi nhận đội và vai khi ban tổ chức bấm Start.
 
-Phần này mới làm tới bước chia vai. Các round (quyết định, rút thẻ thị trường, pitching, simulator) sẽ nối tiếp vào đây ở các bước sau.
+Đã có: phòng chờ, chia đội và vai, Case Briefing, Round 1 (quyết định ban đầu). Chưa có: Round 2 (thẻ thị trường), Round 3, pitching và simulator.
+
+Đang chạy tại:
+
+- Người chơi: https://sprightly-sprinkles-f800ac.netlify.app
+- Ban tổ chức: https://sprightly-sprinkles-f800ac.netlify.app/host.html
+- Server: https://cafe-dilemma-server.onrender.com (Render tự cập nhật mỗi lần đẩy code lên nhánh `main`, Netlify cũng vậy)
 
 ## Cấu trúc thư mục
 
@@ -57,6 +63,17 @@ Sau bước này: người chơi vào `https://ten-site.netlify.app/?room=MÃ` (
 6. Ai vào trễ sẽ thấy màn hình chờ. Host bấm **Add them to teams** để xếp họ vào đội ít người nhất.
 7. **Back to lobby** để chia lại từ đầu. **Close room** để kết thúc.
 
+### Case Briefing và Round 1
+
+Sau khi chia vai, thanh trên cùng của trang host có ba bước **Teams, Briefing, Round 1**. Bấm vào bước nào cũng được, không phải chờ đồng hồ.
+
+1. **Next: Case briefing**: màn hình host hiện tình huống, đề nghị của MoMo và số liệu. Điện thoại hiện cùng nội dung kèm đội và vai. Đồng hồ 3 phút bấm nút ▶ mới chạy.
+2. **Start Round 1**: đồng hồ 4 phút tự chạy trên host và mọi điện thoại (bấm ⏸ để dừng, ↺ để đặt lại).
+3. Trên điện thoại, ai cũng chạm được vào A, B hoặc C để đề xuất; cả đội thấy tên nhau dưới từng lựa chọn. **Chỉ Business Manager** có nút **Lock in** để chốt quyết định của đội, và đổi lại được cho tới khi host đóng round.
+4. Màn hình host chỉ hiện đội nào đã chốt (dấu ✓), không hiện đội chọn gì, để các đội không nhìn nhau.
+5. **Close Round 1**: nếu còn đội chưa chốt, host được nhắc tên các đội đó. Sau khi đóng, màn hình host hiện từng đội dưới lựa chọn của mình, điện thoại hiện quyết định của đội, và người chơi không đổi được nữa.
+6. Bấm vào tên một đội ở thanh dưới cùng để host ghi quyết định thay (đội quyết trên giấy, hoặc Business Manager mất mạng). **Reopen Round 1** để mở lại.
+
 Luật chia vai:
 
 - Đội 4 người: mỗi người một vai (Business Manager, Finance, Marketing, Operations).
@@ -72,7 +89,7 @@ Khi mất kết nối:
 
 ## D. Đã kiểm tra gì
 
-Chạy server trên máy thử, một trang host, 4 điện thoại giả lập bằng trình duyệt và 36 người chơi giả lập bằng kết nối trực tiếp (tổng 40):
+Chạy server trên máy thử. Phần phòng chờ và chia vai: một trang host, 4 điện thoại giả lập bằng trình duyệt và 36 người chơi giả lập (tổng 40). Phần Briefing và Round 1: một trang host và 8 điện thoại giả lập (2 đội).
 
 | Tình huống | Kết quả |
 |---|---|
@@ -91,6 +108,14 @@ Chạy server trên máy thử, một trang host, 4 điện thoại giả lập 
 | 6 người thành 2 đội 3 người, có người kiêm 2 vai | Đạt |
 | Host PIN và danh sách trang được phép kết nối | Đạt |
 | Luật chia vai với mọi sĩ số từ 1 đến 80 (1.600 lần chia ngẫu nhiên) | Đạt |
+| Briefing hiện trên host và điện thoại; đồng hồ khớp nhau và dừng cùng lúc | Đạt |
+| Start Round 1 mở màn hình quyết định trên mọi điện thoại, đồng hồ 4 phút tự chạy | Đạt |
+| Thành viên đề xuất, đồng đội thấy ngay; chỉ Business Manager chốt được | Đạt |
+| Manager đổi quyết định trước khi đóng round; sau khi đóng thì bị từ chối | Đạt |
+| Host thấy tiến độ nhưng không thấy đáp án cho tới khi đóng round | Đạt |
+| Đóng round có cảnh báo đội chưa chốt; host ghi thay được | Đạt |
+| Round 1 giữ nguyên sau khi tải lại trang và sau khi server khởi động lại | Đạt |
+| Briefing và Round 1 không lộ số liệu lời lỗ hay điểm hòa vốn | Đạt |
 
 Chưa kiểm tra được từ đây: chạy thật trên Render và Netlify, quét QR bằng camera điện thoại thật, và 40 điện thoại thật qua Wi-Fi trường hoặc 4G. Nên thử một lần với 5 đến 10 máy thật trước hôm workshop.
 
