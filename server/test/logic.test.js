@@ -51,4 +51,15 @@ for (let n = 1; n <= 80; n++) {
   const five = g.assignTeams(['a', 'b', 'c', 'd', 'e'], 1)[0];
   assert.strictEqual(five.members.filter((m) => m.roles[0] === 'marketing').length, 2);
 }
+// market deck: always 3 Low, 4 Moderate, 3 High, in a different order each game
+{
+  const firsts = new Set();
+  for (let i = 0; i < 300; i++) {
+    const d = g.newDeck();
+    assert.strictEqual(d.length, 10);
+    assert.deepStrictEqual([d.filter((c) => c === 'low').length, d.filter((c) => c === 'mod').length, d.filter((c) => c === 'high').length], [3, 4, 3]);
+    firsts.add(d.join());
+  }
+  assert.ok(firsts.size > 100, 'decks are shuffled');
+}
 console.log('logic tests passed:', checks, 'random assignments checked for 1 to 80 players');

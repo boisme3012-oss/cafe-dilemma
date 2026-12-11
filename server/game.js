@@ -79,6 +79,11 @@ function addToSmallest(teams, id) {
   return team;
 }
 
+// The market deck: exactly ten cards, shuffled once per game.
+function newDeck() {
+  return shuffle(['low', 'low', 'low', 'mod', 'mod', 'mod', 'mod', 'high', 'high', 'high']);
+}
+
 function removeFromTeams(teams, id) {
   for (const team of teams) {
     const i = team.members.findIndex((m) => m.id === id);
@@ -91,4 +96,4 @@ function removeFromTeams(teams, id) {
   return null;
 }
 
-module.exports = { ROLES, MAX_TEAMS, shuffle, autoTeamCount, teamCount, teamSizes, rebalance, assignTeams, addToSmallest, removeFromTeams };
+module.exports = { ROLES, MAX_TEAMS, newDeck, shuffle, autoTeamCount, teamCount, teamSizes, rebalance, assignTeams, addToSmallest, removeFromTeams };

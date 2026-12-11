@@ -29,11 +29,20 @@ const CODE_LETTERS = 'ABCDEFGHJKLMNPQRSTUVWXYZ';   // no I or O, they look like 
 
 const rooms = new Map();
 
-// The game after Start moves through these stages. Each timed stage has its own countdown.
-const STAGES = ['roles', 'brief', 'r1', 'r1done'];
-const TIMER_SEC = { brief: 180, r1: 240 };
+/* ---------- game shape ---------- */
+// After Start the game moves through these stages. The host can jump to any of them.
+const STAGES = ['roles', 'r1', 'r2', 'r3', 'r4', 'sim', 'talk'];
+const TIMER_SEC = { r1: 240, r2: 240, r3: 240, r4: 300, pitch: 60, debrief: 300 };
 const CHOICES = ['A', 'B', 'C'];
+const CARDS = ['low', 'mod', 'high'];
+// Round 3 sheet: which role writes which answer.
+const FIELDS = { reason: 'manager', risk: 'manager', impact: 'finance', benefit: 'marketing', metric: 'operations' };
+const FIELD_MAX = 240;
 
+function timerKey(stage) {
+  if (stage === 'sim' || stage === 'talk') return 'debrief';
+  return stage !== 'pitch' && TIMER_SEC[stage] ? stage : null;
+}
 function freshTimers() {
   const t = {};
   Object.keys(TIMER_SEC).forEach((k) => { t[k] = { dur: TIMER_SEC[k] * 1000, left: TIMER_SEC[k] * 1000, endsAt: 0, running: false }; });
@@ -47,10 +56,40 @@ function timerView(t) {
 function timerStart(t) { let left = timerLeft(t); if (left <= 0) left = t.dur; t.left = left; t.endsAt = Date.now() + left; t.running = true; }
 function timerPause(t) { t.left = timerLeft(t); t.running = false; }
 function timerReset(t) { t.left = t.dur; t.running = false; t.endsAt = 0; }
+function timerUntouched(t) { return !t.running && t.left === t.dur; }
+
 function freshR1() { return { choice: null, by: null, votes: {} }; }
-function ensureRound(room) { room.teams.forEach((t) => { if (!t.r1) t.r1 = freshR1(); }); }
+function freshR3() { return { choice: null, by: null, fields: {} }; }
+function ensureRound(room) {
+  room.teams.forEach((t) => {
+    if (!t.r1) t.r1 = freshR1();
+    if (!t.r3) t.r3 = freshR3();
+    if (t.card === undefined) t.card = null;
+  });
+}
+function resetGame(room) {
+  room.stage = 'roles';
+  room.closed = { r1: false, r3: false };
+  room.timers = freshTimers();
+  room.deck = []; room.deckSize = 0; room.lastDraw = null;
+  room.pitch = { lineup: [], idx: 0 };
+  room.simX = 0;
+}
 function teamOf(room, p) { return room.teams.find((t) => t.id === p.team) || null; }
 function managerOf(team) { return team.members.find((m) => m.roles.includes('manager')) || null; }
+function activeTeams(room) { return room.teams.filter((t) => t.members.length); }
+function cleanText(raw) {
+  if (typeof raw !== 'string') return '';
+  return Array.from(raw.normalize('NFC').replace(/[\u0000-\u0009\u000b-\u001f\u007f​-‏‪-‮⁦-⁩]/g, '')).slice(0, FIELD_MAX).join('');
+}
+// One card from the top of the shuffled deck. A team that has a card never gets another.
+function drawFor(room, team) {
+  if (!team || team.card || !room.deck.length) return false;
+  team.card = room.deck.shift();
+  room.lastDraw = team.id;
+  if (activeTeams(room).every((t) => t.card) && timerUntouched(room.timers.r2)) timerStart(room.timers.r2);
+  return true;
+}
 
 /* ---------- helpers ---------- */
 function send(ws, obj) {
@@ -98,7 +137,8 @@ function lanAddresses() {
 
 /* ---------- room model ---------- */
 function makeRoom(code, hostKey) {
-  const room = { code, hostKey, phase: 'lobby', stage: 'roles', timers: freshTimers(), players: new Map(), teams: [], teamTarget: null, hosts: new Set(), touched: Date.now() };
+  const room = { code, hostKey, phase: 'lobby', players: new Map(), teams: [], teamTarget: null, hosts: new Set(), touched: Date.now() };
+  resetGame(room);
   rooms.set(code, room);
   return room;
 }
@@ -112,38 +152,68 @@ function syncTeams(room) {
     if (p) { p.team = t.id; p.roles = m.roles.slice(); }
   }));
 }
+function allTimers(room) {
+  const out = {};
+  Object.keys(TIMER_SEC).forEach((k) => { out[k] = timerView(room.timers[k]); });
+  return out;
+}
 function hostView(room) {
   return {
-    type: 'host:state', room: room.code, phase: room.phase, stage: room.stage, now: Date.now(), teamTarget: room.teamTarget, maxPlayers: MAX_PLAYERS,
-    timers: { brief: timerView(room.timers.brief), r1: timerView(room.timers.r1) },
+    type: 'host:state', room: room.code, phase: room.phase, stage: room.stage, closed: room.closed, now: Date.now(),
+    teamTarget: room.teamTarget, maxPlayers: MAX_PLAYERS, timers: allTimers(room),
+    deck: room.deck.slice(), deckSize: room.deckSize, lastDraw: room.lastDraw,
+    pitch: { lineup: room.pitch.lineup.slice(), idx: room.pitch.idx }, simX: room.simX,
     players: Array.from(room.players.values()).map((p) => ({ id: p.id, name: p.name, connected: p.sockets.size > 0, team: p.team, roles: p.roles, late: p.late })),
-    teams: room.teams.map((t) => ({ id: t.id, members: t.members.map((m) => ({ id: m.id, roles: m.roles })), r1: t.r1 ? { choice: t.r1.choice, by: t.r1.by, votes: Object.assign({}, t.r1.votes) } : freshR1() })),
+    teams: room.teams.map((t) => ({
+      id: t.id, members: t.members.map((m) => ({ id: m.id, roles: m.roles })),
+      r1: t.r1 ? { choice: t.r1.choice, by: t.r1.by, votes: Object.assign({}, t.r1.votes) } : freshR1(),
+      card: t.card || null,
+      r3: t.r3 ? { choice: t.r3.choice, by: t.r3.by, fields: Object.assign({}, t.r3.fields) } : freshR3(),
+    })),
     lan: lanAddresses(), port: PORT,
   };
 }
 function playerView(room, p) {
-  const team = room.teams.find((t) => t.id === p.team);
-  const timer = room.timers[room.stage] ? timerView(room.timers[room.stage]) : null;
-  let r1 = null;
-  if (team && team.r1) {
-    const mgr = managerOf(team), mgrP = mgr ? room.players.get(mgr.id) : null, byP = team.r1.by ? room.players.get(team.r1.by) : null;
-    r1 = {
-      choice: team.r1.choice, mine: team.r1.votes[p.id] || null, canLock: !!mgr && mgr.id === p.id,
-      managerName: mgrP ? mgrP.name : '', lockedBy: team.r1.choice ? (byP ? byP.name : 'the host') : '',
-      votes: team.members.filter((m) => team.r1.votes[m.id]).map((m) => { const q = room.players.get(m.id); return { name: q ? q.name : '', pick: team.r1.votes[m.id], you: m.id === p.id }; }),
-    };
-  }
-  return {
-    type: 'state', room: room.code, phase: room.phase, stage: room.stage, now: Date.now(), timer, r1, count: room.players.size,
+  const team = teamOf(room, p);
+  const key = timerKey(room.stage);
+  const view = {
+    type: 'state', room: room.code, phase: room.phase, stage: room.stage, closed: room.closed, now: Date.now(), count: room.players.size,
+    timer: key ? timerView(room.timers[key]) : null,
+    pitchTimer: room.stage === 'r4' ? timerView(room.timers.pitch) : null,
+    pitch: { lineup: room.pitch.lineup.slice(), idx: room.pitch.idx, current: room.pitch.lineup[room.pitch.idx] || null },
+    simX: room.simX, deckLeft: room.deck.length,
     you: { id: p.id, name: p.name, team: p.team, roles: p.roles, late: p.late },
-    team: team ? {
-      id: team.id,
-      members: team.members.map((m) => {
-        const q = room.players.get(m.id);
-        return { name: q ? q.name : '', roles: m.roles, you: m.id === p.id, connected: q ? q.sockets.size > 0 : false };
-      }),
-    } : null,
+    team: null, r1: null, card: null, r3: null, isManager: false, managerName: '',
   };
+  if (!team) return view;
+  ensureRound(room);
+  const nameOf = (id) => { const q = room.players.get(id); return q ? q.name : ''; };
+  const mgr = managerOf(team);
+  view.isManager = !!mgr && mgr.id === p.id;
+  view.managerName = mgr ? nameOf(mgr.id) : '';
+  view.team = {
+    id: team.id,
+    members: team.members.map((m) => {
+      const q = room.players.get(m.id);
+      return { name: q ? q.name : '', roles: m.roles, you: m.id === p.id, connected: q ? q.sockets.size > 0 : false };
+    }),
+  };
+  view.r1 = {
+    choice: team.r1.choice, mine: team.r1.votes[p.id] || null, canLock: view.isManager,
+    managerName: view.managerName, lockedBy: team.r1.choice ? (team.r1.by ? nameOf(team.r1.by) : 'the host') : '',
+    votes: team.members.filter((m) => team.r1.votes[m.id]).map((m) => ({ name: nameOf(m.id), pick: team.r1.votes[m.id], you: m.id === p.id })),
+  };
+  view.card = team.card || null;
+  const fields = {};
+  Object.keys(FIELDS).forEach((k) => {
+    const role = FIELDS[k];
+    fields[k] = {
+      value: team.r3.fields[k] || '', role, canEdit: p.roles.includes(role),
+      owners: team.members.filter((m) => m.roles.includes(role)).map((m) => nameOf(m.id)),
+    };
+  });
+  view.r3 = { choice: team.r3.choice, canLock: view.isManager, lockedBy: team.r3.choice ? (team.r3.by ? nameOf(team.r3.by) : 'the host') : '', fields };
+  return view;
 }
 function broadcast(room) {
   room.touched = Date.now();
@@ -184,16 +254,14 @@ function validSnapshot(s) {
       if (!m || !ids.has(m.id) || !Array.isArray(m.roles) || !m.roles.length || m.roles.length > 4) return false;
       if (!m.roles.every((r) => game.ROLES.includes(r))) return false;
     }
-    if (t.r1 != null) {
-      if (typeof t.r1 !== 'object' || (t.r1.choice != null && !CHOICES.includes(t.r1.choice))) return false;
-      if (t.r1.votes != null && (typeof t.r1.votes !== 'object' || !Object.keys(t.r1.votes).every((k) => ids.has(k) && CHOICES.includes(t.r1.votes[k])))) return false;
-    }
   }
-  if (s.stage != null && !STAGES.includes(s.stage)) return false;
   return true;
 }
+// Everything beyond players and teams is cleaned field by field, so an odd snapshot can never crash a room.
 function restoreRoom(s) {
   const room = makeRoom(s.room, s.hostKey);
+  const has = (id) => typeof id === 'string' && room.players.has(id);
+  const choice = (c) => (CHOICES.includes(c) ? c : null);
   room.phase = s.phase;
   room.teamTarget = Number.isInteger(s.teamTarget) && s.teamTarget >= 1 && s.teamTarget <= game.MAX_TEAMS ? s.teamTarget : null;
   s.players.forEach((p) => {
@@ -201,11 +269,35 @@ function restoreRoom(s) {
     q.late = !!p.late && s.phase === 'started';
     room.players.set(q.id, q);
   });
-  room.teams = s.phase === 'started' ? s.teams.map((t) => ({
-    id: t.id, members: t.members.map((m) => ({ id: m.id, roles: m.roles.slice() })),
-    r1: t.r1 ? { choice: t.r1.choice || null, by: typeof t.r1.by === 'string' && room.players.has(t.r1.by) ? t.r1.by : null, votes: Object.assign({}, t.r1.votes || {}) } : freshR1(),
-  })) : [];
-  room.stage = s.phase === 'started' && s.stage ? s.stage : 'roles';
+  if (s.phase !== 'started') return room;
+
+  room.teams = s.teams.map((t) => {
+    const r1 = t.r1 && typeof t.r1 === 'object' ? t.r1 : {}, r3 = t.r3 && typeof t.r3 === 'object' ? t.r3 : {};
+    const votes = {}, fields = {};
+    if (r1.votes && typeof r1.votes === 'object') Object.keys(r1.votes).forEach((k) => { if (has(k) && choice(r1.votes[k])) votes[k] = r1.votes[k]; });
+    if (r3.fields && typeof r3.fields === 'object') Object.keys(FIELDS).forEach((k) => { const v = cleanText(r3.fields[k]); if (v) fields[k] = v; });
+    return {
+      id: t.id, members: t.members.map((m) => ({ id: m.id, roles: m.roles.slice() })),
+      r1: { choice: choice(r1.choice), by: has(r1.by) ? r1.by : null, votes },
+      card: CARDS.includes(t.card) ? t.card : null,
+      r3: { choice: choice(r3.choice), by: has(r3.by) ? r3.by : null, fields },
+    };
+  });
+  // Older pages used 'brief' and 'r1done' as stages.
+  let stage = s.stage;
+  if (stage === 'brief') stage = 'r1';
+  if (stage === 'r1done') { stage = 'r1'; room.closed.r1 = true; }
+  room.stage = STAGES.includes(stage) ? stage : 'roles';
+  if (s.closed && typeof s.closed === 'object') { room.closed.r1 = room.closed.r1 || s.closed.r1 === true; room.closed.r3 = s.closed.r3 === true; }
+  if (Array.isArray(s.deck)) room.deck = s.deck.filter((c) => CARDS.includes(c)).slice(0, 10);
+  room.deckSize = room.deck.length + room.teams.filter((t) => t.card).length;
+  room.lastDraw = room.teams.some((t) => t.id === s.lastDraw && t.card) ? s.lastDraw : null;
+  if (s.pitch && Array.isArray(s.pitch.lineup)) {
+    const seen = new Set();
+    room.pitch.lineup = s.pitch.lineup.filter((id) => room.teams.some((t) => t.id === id) && !seen.has(id) && seen.add(id)).slice(0, 4);
+    room.pitch.idx = Number.isInteger(s.pitch.idx) ? Math.max(0, Math.min(Math.max(0, room.pitch.lineup.length - 1), s.pitch.idx)) : 0;
+  }
+  if (Number.isInteger(s.simX) && s.simX >= 0 && s.simX <= 5) room.simX = s.simX;
   if (s.timers && typeof s.timers === 'object') {
     Object.keys(TIMER_SEC).forEach((k) => {
       const v = s.timers[k], t = room.timers[k];
@@ -236,10 +328,25 @@ function attachHost(ws, room) {
 function hostRoom(ws) {
   return ws.role === 'host' && ws.room && rooms.get(ws.room.code) === ws.room ? ws.room : null;
 }
+function startedRoom(ws) {
+  const room = hostRoom(ws);
+  return room && room.phase === 'started' ? room : null;
+}
+// The player's room, team and whether they hold the Business Manager seat. Null unless the game is running.
+function seat(ws) {
+  const room = ws.room, p = ws.player;
+  if (!room || !p || ws.role !== 'player' || room.phase !== 'started') return null;
+  const team = teamOf(room, p);
+  if (!team) return null;
+  ensureRound(room);
+  const mgr = managerOf(team);
+  return { room, p, team, isManager: !!mgr && mgr.id === p.id };
+}
 
 const handlers = {
   ping(ws) { send(ws, { type: 'pong' }); },
 
+  /* ----- host: room and lobby ----- */
   'host:create'(ws, m) {
     if (!pinOk(ws, m.pin)) return;
     if (rooms.size >= MAX_ROOMS) return fail(ws, 'server_full', 'The server is hosting too many rooms right now. Try again later.');
@@ -270,51 +377,28 @@ const handlers = {
     const room = hostRoom(ws); if (!room || room.phase !== 'lobby') return;
     if (!room.players.size) return fail(ws, 'no_players', 'Nobody has joined yet.');
     room.teams = game.assignTeams(Array.from(room.players.keys()), room.teamTarget);
-    room.phase = 'started'; room.stage = 'roles'; room.timers = freshTimers();
+    room.phase = 'started';
+    resetGame(room);
+    room.deck = game.newDeck(); room.deckSize = room.deck.length;   // shuffled once, when the game starts
     ensureRound(room);
     syncTeams(room);
     broadcast(room);
   },
   'host:lobby'(ws) {
     const room = hostRoom(ws); if (!room) return;
-    room.phase = 'lobby'; room.teams = []; room.stage = 'roles'; room.timers = freshTimers();
+    room.phase = 'lobby'; room.teams = [];
+    resetGame(room);
     room.players.forEach((p) => { p.late = false; });
     syncTeams(room);
     broadcast(room);
   },
   'host:placeLate'(ws) {
-    const room = hostRoom(ws); if (!room || room.phase !== 'started') return;
+    const room = startedRoom(ws); if (!room) return;
     room.players.forEach((p) => {
       if (p.late && game.addToSmallest(room.teams, p.id)) p.late = false;
     });
     ensureRound(room);
     syncTeams(room);
-    broadcast(room);
-  },
-  // Move the whole game to another stage. The host can go forwards or backwards at any time.
-  'host:stage'(ws, m) {
-    const room = hostRoom(ws); if (!room || room.phase !== 'started' || !STAGES.includes(m.stage) || m.stage === room.stage) return;
-    const from = room.stage;
-    if (room.timers[from]) timerPause(room.timers[from]);
-    room.stage = m.stage;
-    ensureRound(room);
-    // Opening Round 1 for the first time starts its countdown straight away.
-    if (m.stage === 'r1' && from !== 'r1done') { const t = room.timers.r1; if (!t.running && t.left === t.dur) timerStart(t); }
-    broadcast(room);
-  },
-  'host:timer'(ws, m) {
-    const room = hostRoom(ws); if (!room || room.phase !== 'started') return;
-    const t = room.timers[room.stage]; if (!t) return;
-    if (m.action === 'start') timerStart(t); else if (m.action === 'pause') timerPause(t); else if (m.action === 'reset') timerReset(t); else return;
-    broadcast(room);
-  },
-  // The host records (or clears) a team's Round 1 decision, for example when a Business Manager's phone is offline.
-  'host:r1'(ws, m) {
-    const room = hostRoom(ws); if (!room || room.phase !== 'started') return;
-    const team = room.teams.find((t) => t.id === m.team); if (!team) return;
-    if (m.choice !== null && !CHOICES.includes(m.choice)) return;
-    ensureRound(room);
-    team.r1.choice = m.choice; team.r1.by = null;
     broadcast(room);
   },
   'host:remove'(ws, m) {
@@ -330,6 +414,90 @@ const handlers = {
     rooms.delete(room.code);
   },
 
+  /* ----- host: moving through the game ----- */
+  'host:stage'(ws, m) {
+    const room = startedRoom(ws); if (!room || !STAGES.includes(m.stage) || m.stage === room.stage) return;
+    const fromKey = timerKey(room.stage), toKey = timerKey(m.stage);
+    if (fromKey && fromKey !== toKey) timerPause(room.timers[fromKey]);
+    if (room.stage === 'r4') timerPause(room.timers.pitch);
+    room.stage = m.stage;
+    ensureRound(room);
+    const at = STAGES.indexOf(m.stage);
+    if (at >= STAGES.indexOf('r2')) room.closed.r1 = true;     // initial decisions are committed before any card is drawn
+    if (at >= STAGES.indexOf('r4')) room.closed.r3 = true;
+    if (m.stage === 'r3' && !room.closed.r3 && timerUntouched(room.timers.r3)) timerStart(room.timers.r3);
+    broadcast(room);
+  },
+  'host:round'(ws, m) {
+    const room = startedRoom(ws); if (!room || (m.round !== 'r1' && m.round !== 'r3')) return;
+    room.closed[m.round] = m.closed === true;
+    if (room.closed[m.round]) timerPause(room.timers[m.round]);
+    broadcast(room);
+  },
+  'host:timer'(ws, m) {
+    const room = startedRoom(ws); if (!room) return;
+    const key = timerKey(room.stage); if (!key) return;
+    const t = room.timers[key];
+    if (m.action === 'start') timerStart(t); else if (m.action === 'pause') timerPause(t); else if (m.action === 'reset') timerReset(t); else return;
+    broadcast(room);
+  },
+  // Record (or clear) a team's Round 1 decision, e.g. for a paper decision or an offline Business Manager.
+  'host:r1'(ws, m) {
+    const room = startedRoom(ws); if (!room) return;
+    const team = room.teams.find((t) => t.id === m.team); if (!team) return;
+    if (m.choice !== null && !CHOICES.includes(m.choice)) return;
+    ensureRound(room);
+    if (team.card && team.r1.choice && m.choice !== team.r1.choice) return fail(ws, 'locked', 'Team ' + team.id + ' already has its market card, so its initial decision is locked.');
+    team.r1.choice = m.choice; team.r1.by = null;
+    broadcast(room);
+  },
+  'host:draw'(ws, m) {
+    const room = startedRoom(ws); if (!room) return;
+    if (room.stage !== 'r2') return fail(ws, 'wrong_stage', 'Cards are drawn in Round 2.');
+    ensureRound(room);
+    if (m.all === true) activeTeams(room).forEach((t) => drawFor(room, t));
+    else {
+      const team = room.teams.find((t) => t.id === m.team); if (!team) return;
+      if (team.card) return fail(ws, 'has_card', 'Team ' + team.id + ' already has a card. Results are locked.');
+      drawFor(room, team);
+    }
+    broadcast(room);
+  },
+  'host:r3'(ws, m) {
+    const room = startedRoom(ws); if (!room) return;
+    const team = room.teams.find((t) => t.id === m.team); if (!team) return;
+    if (m.choice !== null && !CHOICES.includes(m.choice)) return;
+    ensureRound(room);
+    team.r3.choice = m.choice; team.r3.by = null;
+    broadcast(room);
+  },
+  'host:pitch'(ws, m) {
+    const room = startedRoom(ws); if (!room) return;
+    const P = room.pitch, t = room.timers.pitch;
+    if (m.action === 'lineup') {
+      if (!Array.isArray(m.lineup)) return;
+      const seen = new Set();
+      const current = P.lineup[P.idx];
+      P.lineup = m.lineup.filter((id) => room.teams.some((x) => x.id === id) && !seen.has(id) && seen.add(id)).slice(0, 4);
+      const keep = P.lineup.indexOf(current);
+      P.idx = keep >= 0 ? keep : Math.max(0, Math.min(P.idx, P.lineup.length - 1));
+    } else if (m.action === 'start') {
+      timerStart(t);
+      if (room.stage === 'r4' && timerUntouched(room.timers.r4)) timerStart(room.timers.r4);
+    } else if (m.action === 'pause') timerPause(t);
+    else if (m.action === 'reset') timerReset(t);
+    else if (m.action === 'next') { if (P.idx < P.lineup.length - 1) { P.idx++; timerReset(t); } }
+    else if (m.action === 'prev') { if (P.idx > 0) { P.idx--; timerReset(t); } }
+    else return;
+    broadcast(room);
+  },
+  'host:sim'(ws, m) {
+    const room = startedRoom(ws); if (!room || !Number.isInteger(m.x) || m.x < 0 || m.x > 5) return;
+    room.simX = m.x;
+    broadcast(room);
+  },
+
+  /* ----- players ----- */
   join(ws, m) {
     if (ws.player) return;
     const room = rooms.get(cleanCode(m.room));
@@ -360,29 +528,54 @@ const handlers = {
     p.sockets.add(ws); ws.role = 'player'; ws.room = room; ws.player = p;
     broadcast(room);
   },
-  // Round 1: every member can recommend an option; only the Business Manager locks in the team decision.
-  'r1:vote'(ws, m) {
-    const room = ws.room, p = ws.player; if (!room || !p || room.phase !== 'started' || room.stage !== 'r1') return;
-    const team = teamOf(room, p); if (!team || !team.r1 || team.r1.choice) return;
-    if (m.pick === null) delete team.r1.votes[p.id]; else if (CHOICES.includes(m.pick)) team.r1.votes[p.id] = m.pick; else return;
-    broadcast(room);
-  },
-  'r1:lock'(ws, m) {
-    const room = ws.room, p = ws.player; if (!room || !p || room.phase !== 'started') return;
-    if (room.stage !== 'r1') return fail(ws, 'round_closed', 'Round 1 is closed.');
-    const team = teamOf(room, p); if (!team || !team.r1) return;
-    const mgr = managerOf(team);
-    if (!mgr || mgr.id !== p.id) return fail(ws, 'not_manager', 'Only the Business Manager can lock in the team decision.');
-    if (m.choice === null) { team.r1.choice = null; team.r1.by = null; }
-    else if (CHOICES.includes(m.choice)) { team.r1.choice = m.choice; team.r1.by = p.id; team.r1.votes[p.id] = m.choice; }
-    else return;
-    broadcast(room);
-  },
   leave(ws) {
     const room = ws.room, p = ws.player;
     if (!room || !p || ws.role !== 'player') return;
     dropPlayer(room, p, 'left');
     broadcast(room);
+  },
+
+  // Round 1: every member can recommend an option; only the Business Manager locks in the team decision.
+  'r1:vote'(ws, m) {
+    const s = seat(ws); if (!s || s.room.stage !== 'r1' || s.room.closed.r1 || s.team.card || s.team.r1.choice) return;
+    if (m.pick === null) delete s.team.r1.votes[s.p.id]; else if (CHOICES.includes(m.pick)) s.team.r1.votes[s.p.id] = m.pick; else return;
+    broadcast(s.room);
+  },
+  'r1:lock'(ws, m) {
+    const s = seat(ws); if (!s) return;
+    if (s.room.stage !== 'r1' || s.room.closed.r1 || s.team.card) return fail(ws, 'round_closed', 'Round 1 is closed.');
+    if (!s.isManager) return fail(ws, 'not_manager', 'Only the Business Manager can lock in the team decision.');
+    if (m.choice === null) { s.team.r1.choice = null; s.team.r1.by = null; }
+    else if (CHOICES.includes(m.choice)) { s.team.r1.choice = m.choice; s.team.r1.by = s.p.id; s.team.r1.votes[s.p.id] = m.choice; }
+    else return;
+    broadcast(s.room);
+  },
+  // Round 2: the Business Manager draws the team's one market card.
+  'r2:draw'(ws) {
+    const s = seat(ws); if (!s) return;
+    if (s.room.stage !== 'r2') return fail(ws, 'wrong_stage', 'Cards are drawn in Round 2.');
+    if (!s.isManager) return fail(ws, 'not_manager', 'Only the Business Manager can draw the card.');
+    if (s.team.card) return fail(ws, 'has_card', 'Your team already has its card.');
+    drawFor(s.room, s.team);
+    broadcast(s.room);
+  },
+  // Round 3: each role fills in its part of the Business Decision Sheet; the Business Manager locks the final decision.
+  'r3:field'(ws, m) {
+    const s = seat(ws); if (!s) return;
+    if (s.room.stage !== 'r3' || s.room.closed.r3) return fail(ws, 'round_closed', 'Round 3 is closed.');
+    if (!Object.prototype.hasOwnProperty.call(FIELDS, m.field) || !s.p.roles.includes(FIELDS[m.field])) return fail(ws, 'not_your_field', 'Another role fills in that answer.');
+    const v = cleanText(m.value);
+    if (v) s.team.r3.fields[m.field] = v; else delete s.team.r3.fields[m.field];
+    broadcast(s.room);
+  },
+  'r3:lock'(ws, m) {
+    const s = seat(ws); if (!s) return;
+    if (s.room.stage !== 'r3' || s.room.closed.r3) return fail(ws, 'round_closed', 'Round 3 is closed.');
+    if (!s.isManager) return fail(ws, 'not_manager', 'Only the Business Manager can lock in the team decision.');
+    if (m.choice === null) { s.team.r3.choice = null; s.team.r3.by = null; }
+    else if (CHOICES.includes(m.choice)) { s.team.r3.choice = m.choice; s.team.r3.by = s.p.id; }
+    else return;
+    broadcast(s.room);
   },
 };
 
@@ -431,7 +624,7 @@ wss.on('connection', (ws) => {
     if (isBinary) return;
     const now = Date.now();
     if (now - ws.windowStart > 10000) { ws.windowStart = now; ws.msgs = 0; }
-    if (++ws.msgs > 60) return;                       // ignore floods: 60 messages per 10 seconds is plenty
+    if (++ws.msgs > 80) return;                       // ignore floods: 80 messages per 10 seconds is plenty
     let m;
     try { m = JSON.parse(data.toString()); } catch (e) { return; }
     if (!m || typeof m.type !== 'string' || !Object.prototype.hasOwnProperty.call(handlers, m.type)) return;

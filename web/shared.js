@@ -22,6 +22,36 @@
     assume: ['One order is equivalent to one cup of coffee.', 'All additional orders are paid through MoMo.', 'Existing demand remains unchanged.', 'There are no additional implementation costs in this simplified model.', 'The figures are hypothetical and are used for educational purposes only.']
   };
 
+  // Round 2 market cards.
+  window.CAFE_SCEN = {
+    low:  { name: 'Low Demand',      bars: 1, range: '0–1', min: 0, max: 1, desc: 'Most interested customers are existing customers who would simply switch their payment method.' },
+    mod:  { name: 'Moderate Demand', bars: 2, range: '2–3', min: 2, max: 3, desc: 'Some students indicate that accepting MoMo could encourage them to make additional purchases.' },
+    high: { name: 'High Demand',     bars: 3, range: '4–5', min: 4, max: 5, desc: 'Customer research indicates strong potential for additional purchases if the café accepts MoMo.' }
+  };
+
+  // Round 3 Business Decision Sheet: [key, label, role that writes it]
+  window.CAFE_FIELDS = [
+    ['reason',  'Main reason for the decision',    'manager'],
+    ['impact',  'Expected financial impact',       'finance'],
+    ['benefit', 'Key business benefit',            'marketing'],
+    ['risk',    'Biggest risk',                    'manager'],
+    ['metric',  'One performance metric to track', 'operations']
+  ];
+
+  // Round 4 one-minute pitch: [seconds, what to say]
+  window.CAFE_PITCH = [[10, 'Announce your final decision.'], [20, 'Explain your reasoning using the available data.'], [15, 'Explain potential benefits and risks.'], [15, 'Identify one metric to track.']];
+
+  // Debrief finance model. x = additional orders per day.
+  window.cafeCalc = function (x) {
+    var fee = 50000 * 0.01, momo = 40 + x, fees = momo * fee, gross = x * 20000, net = gross - fees;
+    return { x: x, fee: fee, orders: 100 + x, momo: momo, fees: fees, rev: x * 50000, gross: gross, net: net, total: 2000000 + net, pct: net / 2000000 * 100 };
+  };
+  window.cafeFmt = {
+    n: function (v) { return Math.abs(Math.round(v)).toLocaleString('en-US'); },
+    vnd: function (v) { return 'VND ' + window.cafeFmt.n(v); },
+    signed: function (v) { return (v > 0 ? '+' : v < 0 ? '\u2212' : '') + window.cafeFmt.n(v) + ' VND'; }
+  };
+
   // Countdown helpers. The server sends its own clock with every update so all screens agree.
   var clockOffset = 0;
   window.CafeClock = {

@@ -8,8 +8,8 @@
 <link rel="stylesheet" href="app.css">
 <style>
 html{font-size:clamp(15px,min(1.25vw,2.22vh),34px)}
-body{display:grid;grid-template-rows:auto minmax(0,1fr);height:100vh;overflow:hidden}
-.bar{display:flex;align-items:center;gap:1rem;padding:.6rem 1.5rem;border-bottom:1px solid var(--line);background:rgba(6,13,36,.72)}
+body{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);height:100vh;overflow:hidden}
+.bar{display:flex;align-items:center;gap:.7rem;padding:.6rem 1.25rem;border-bottom:1px solid var(--line);background:rgba(6,13,36,.72)}
 .brand{display:flex;align-items:center;gap:.55rem;font-weight:700;white-space:nowrap}.brand .ic{color:var(--blue-hi);width:1.5em;height:1.5em}
 .badge{font-size:.78rem;font-weight:700;padding:.14rem .6rem;border-radius:2rem;border:1px solid var(--line);color:var(--ink2);white-space:nowrap}
 .badge.host{background:var(--blue);border-color:var(--blue);color:#fff}
@@ -17,6 +17,8 @@ body{display:grid;grid-template-rows:auto minmax(0,1fr);height:100vh;overflow:hi
 .status i{width:.6rem;height:.6rem;border-radius:50%;background:var(--ink3)}.status.on i{background:var(--green)}.status.off i{background:var(--magenta);animation:blink 1s steps(2) infinite}
 @keyframes blink{50%{opacity:.3}}
 .bar .sp{flex:1}.bar .btn{padding:.4rem .8rem;font-size:.85rem}
+body.playing .badge.host,body.playing #fullBtn span,body.playing .status.on span{display:none}
+.steps-nav button{padding:.3rem .5rem;min-width:0}
 main{overflow:auto;padding:1.3rem 2rem 1.3rem}
 .view{min-height:100%;display:grid;gap:1.2rem}
 h1{font-size:2.4rem;font-weight:800}h2{font-size:1.5rem;font-weight:750}
@@ -67,7 +69,7 @@ h1{font-size:2.4rem;font-weight:800}h2{font-size:1.5rem;font-weight:750}
 .trow.off b{opacity:.5}.trow.off b::after{content:" (offline)";font-weight:500;font-size:.75rem}
 .tcard .none{color:var(--ink3);font-size:.9rem}
 /* stage stepper and countdown in the top bar */
-.steps-nav{display:flex;gap:.3rem;margin-left:.4rem}
+.steps-nav{display:flex;gap:.25rem;margin-left:.2rem;min-width:0}
 .steps-nav button{display:flex;align-items:center;gap:.4rem;padding:.3rem .7rem;border-radius:.55rem;border:1px solid transparent;background:rgba(150,178,255,.07);color:var(--ink3);font-size:.82rem;font-weight:650;white-space:nowrap}
 .steps-nav button b{width:1.35rem;height:1.35rem;border-radius:50%;display:grid;place-items:center;background:rgba(150,178,255,.14);font-size:.75rem}
 .steps-nav button.done{color:var(--ink2)}.steps-nav button.done b{background:rgba(46,123,255,.35);color:#fff}
@@ -77,46 +79,160 @@ h1{font-size:2.4rem;font-weight:800}h2{font-size:1.5rem;font-weight:750}
 .timer.low output,.timer.over output{color:var(--magenta-hi)}.timer.over output{animation:blink 1s steps(2) infinite}
 .icb{width:2.2rem;height:2.2rem;display:grid;place-items:center;border-radius:.55rem;border:1px solid var(--line);background:rgba(46,123,255,.1)}.icb:hover{background:rgba(46,123,255,.28)}
 
-/* case briefing */
-#h-brief{grid-template-rows:auto minmax(0,1fr);align-content:start;gap:.9rem}
-.briefgrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:1.6rem;align-items:start}
-.story{display:grid;gap:.55rem;font-size:1.12rem;line-height:1.38;color:var(--ink2)}.story strong{color:#fff}.story .mission{color:#fff;font-weight:650;border-left:.25rem solid var(--blue);padding-left:.9rem}
-.pay{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin-top:.8rem}.pay li{padding:.5rem .9rem}.pay b{display:block;font-size:1.05rem}.pay span{color:var(--ink2);font-size:.88rem}
-.offer{padding:.85rem 1.2rem;border-color:rgba(229,54,143,.65);background:linear-gradient(165deg,rgba(229,54,143,.22),rgba(16,29,71,.9) 46%);display:grid;grid-template-columns:1fr auto;gap:.4rem 1.5rem;align-items:center}
-.offer h3{font-size:1.35rem;font-weight:750;grid-column:1/-1}
-.offer ul{display:grid;gap:.1rem;font-size:1rem}.offer li::before{content:"✓";color:var(--magenta-hi);font-weight:800;margin-right:.45rem}
-.offer .cost{text-align:center;padding:.5rem .9rem;border-radius:.7rem;background:rgba(6,13,36,.6);border:1px solid var(--line)}.offer .cost b{display:block;font-size:2.4rem;font-weight:800;line-height:1}.offer .cost span{font-size:.8rem;color:var(--ink2)}
-.offer .fine{grid-column:1/-1}
-.dash{padding:.8rem 1.1rem;display:grid;gap:.45rem;margin-top:.7rem}
-.dash h3{font-size:1rem;font-weight:700}
-.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem}
-.metric{padding:.35rem .7rem;border-radius:.6rem;background:rgba(6,13,36,.55);border:1px solid var(--line)}.metric dt{font-size:.76rem;color:var(--ink2);line-height:1.2}.metric dd{font-size:1.12rem;font-weight:750;white-space:nowrap}
-.metrics.momo .metric{border-color:rgba(229,54,143,.5)}
-.assume{display:grid;gap:.1rem;font-size:.84rem;color:var(--ink2);padding-left:1.1rem;list-style:disc;margin-top:.8rem}
-
-/* round 1 */
-#h-r1{grid-template-rows:auto minmax(0,1fr) auto;gap:.9rem}
-.r1grid{display:grid;grid-template-columns:minmax(0,1fr) 20rem;gap:1.4rem;align-items:stretch}
-.options{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
-.opt{display:flex;flex-direction:column;gap:.45rem;padding:1.1rem 1.3rem;border-radius:1rem;border:1px solid var(--line);background:linear-gradient(180deg,rgba(24,43,102,.8),rgba(16,29,71,.8))}
-.opt .letter{width:3.6rem;height:3.6rem;border-radius:.9rem;display:grid;place-items:center;font-size:2.2rem;font-weight:800;background:rgba(46,123,255,.22);color:var(--blue-hi)}
-.opt .oname{font-size:1rem;font-weight:700;color:var(--blue-hi);margin-top:.4rem}.opt .otitle{font-size:1.7rem;font-weight:800;line-height:1.05}.opt .odesc{color:var(--ink2);font-size:1.05rem;line-height:1.35}
-.opt .who{margin-top:auto;padding-top:.6rem;display:flex;flex-wrap:wrap;gap:.3rem;min-height:2.2rem;align-items:center}.opt .who span{font-size:.85rem;font-weight:700;padding:.12rem .55rem;border-radius:2rem;background:var(--blue);white-space:nowrap}.opt .who em{font-style:normal;color:var(--ink3);font-size:.9rem}
-.opt .tally{font-size:1rem;font-weight:700;color:var(--ink2)}.opt .tally b{font-size:1.6rem;color:#fff}
-.side{display:grid;gap:.8rem;align-content:start}
-.stepsbox{padding:.8rem 1rem}.stepsbox h3,.figbox h3{font-size:1rem;font-weight:700;margin-bottom:.4rem}
-.stepsbox ol{display:grid;gap:.4rem;counter-reset:s}.stepsbox li{counter-increment:s;display:grid;grid-template-columns:1.6rem 1fr;gap:.5rem;font-size:.95rem;color:var(--ink2);line-height:1.25}
-.stepsbox li::before{content:counter(s);width:1.5rem;height:1.5rem;border-radius:50%;background:rgba(46,123,255,.3);color:#fff;font-size:.8rem;font-weight:700;display:grid;place-items:center}
-.figbox{padding:.75rem 1rem}.figbox dl{display:grid;grid-template-columns:1fr auto;gap:.14rem .8rem;font-size:.86rem}.figbox dt{color:var(--ink2)}.figbox dd{font-weight:700;text-align:right;white-space:nowrap}
-.tstrip{padding:.6rem 1rem;display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1rem}
+/* shared bits */
+.thead .flash{flex:none;font-size:1.35rem;font-weight:800;padding:.4rem .9rem;border-radius:.6rem;background:var(--magenta)}
+.bars{display:inline-flex;align-items:flex-end;gap:.16rem;height:1.2rem}.bars i{width:.32rem;border-radius:.1rem;background:currentColor;opacity:.25}.bars i:nth-child(1){height:40%}.bars i:nth-child(2){height:70%}.bars i:nth-child(3){height:100%}
+.bars[data-n="1"] i:nth-child(-n+1),.bars[data-n="2"] i:nth-child(-n+2),.bars[data-n="3"] i{opacity:1}
+.sc{display:inline-flex;align-items:center;gap:.4rem;white-space:nowrap;font-weight:700}.sc.low{color:#9DB0E6}.sc.mod{color:#6FA6FF}.sc.high{color:#C7DCFF}
+.tstrip{padding:.55rem 1rem;display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1rem}
 .tstrip p{font-size:1rem;font-weight:650;color:var(--ink2)}.tstrip p b{font-size:1.5rem;color:#fff}
 .tchips{display:flex;flex-wrap:wrap;gap:.35rem}
 .tchip{padding:.3rem .65rem;border-radius:.55rem;border:1px solid var(--line);background:rgba(6,13,36,.5);font-size:.88rem;font-weight:650;display:inline-flex;gap:.35rem;align-items:center;white-space:nowrap;color:var(--ink2)}
 .tchip:hover{border-color:var(--blue-hi)}.tchip.ok{border-color:var(--blue);background:rgba(46,123,255,.3);color:#fff}.tchip .ic{width:1em;height:1em}
 .recrow{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin:.4rem 0}.recrow .btn{flex-direction:column;gap:.1rem;padding:.7rem .5rem}.recrow .btn b{font-size:1.5rem}.recrow .btn[aria-pressed="true"]{background:var(--blue);border-color:var(--blue)}
-@media (max-width:1000px){.steps-nav{order:5;flex-basis:100%;margin:0}.briefgrid,.r1grid{grid-template-columns:1fr}.options{grid-template-columns:1fr}}
+dialog table{border-collapse:collapse;width:100%;font-size:.95rem}dialog th,dialog td{text-align:left;padding:.4rem .7rem;border-bottom:1px solid var(--line);white-space:nowrap}dialog th{color:var(--ink2);font-weight:650;font-size:.82rem}
+dialog dl.sheetd{display:grid;gap:.5rem;margin:.6rem 0}dialog dl.sheetd dt{font-size:.8rem;font-weight:650;color:var(--ink3)}dialog dl.sheetd dd{overflow-wrap:anywhere}dialog dl.sheetd dd.empty{color:var(--ink3)}
+
+/* round 1: the case and the three options on one screen */
+#h-r1{grid-template-rows:auto auto minmax(0,1fr) auto;gap:.65rem}
+.case{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:1.4rem;align-items:stretch}
+.story{display:grid;gap:.35rem;font-size:1.02rem;line-height:1.34;color:var(--ink2);align-content:center}.story strong{color:#fff}.story .mission{color:#fff;font-weight:650;border-left:.25rem solid var(--blue);padding-left:.8rem}
+.offer{padding:.6rem 1.1rem;border-color:rgba(229,54,143,.65);background:linear-gradient(165deg,rgba(229,54,143,.22),rgba(16,29,71,.9) 46%);display:grid;grid-template-columns:1fr auto;gap:.25rem 1.2rem;align-items:center}
+.offer h3{font-size:1.2rem;font-weight:750;grid-column:1/-1}
+.offer ul{display:grid;gap:0;font-size:.92rem;line-height:1.3;white-space:nowrap}.offer li::before{content:"✓";color:var(--magenta-hi);font-weight:800;margin-right:.45rem}
+.offer .cost{text-align:center;padding:.4rem .8rem;border-radius:.7rem;background:rgba(6,13,36,.6);border:1px solid var(--line)}.offer .cost b{display:block;font-size:2.2rem;font-weight:800;line-height:1}.offer .cost span{font-size:.76rem;color:var(--ink2)}
+.offer .fine{grid-column:1/-1;font-size:.78rem}
+.r1grid{display:grid;grid-template-columns:minmax(0,1fr) 22.5rem;gap:1.2rem;align-items:stretch}
+.options{display:grid;grid-template-columns:repeat(3,1fr);gap:.9rem}
+.opt{display:flex;flex-direction:column;gap:.3rem;padding:.9rem 1.1rem;border-radius:1rem;border:1px solid var(--line);background:linear-gradient(180deg,rgba(24,43,102,.8),rgba(16,29,71,.8))}
+.opt .ohead{display:flex;align-items:center;gap:.8rem}
+.opt .letter{width:3.1rem;height:3.1rem;border-radius:.8rem;display:grid;place-items:center;font-size:1.9rem;font-weight:800;background:rgba(46,123,255,.22);color:var(--blue-hi);flex:none}
+.opt .oname{font-size:.85rem;font-weight:700;color:var(--blue-hi);display:block}.opt .otitle{font-size:1.45rem;font-weight:800;line-height:1.05}.opt .odesc{color:var(--ink2);font-size:1rem;line-height:1.32;margin-top:.3rem}
+.opt .who{margin-top:auto;padding-top:.5rem;display:flex;flex-wrap:wrap;gap:.3rem;min-height:2rem;align-items:center}.opt .who span{font-size:.85rem;font-weight:700;padding:.12rem .55rem;border-radius:2rem;background:var(--blue);white-space:nowrap}.opt .who em{font-style:normal;color:var(--ink3);font-size:.9rem}
+.opt .tally{font-size:1rem;font-weight:700;color:var(--ink2)}.opt .tally b{font-size:1.5rem;color:#fff}
+.side{display:grid;gap:.5rem;align-content:start}
+.stepsbox{padding:.55rem .9rem}.stepsbox h3,.figbox h3{font-size:.95rem;font-weight:700;margin-bottom:.3rem}
+.stepsbox ol{display:grid;gap:.15rem;counter-reset:s}.stepsbox li{counter-increment:s;display:grid;grid-template-columns:1.45rem 1fr;gap:.45rem;font-size:.84rem;color:var(--ink2);line-height:1.2}
+.stepsbox li::before{content:counter(s);width:1.3rem;height:1.3rem;border-radius:50%;background:rgba(46,123,255,.3);color:#fff;font-size:.72rem;font-weight:700;display:grid;place-items:center}
+.figbox{padding:.55rem .9rem}.figbox dl{display:grid;grid-template-columns:1fr auto;gap:.08rem .8rem;font-size:.84rem}.figbox dt{color:var(--ink2)}.figbox dd{font-weight:700;text-align:right;white-space:nowrap}
+
+/* round 2: market cards */
+#h-r2{grid-template-rows:auto minmax(0,1fr);gap:.9rem}
+.r2grid{display:grid;grid-template-columns:14rem 18rem minmax(0,1fr);gap:1.8rem;align-items:start}
+.deckzone{display:grid;justify-items:center;gap:2.3rem;padding-top:.3rem}
+.deck{position:relative;width:10.5rem;height:14.5rem}
+.cardback{position:absolute;inset:0;border-radius:1rem;border:2px solid rgba(128,177,255,.8);background:repeating-linear-gradient(45deg,#13245A 0 .5rem,#182D6E .5rem 1rem);display:grid;place-items:center;box-shadow:0 .3rem .8rem rgba(0,0,0,.35)}
+.cardback b{width:4.2rem;height:4.2rem;border-radius:50%;background:var(--bg);border:2px solid var(--blue-hi);display:grid;place-items:center;font-size:2.4rem;font-weight:800;color:var(--blue-hi)}
+.deck.empty{border:2px dashed var(--line);border-radius:1rem}
+#deckCount{font-size:1.05rem;font-weight:700;text-align:center}#deckCount span{display:block;font-size:.85rem;font-weight:500;color:var(--ink2)}
+.revealzone{display:grid;justify-items:center;gap:.6rem}
+.flipwrap{width:17rem;height:20rem;perspective:70rem}
+.flip{position:relative;width:100%;height:100%;transform-style:preserve-3d}
+.flip.shown{transform:rotateY(180deg)}.flip.deal{animation:deal 1.1s cubic-bezier(.3,.7,.2,1) both}
+@keyframes deal{0%{transform:translate(-17rem,2rem) rotate(-8deg) scale(.7)}45%{transform:none}100%{transform:rotateY(180deg)}}
+.face{position:absolute;inset:0;border-radius:1.1rem;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.face.back{border:2px dashed var(--line);display:grid;place-items:center;text-align:center;color:var(--ink3);padding:1.5rem;font-size:1rem}
+.flip.deal .face.back{border:2px solid rgba(128,177,255,.8);background:repeating-linear-gradient(45deg,#13245A 0 .5rem,#182D6E .5rem 1rem);color:transparent}
+.face.front{transform:rotateY(180deg);background:linear-gradient(170deg,#fff,#E4EBFF);color:#0B1638;padding:1.2rem 1.25rem;display:flex;flex-direction:column;gap:.5rem;box-shadow:0 1.2rem 3rem rgba(46,123,255,.4)}
+.front .fteam{font-size:.95rem;font-weight:800;color:#fff;background:#0B1638;align-self:flex-start;padding:.18rem .7rem;border-radius:2rem}
+.front .fname{font-size:1.75rem;font-weight:800;line-height:1.05;display:flex;align-items:center;gap:.6rem;margin-top:.2rem}
+.front .fdesc{font-size:.98rem;line-height:1.35;color:#2A3A6B}
+.front .fx{margin-top:auto;border-top:2px solid #C9D4F5;padding-top:.55rem}.front .fx span{font-size:.82rem;font-weight:650;color:#42538A;display:block}.front .fx b{font-size:1.9rem;font-weight:800;line-height:1.1}
+.drawrow{display:grid;gap:.4rem;width:17rem}.drawrow .btn{width:100%}#drawBtn{font-size:1.1rem;padding:.7rem 1rem}
+.assign{padding:1rem 1.1rem;display:grid;gap:.6rem}
+.assign h3{font-size:1.1rem;font-weight:700;display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.board{display:grid;grid-template-columns:1fr 1fr;gap:.4rem}
+.board li{display:flex;align-items:center;gap:.5rem;padding:.4rem .65rem;border-radius:.6rem;border:1px solid var(--line);background:rgba(6,13,36,.5);font-size:.95rem;min-height:2.5rem;overflow:hidden}
+.board li b,.board li span{white-space:nowrap}.board li .sc{margin-left:auto}.board li.wait .sc{color:var(--ink3);font-weight:500}
+.board li.nextup{border-color:#fff}.board li.just{border-color:var(--blue-hi);background:rgba(46,123,255,.25)}
+.board button{all:unset;cursor:pointer;display:contents}
+.after{font-size:1.08rem;font-weight:650;line-height:1.35;padding:.7rem 1rem;border-radius:.7rem;border:1px solid var(--blue);background:rgba(46,123,255,.2)}
+
+/* round 3: final decision */
+#h-r3{grid-template-rows:auto minmax(0,1fr);gap:.9rem}
+.r3grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,.9fr);gap:1.4rem;align-items:start}
+.r3table{padding:.5rem .6rem}
+.r3table table{width:100%;border-collapse:collapse}
+.r3table th{font-size:.8rem;color:var(--ink2);font-weight:650;text-align:left;padding:.35rem .7rem}
+.r3table td{padding:.42rem .7rem;border-top:1px solid var(--line);font-size:1rem;white-space:nowrap}
+.r3table tr[data-sheet]{cursor:pointer}.r3table tr[data-sheet]:hover td{background:rgba(46,123,255,.14)}
+.r3table .fin{font-weight:800}.r3table .muted{color:var(--ink3)}.r3table .okk{color:var(--blue-hi);font-weight:700;display:inline-flex;align-items:center;gap:.3rem}
+.whofills{padding:.9rem 1.1rem;display:grid;gap:.55rem}.whofills h3{font-size:1.05rem;font-weight:700}
+.whofills li{display:grid;grid-template-columns:auto 1fr;gap:.6rem;align-items:start;font-size:.95rem;color:var(--ink2);line-height:1.3}.whofills ul{display:grid;gap:.45rem}
+
+/* round 4: pitching arena */
+#h-r4{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:start;gap:1rem 2rem}
+.arena{display:grid;justify-items:center;gap:.8rem}
+.arena-head{width:100%;display:flex;justify-content:space-between;align-items:flex-end;gap:1rem}
+.nowteam{font-size:1.05rem;color:var(--ink2);font-weight:600;text-align:right}.nowteam b{display:block;font-size:2.7rem;font-weight:800;color:#fff;line-height:1}
+.ring{position:relative;width:17rem;height:17rem}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:10}.ring .trk{stroke:rgba(150,178,255,.16)}.ring .prg{stroke:var(--blue);stroke-linecap:round;transition:stroke-dashoffset .25s linear}
+.ring.low .prg,.ring.over .prg{stroke:var(--magenta)}
+.ring output{position:absolute;inset:0;display:grid;place-items:center;font-size:7rem;font-weight:800;letter-spacing:-.04em;line-height:1}
+.ring.over output{font-size:2.6rem;color:var(--magenta-hi);letter-spacing:0}
+.pctl{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center}.pctl .btn{font-size:1.02rem;padding:.6rem 1.1rem}
+.pitchbar{width:100%;display:grid;grid-template-columns:1fr 1.45fr 1.2fr 1.2fr;gap:.35rem}
+.pitchbar li{padding:.5rem .65rem;border-radius:.6rem;border:1px solid var(--line);background:rgba(6,13,36,.5);font-size:.86rem;line-height:1.25;color:var(--ink2)}
+.pitchbar li b{display:block;color:#fff;font-size:1rem}.pitchbar li.act{border-color:var(--blue);background:rgba(46,123,255,.32);color:#fff}.pitchbar li.past{opacity:.5}
+.lineup{padding:1rem 1.1rem;display:grid;gap:.7rem}
+.lineup h3{font-size:1.1rem;font-weight:700}
+.slots{display:grid;gap:.4rem}
+.slots li{display:grid;grid-template-columns:1.9rem 1fr auto;gap:.6rem;align-items:center;padding:.5rem .7rem;border-radius:.6rem;border:1px solid var(--line);background:rgba(6,13,36,.5);min-height:3.2rem}
+.slots li .ord{width:1.9rem;height:1.9rem;border-radius:50%;display:grid;place-items:center;font-weight:800;background:rgba(150,178,255,.16)}
+.slots li b{font-size:1.1rem}.slots li small{display:block;color:var(--ink2);font-size:.82rem}.slots li.cur{border-color:var(--blue);background:rgba(46,123,255,.26)}.slots li.cur .ord{background:var(--blue)}.slots li.done{opacity:.55}.slots li.vacant{color:var(--ink3);border-style:dashed}
+.slots .st{font-size:.8rem;font-weight:700;color:var(--blue-hi);white-space:nowrap}
+.tchip.sel{border-color:#fff;background:var(--blue);color:#fff}
+
+/* debrief: simulator */
+#h-sim{grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);grid-template-rows:auto auto auto;align-content:start;align-items:start;gap:.65rem 1.6rem}
+#h-sim .thead{grid-column:1/-1}
+.be{display:flex;align-items:center;gap:.7rem;padding:.45rem .9rem;border-radius:.7rem;border:1px solid var(--green);background:rgba(47,208,138,.12);font-size:.95rem;font-weight:650}.be b{font-size:1.6rem;font-weight:800;color:var(--green);line-height:1}
+.slider{padding:.7rem 1.2rem .75rem}
+.slider label{display:flex;justify-content:space-between;align-items:baseline;font-size:1.05rem;font-weight:650;color:var(--ink2)}.slider label b{font-size:2.6rem;font-weight:800;color:#fff;line-height:1}
+.slider input{width:100%;margin:.3rem 0 0;accent-color:var(--blue);height:1.6rem}
+.slider .ticks{display:flex;justify-content:space-between;font-size:.9rem;color:var(--ink3);padding:0 .35rem}
+.net{padding:.75rem 1.2rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;border-width:2px}
+.net .lab{font-size:1rem;color:var(--ink2);font-weight:650}.net .val{font-size:2.9rem;font-weight:800;line-height:1.05;white-space:nowrap}.net .verdict{font-size:.95rem;font-weight:700}
+.net.pos{border-color:var(--green);background:linear-gradient(180deg,rgba(47,208,138,.2),rgba(16,29,71,.7))}.net.pos .val,.net.pos .verdict{color:var(--green)}
+.net.neg{border-color:var(--red);background:linear-gradient(180deg,rgba(255,92,108,.2),rgba(16,29,71,.7))}.net.neg .val,.net.neg .verdict{color:var(--red)}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:.55rem}
+.tile{padding:.45rem .8rem;border-radius:.7rem;background:rgba(6,13,36,.55);border:1px solid var(--line)}
+.tile span{display:block;font-size:.82rem;color:var(--ink2);line-height:1.2}.tile b{font-size:1.3rem;font-weight:750;white-space:nowrap}
+.tile.wide{grid-column:span 3;display:flex;align-items:center;justify-content:space-between;gap:1rem}.tile .cmp{font-size:.95rem;font-weight:700}.tile .cmp.pos{color:var(--green)}.tile .cmp.neg{color:var(--red)}
+.simL,.simR{display:grid;gap:.6rem}
+.chart{padding:.8rem 1rem .6rem;position:relative}
+.chart h3{font-size:1.02rem;font-weight:700}.chart h3 small{display:block;font-weight:500;color:var(--ink2);font-size:.82rem}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.chart text{font-family:var(--font);fill:var(--ink2);font-size:13px}.chart .v{fill:#fff;font-weight:700;font-size:14px;font-variant-numeric:tabular-nums}.chart .grid{stroke:rgba(150,178,255,.14)}.chart .zero{stroke:rgba(188,200,234,.75);stroke-width:1.5}
+.chart .col{cursor:pointer}.chart .col .hit{fill:transparent}.chart .col.sel .hit{fill:rgba(150,178,255,.11)}.chart .col .bar{opacity:.5;transition:opacity .15s}.chart .col.sel .bar,.chart .col:hover .bar{opacity:1}.chart .col.sel .xl{fill:#fff;font-weight:800}
+.chart .callout{fill:#fff;font-weight:700;font-size:13px}.chart .lead{stroke:#fff;stroke-width:1.5}
+.tip{position:absolute;pointer-events:none;background:#fff;color:#0B1638;padding:.45rem .65rem;border-radius:.5rem;font-size:.82rem;line-height:1.35;box-shadow:0 .5rem 1.2rem rgba(0,0,0,.4);white-space:nowrap;transform:translate(-50%,-100%);z-index:3}.tip b{display:block}
+.math{padding:.6rem 1rem;font-size:.9rem;display:grid;grid-template-columns:1fr auto;gap:.18rem 1rem}.math dt{color:var(--ink2)}.math dd{font-weight:700;text-align:right;white-space:nowrap}.math .tot{border-top:1px solid var(--line);padding-top:.3rem;margin-top:.15rem;color:#fff}
+.notes{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:.4rem 1.6rem;font-size:.86rem;color:var(--ink2);line-height:1.3}.notes b{color:#fff}
+
+/* debrief: guest speaker */
+#h-talk{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);grid-template-rows:auto 1fr;align-items:start;gap:1rem 2rem}
+#h-talk .thead{grid-column:1/-1}
+.qs{display:grid;gap:.7rem;counter-reset:q}
+.qs li{counter-increment:q;display:grid;grid-template-columns:3rem 1fr;gap:1rem;align-items:center;padding:1.05rem 1.2rem;font-size:1.4rem;font-weight:600;line-height:1.28}
+.qs li::before{content:counter(q);width:3rem;height:3rem;border-radius:.8rem;display:grid;place-items:center;background:rgba(46,123,255,.25);color:var(--blue-hi);font-size:1.6rem;font-weight:800}
+.takeaway{padding:1.3rem 1.5rem;border-color:var(--blue);background:linear-gradient(165deg,rgba(46,123,255,.3),rgba(16,29,71,.85))}
+.takeaway h3{font-size:.95rem;color:var(--blue-hi);font-weight:650;margin-bottom:.5rem}.takeaway blockquote{margin:0;font-size:1.55rem;font-weight:700;line-height:1.25;text-wrap:balance}
+.topics{display:grid;gap:.7rem;margin-top:.8rem}.topic{padding:.9rem 1.1rem}.topic h3{font-size:1.15rem;font-weight:750}.topic h3 span{color:var(--blue-hi)}.topic p{color:var(--ink2);font-size:1rem;margin-top:.2rem}
+@media (max-width:1000px){.steps-nav{order:5;flex-basis:100%;margin:0;flex-wrap:wrap}.case,.r1grid,.r2grid,.r3grid,#h-r4,#h-sim,#h-talk,.notes{grid-template-columns:1fr}.options,.pitchbar{grid-template-columns:1fr}.board{grid-template-columns:1fr}}
 @media (max-width:1000px){body{height:auto;overflow:auto}#h-lobby{grid-template-columns:1fr}.tgrid{grid-template-columns:repeat(2,minmax(0,1fr))}main{padding:1rem}.bar{flex-wrap:wrap;padding:.6rem 1rem}}
 @media (max-width:520px){.tgrid{grid-template-columns:1fr}}
+#printRoot{display:none}
+@media print{@page{size:A4;margin:12mm}html{font-size:12px}body{background:#fff!important;display:block;height:auto;overflow:visible}body>*:not(#printRoot){display:none!important}#printRoot{display:block}}
+.ws{font-family:"Avenir Next","Segoe UI","Helvetica Neue",Arial,sans-serif;color:#111;font-size:10.5pt;line-height:1.3}
+.ws h1{font-size:17pt;margin:0 0 2pt;letter-spacing:-.01em}.ws .sub{color:#444;margin:0 0 8pt;font-size:10pt}
+.ws h2{font-size:11pt;margin:9pt 0 4pt;padding-bottom:2pt;border-bottom:1.5pt solid #111}
+.ws table{width:100%;border-collapse:collapse}.ws td,.ws th{border:.75pt solid #777;padding:3.5pt 6pt;text-align:left;vertical-align:top;font-size:9.5pt}.ws th{background:#eee;font-weight:700}
+.ws .cols{display:flex;gap:12pt}.ws .cols>div{flex:1}
+.ws .choice{display:flex;flex-wrap:wrap;gap:4pt 16pt;margin:3pt 0}.ws .box{display:inline-block;width:10pt;height:10pt;border:1pt solid #111;margin-right:5pt;vertical-align:-1.5pt}
+.ws .line{border-bottom:.75pt solid #777;height:17pt}.ws .q{font-weight:700;margin-top:5pt}
+.ws .foot{margin-top:8pt;font-size:8pt;color:#555}
 </style>
 </head>
 <body>
@@ -126,6 +242,10 @@ h1{font-size:2.4rem;font-weight:800}h2{font-size:1.5rem;font-weight:750}
 <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3"/></symbol>
 <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v5h5"/></symbol>
 <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+<symbol id="i-next" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+<symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 10v4h3l5 4V6L7 10zM16 9a4 4 0 0 1 0 6M18.5 6.500a8 8 0 0 1 0 11"/></symbol>
+<symbol id="i-print" viewBox="0 0 24 24"><path d="M7 8V4h10v4M7 17H5a1 1 0 0 1-1-1v-6a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-2M7 14h10v6H7z"/></symbol>
 <symbol id="i-full" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
 <symbol id="i-manager" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 13h18"/></symbol>
 <symbol id="i-finance" viewBox="0 0 24 24"><path d="M4 20V4M4 20h16M8 16v-4M12 16V8M16 16v-6"/></symbol>
@@ -145,7 +265,7 @@ h1{font-size:2.4rem;font-weight:800}h2{font-size:1.5rem;font-weight:750}
     <button class="icb" id="tReset" type="button" aria-label="Reset timer"><svg class="ic"><use href="#i-reset"/></svg></button>
   </div>
   <span class="status off" id="status" role="status"><i></i><span id="statusText">Connecting…</span></span>
-  <button class="btn" id="fullBtn" type="button"><svg class="ic"><use href="#i-full"/></svg>Fullscreen</button>
+  <button class="btn" id="fullBtn" type="button"><svg class="ic"><use href="#i-full"/></svg><span>Fullscreen</span></button>
 </header>
 
 <main>
@@ -190,66 +310,195 @@ h1{font-size:2.4rem;font-weight:800}h2{font-size:1.5rem;font-weight:750}
   <section class="view" id="h-teams" hidden>
     <div class="thead">
       <div><p class="kicker">Teams and roles</p><h2 id="tSummary">Teams and roles</h2></div>
-      <div class="acts"><button class="btn" id="qrBtn" type="button">Show join code</button><button class="btn" id="lobbyBtn" type="button">Back to lobby</button><button class="btn primary" id="toBrief" type="button">Next: Case briefing</button></div>
+      <div class="acts"><button class="btn" id="qrBtn" type="button">Show join code</button><button class="btn" id="lobbyBtn" type="button">Back to lobby</button><button class="btn primary" data-go="r1" type="button">Next: Round 1</button></div>
     </div>
     <div class="panel latebar" id="lateBar" hidden><b id="lateText"></b><button class="btn primary" id="lateBtn" type="button">Add them to teams</button></div>
     <ol class="tgrid" id="tGrid"></ol>
   </section>
 
-  <section class="view" id="h-brief" hidden>
-    <div class="thead">
-      <div><p class="kicker">Case briefing</p><h2>Should Campus Café accept MoMo?</h2></div>
-      <div class="acts"><button class="btn primary" id="toR1" type="button">Start Round 1</button></div>
-    </div>
-    <div class="briefgrid">
-      <div>
-        <div class="story">
-          <p>Welcome to <strong>Campus Café</strong>, a coffee shop located near a university. The café has a stable customer base and currently accepts cash and bank QR transfers.</p>
-          <p>One day, the management team receives a partnership proposal from MoMo.</p>
-          <p>MoMo offers additional payment options, transaction management tools, potential customer exposure and marketing opportunities.</p>
-          <p>In exchange, Campus Café must pay a <strong>transaction fee of 1%</strong> on every order paid through MoMo.</p>
-          <p class="mission">Your mission is to decide whether the potential benefits justify the additional costs.</p>
-        </div>
-        <ul class="pay" aria-label="Payment methods accepted today">
-          <li class="panel"><b>Cash</b><span>Accepted today. No transaction fee.</span></li>
-          <li class="panel"><b>Bank QR Transfer</b><span>Accepted today. No transaction fee.</span></li>
-        </ul>
-        <ul class="assume" id="mAssume" aria-label="Assumptions"></ul>
-      </div>
-      <div>
-        <aside class="panel offer">
-          <h3>MoMo Partnership Offer</h3>
-          <ul><li>Payment convenience</li><li>Transaction management</li><li>Customer exposure</li><li>Potential marketing opportunities</li></ul>
-          <p class="cost"><b class="num">1%</b><span>fee on every MoMo order</span></p>
-          <p class="fine">This offer and its fee are hypothetical, not MoMo's actual pricing.</p>
-        </aside>
-        <div class="panel dash">
-          <h3>Campus Café today</h3><dl class="metrics num" id="mToday"></dl>
-          <h3 style="color:var(--magenta-hi)">If MoMo is accepted</h3><dl class="metrics momo num" id="mMomo"></dl>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <section class="view" id="h-r1" hidden>
     <div class="thead">
-      <div><p class="kicker" id="r1Kicker">Round 1</p><h2 id="r1Title">Initial decision: what should Campus Café do?</h2></div>
-      <div class="acts"><button class="btn" id="reopenR1" type="button" hidden>Reopen Round 1</button><button class="btn primary" id="closeR1" type="button">Close Round 1</button></div>
+      <div><p class="kicker" id="r1Kicker">Round 1</p><h2 id="r1Title">Should Campus Café accept MoMo?</h2></div>
+      <div class="acts"><button class="btn" id="reopenR1" type="button" hidden>Reopen Round 1</button><button class="btn primary" id="closeR1" type="button">Close Round 1</button><button class="btn primary" id="r1Next" data-go="r2" type="button" hidden>Next: Round 2</button></div>
+    </div>
+    <div class="case">
+      <div class="story">
+        <p><strong>Campus Café</strong> is a coffee shop near a university with a stable customer base. It currently accepts cash and bank QR transfers, both with no transaction fee in this simulation.</p>
+        <p>One day, MoMo proposes a partnership. In exchange, the café pays a <strong>transaction fee of 1%</strong> on every order paid through MoMo.</p>
+        <p class="mission">Your mission is to decide whether the potential benefits justify the additional costs.</p>
+      </div>
+      <aside class="panel offer">
+        <h3>MoMo Partnership Offer</h3>
+        <ul><li>Payment convenience</li><li>Transaction management</li><li>Customer exposure</li><li>Potential marketing opportunities</li></ul>
+        <p class="cost"><b class="num">1%</b><span>fee on every MoMo order</span></p>
+        <p class="fine">This offer and its fee are hypothetical, not MoMo's actual pricing.</p>
+      </aside>
     </div>
     <div class="r1grid">
       <div class="options" id="r1Cards"></div>
       <div class="side">
+        <div class="panel figbox"><h3>Key figures</h3><dl class="num" id="r1Figs"></dl></div>
         <div class="panel stepsbox"><h3>Discuss with your team</h3>
           <ol><li>Discuss the proposal according to your management role.</li><li>Consider potential benefits, costs and risks.</li><li>Select one initial decision.</li><li>Record your decision on the team worksheet.</li></ol>
         </div>
-        <div class="panel figbox"><h3>Key figures</h3><dl class="num" id="r1Figs"></dl></div>
       </div>
     </div>
-    <div class="panel tstrip"><p id="r1Count"></p><div class="tchips" id="r1Chips"></div><span class="fine" id="r1Hint">Select a team to record its decision for it.</span></div>
+    <div class="panel tstrip"><p id="r1Count"></p><div class="tchips" id="r1Chips"></div><span class="fine" id="r1Hint"></span></div>
+  </section>
+
+  <section class="view" id="h-r2" hidden>
+    <div class="thead" style="flex-wrap:nowrap;align-items:center">
+      <div style="display:flex;align-items:center;gap:1.1rem;min-width:0"><span class="flash">MARKET UPDATE!</span><h2 style="font-size:1.25rem">New customer research has arrived. Will your team reconsider its business decision?</h2></div>
+      <div class="acts" style="flex:none"><button class="btn primary" data-go="r3" type="button">Next: Round 3</button></div>
+    </div>
+    <div class="r2grid">
+      <div class="deckzone">
+        <div class="deck" id="deck" aria-hidden="true"></div>
+        <p id="deckCount" class="num" aria-live="polite"></p>
+      </div>
+      <div class="revealzone">
+        <div class="flipwrap"><div class="flip" id="flip"><div class="face back">The latest card is revealed here.</div><div class="face front" id="flipFront" aria-live="polite"></div></div></div>
+        <div class="drawrow">
+          <button class="btn primary" id="drawBtn" type="button">Draw card for Team 1</button>
+          <button class="btn" id="dealBtn" type="button">Deal all remaining cards</button>
+        </div>
+      </div>
+      <div class="panel assign">
+        <h3><span>Team scenarios</span><button class="btn" id="reviewBtn" type="button" style="padding:.35rem .7rem;font-size:.82rem">Review assignments</button></h3>
+        <ol class="board" id="board"></ol>
+        <p class="after" id="r2After" hidden>Your team has received new market information. Review your initial decision and determine whether you should change your strategy.</p>
+        <p class="fine"><svg class="ic" style="vertical-align:-.25em"><use href="#i-lock"/></svg> Business Managers draw on their phones, or draw for a team here. Each team gets one card and it cannot be redrawn. These forecasts are uncertain estimates, not guaranteed outcomes.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="view" id="h-r3" hidden>
+    <div class="thead">
+      <div><p class="kicker" id="r3Kicker">Round 3</p><h2 id="r3Title">Final decision</h2></div>
+      <div class="acts"><button class="btn" id="printBtn" type="button"><svg class="ic"><use href="#i-print"/></svg>Print blank worksheet</button><button class="btn" id="reopenR3" type="button" hidden>Reopen Round 3</button><button class="btn primary" id="closeR3" type="button">Close Round 3</button><button class="btn primary" id="r3Next" data-go="r4" type="button" hidden>Next: Round 4</button></div>
+    </div>
+    <div class="r3grid">
+      <div class="panel r3table"><table id="r3Table"></table></div>
+      <div class="side">
+        <div class="panel whofills"><h3>Business Decision Sheet: who fills in what</h3>
+          <ul>
+            <li><span class="roletag"><svg class="ic"><use href="#i-manager"/></svg>Manager</span><span>Final decision A, B or C, the main reason for it, and the biggest risk.</span></li>
+            <li><span class="roletag"><svg class="ic"><use href="#i-finance"/></svg>Finance</span><span>Expected financial impact.</span></li>
+            <li><span class="roletag"><svg class="ic"><use href="#i-marketing"/></svg>Marketing</span><span>Key business benefit.</span></li>
+            <li><span class="roletag"><svg class="ic"><use href="#i-ops"/></svg>Operations</span><span>One performance metric to track.</span></li>
+          </ul>
+        </div>
+        <p class="fine" id="r3Hint"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="view" id="h-r4" hidden>
+    <div class="arena">
+      <div class="arena-head"><div><p class="kicker">Round 4</p><h2>Pitching arena</h2></div><p class="nowteam">Now pitching<b class="num" id="pitchTeam">Team –</b></p></div>
+      <div class="ring" id="ring"><svg viewBox="0 0 220 220" aria-hidden="true"><circle class="trk" cx="110" cy="110" r="100"/><circle class="prg" id="ringPrg" cx="110" cy="110" r="100" stroke-dasharray="628.32" stroke-dashoffset="0"/></svg><output class="num" id="pitchClock" aria-label="Pitch timer, seconds left">60</output></div>
+      <div class="pctl">
+        <button class="btn primary" id="pStart" type="button"><svg class="ic"><use href="#i-play"/></svg>Start</button>
+        <button class="btn" id="pPause" type="button"><svg class="ic"><use href="#i-pause"/></svg>Pause</button>
+        <button class="btn" id="pReset" type="button"><svg class="ic"><use href="#i-reset"/></svg>Reset</button>
+        <button class="btn" id="pNext" type="button">Next Team<svg class="ic"><use href="#i-next"/></svg></button>
+        <button class="btn" id="pSound" type="button" aria-pressed="true"><svg class="ic"><use href="#i-sound"/></svg><span>Sound on</span></button>
+      </div>
+      <ol class="pitchbar" id="pitchBar" aria-label="One-minute pitch structure"></ol>
+    </div>
+    <div class="panel lineup">
+      <h3 style="display:flex;justify-content:space-between;align-items:center">Presenting teams<button class="btn primary" data-go="sim" type="button" style="padding:.35rem .8rem;font-size:.85rem">Next: Debrief</button></h3>
+      <ol class="slots" id="slots"></ol>
+      <div><p class="fine" style="margin-bottom:.4rem">Choose the four teams in pitching order.</p><div class="tchips" id="pitchChips"></div></div>
+      <p class="fine">A pitch is judged on the quality of its reasoning, not only on its projected profit. There is no leaderboard.</p>
+    </div>
+  </section>
+
+  <section class="view" id="h-sim" hidden>
+    <div class="thead">
+      <div><p class="kicker">Expert debrief</p><h2>Business profit simulator</h2></div>
+      <div class="acts"><p class="be"><b class="num">2</b>extra orders a day is the smallest whole number that raises profit.</p><button class="btn primary" data-go="talk" type="button">Next: Guest speaker</button></div>
+    </div>
+    <div class="simL">
+      <div class="panel slider">
+        <label for="simX">Additional orders per day <b class="num" id="simXv">0</b></label>
+        <input type="range" id="simX" min="0" max="5" step="1" value="0">
+        <div class="ticks num" aria-hidden="true"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div>
+      </div>
+      <div class="panel net neg" id="simNet" aria-live="polite">
+        <div><p class="lab">Net change in daily profit</p><p class="verdict" id="simVerdict"></p></div>
+        <p class="val num" id="simNetV"></p>
+      </div>
+      <div class="tiles num">
+        <div class="tile"><span>Total daily orders</span><b id="simOrders"></b></div>
+        <div class="tile"><span>Total MoMo transactions</span><b id="simMomo"></b></div>
+        <div class="tile"><span>Additional revenue</span><b id="simRev"></b></div>
+        <div class="tile"><span>Total transaction fees</span><b id="simFees"></b></div>
+        <div class="tile" style="grid-column:span 2"><span>Total daily profit with MoMo</span><b id="simTotal"></b></div>
+        <div class="tile wide"><span>Compared with today's profit of VND 2,000,000</span><span class="cmp" id="simCmp"></span></div>
+      </div>
+    </div>
+    <div class="simR">
+      <div class="panel chart" id="chartBox">
+        <h3>Daily profit change for each outcome<small>VND per day versus today. Green ▲ rises, red ▼ falls. Select a bar to load it.</small></h3>
+        <svg id="chart" viewBox="0 0 640 258" role="group" aria-label="Bar chart of daily profit change for zero to five additional orders"></svg>
+        <div class="tip" id="tip" hidden></div>
+      </div>
+      <dl class="panel math num" id="simMath" aria-label="Calculation steps"></dl>
+    </div>
+    <div class="notes">
+      <p><b>More transactions do not automatically mean more profit.</b> With no extra orders, 40 existing orders still move to MoMo and each one now carries a 500 VND fee.</p>
+      <p><b>This simulator only measures money</b> under simplified assumptions. It does not put a number on strategic or operational benefits such as convenience, transaction records or customer exposure.</p>
+    </div>
+  </section>
+
+  <section class="view" id="h-talk" hidden>
+    <div class="thead"><div><p class="kicker">Expert debrief</p><h2>Questions for our guest speaker</h2></div><div class="acts"><button class="btn" data-go="sim" type="button">Back to the simulator</button></div></div>
+    <ol class="qs">
+      <li class="panel">Why would merchants pay e-wallet transaction fees when bank QR transfers are free?</li>
+      <li class="panel">How can merchants distinguish genuine additional sales from existing customers switching payment methods?</li>
+      <li class="panel">What metrics should a real business monitor before continuing an e-wallet partnership?</li>
+    </ol>
+    <div>
+      <div class="panel takeaway"><h3>Final learning takeaway</h3><blockquote>An e-wallet creates sustainable business value when the benefits it delivers to customers and merchants justify the costs involved.</blockquote></div>
+      <div class="topics">
+        <div class="panel topic"><h3><span>Topic 1</span> How E-wallets Work</h3><p>Value creation for consumers, merchants and payment intermediaries.</p></div>
+        <div class="panel topic"><h3><span>Topic 2</span> How E-wallets Make Money</h3><p>Revenue, transaction fees, costs and sustainable profitability.</p></div>
+      </div>
+    </div>
   </section>
 </main>
 
 <dialog id="dlg" aria-labelledby="dlgTitle"><div id="dlgBody"></div></dialog>
+
+<div id="printRoot" class="ws">
+  <h1>The Café Dilemma: Business Decision Worksheet</h1>
+  <p class="sub">Should Your Café Accept MoMo? RMIT FinTech Club workshop, Inside the E-wallet.</p>
+  <table><tr><th style="width:22%">Team number</th><td style="width:12%"></td><th style="width:22%">Business Manager</th><td></td></tr>
+  <tr><th>Finance Representative</th><td colspan="1"></td><th>Marketing Representative</th><td></td></tr>
+  <tr><th>Operations Representative</th><td colspan="3"></td></tr></table>
+  <div class="cols">
+    <div><h2>Campus Café today</h2>
+      <table><tr><td>Existing daily orders</td><td>100</td></tr><tr><td>Average order value</td><td>VND 50,000</td></tr><tr><td>Profit per order before MoMo fees</td><td>VND 20,000</td></tr><tr><td>Existing daily revenue</td><td>VND 5,000,000</td></tr><tr><td>Existing daily profit</td><td>VND 2,000,000</td></tr></table></div>
+    <div><h2>If MoMo is accepted</h2>
+      <table><tr><td>Existing orders switching to MoMo</td><td>40 per day</td></tr><tr><td>Potential additional orders</td><td>0–5 per day</td></tr><tr><td>MoMo transaction fee</td><td>1% of each MoMo order</td></tr></table>
+      <p style="font-size:8.5pt;margin:4pt 0 0;color:#444">One order is one cup of coffee. All additional orders are paid through MoMo. Existing demand is unchanged. No implementation costs.</p></div>
+  </div>
+  <h2>Round 1: Initial decision</h2>
+  <div class="choice"><span><span class="box"></span>A. Reject: keep cash and bank QR only</span><span><span class="box"></span>B. Accept: add MoMo</span><span><span class="box"></span>C. Run a pilot for seven days</span></div>
+  <h2>Round 2: Market card your team received</h2>
+  <div class="choice"><span><span class="box"></span>Low Demand (0–1 additional orders per day)</span><span><span class="box"></span>Moderate Demand (2–3)</span><span><span class="box"></span>High Demand (4–5)</span></div>
+  <p style="font-size:8.5pt;margin:2pt 0 0;color:#444">The card is assigned by the host's random draw. Forecasts are uncertain estimates, not guaranteed outcomes.</p>
+  <h2>Round 3: Final decision</h2>
+  <div class="choice"><span><span class="box"></span>A. Reject</span><span><span class="box"></span>B. Accept</span><span><span class="box"></span>C. Run a pilot</span></div>
+  <p class="q">Main reason for the decision</p><div class="line"></div><div class="line"></div>
+  <p class="q">Expected financial impact</p><div class="line"></div><div class="line"></div>
+  <div class="cols"><div><p class="q">Key business benefit</p><div class="line"></div><div class="line"></div></div><div><p class="q">Biggest risk</p><div class="line"></div><div class="line"></div></div></div>
+  <p class="q">One performance metric to track</p><div class="line"></div>
+  <h2>Round 4: One-minute pitch</h2>
+  <table><tr><th>10 seconds</th><th>20 seconds</th><th>15 seconds</th><th>15 seconds</th></tr><tr><td>Announce your final decision.</td><td>Explain your reasoning using the available data.</td><td>Explain potential benefits and risks.</td><td>Identify one metric to track.</td></tr></table>
+  <p class="foot">All figures and the commercial offer are hypothetical and for education only. They are not MoMo's actual pricing. This workshop is not sponsored or endorsed by MoMo.</p>
+</div>
 
 <script src="config.js"></script>
 <script src="vendor/qrcode.js"></script>
@@ -258,10 +507,15 @@ h1{font-size:2.4rem;font-weight:800}h2{font-size:1.5rem;font-weight:750}
 (function(){
 'use strict';
 var $=function(s){return document.querySelector(s)};
-var KEY='cafe-host-v1', PINKEY='cafe-host-pin', ROLES=window.CAFE_ROLES, OPT=window.CAFE_OPTIONS, FIG=window.CAFE_FIGURES, Clock=window.CafeClock, esc=window.cafeEsc, Net=window.CafeNet;
-var VIEWS=['h-setup','h-lobby','h-teams','h-brief','h-r1'], STEPS=[['roles','Teams'],['brief','Briefing'],['r1','Round 1']], lastLeft=-1, actx=null;
+var KEY='cafe-host-v1', PINKEY='cafe-host-pin', SOUNDKEY='cafe-host-sound';
+var ROLES=window.CAFE_ROLES, OPT=window.CAFE_OPTIONS, FIG=window.CAFE_FIGURES, SCEN=window.CAFE_SCEN, FIELDS=window.CAFE_FIELDS, PITCH=window.CAFE_PITCH,
+    Clock=window.CafeClock, calc=window.cafeCalc, F=window.cafeFmt, esc=window.cafeEsc, Net=window.CafeNet;
+var VIEWS=['h-setup','h-lobby','h-teams','h-r1','h-r2','h-r3','h-r4','h-sim','h-talk'];
+var STEPS=[['roles','Teams'],['r1','Round 1'],['r2','Round 2'],['r3','Round 3'],['r4','Round 4'],['sim','Debrief']];
 var saved=null, state=null, pinRequired=false, restoring=false, lastQr='', seen={}, net, failCount=0;
+var lastLeft={}, actx=null, sound=true, shownDraw='', pickTeam=null;
 try{saved=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
+try{sound=localStorage.getItem(SOUNDKEY)!=='off'}catch(e){}
 if(saved&&(!saved.room||!saved.hostKey))saved=null;
 function store(){try{saved?localStorage.setItem(KEY,JSON.stringify(saved)):localStorage.removeItem(KEY)}catch(e){}}
 function pin(){var v=$('#pin').value.trim();if(v){try{sessionStorage.setItem(PINKEY,v)}catch(e){}return v}try{return sessionStorage.getItem(PINKEY)||''}catch(e){return ''}}
@@ -269,6 +523,15 @@ function pin(){var v=$('#pin').value.trim();if(v){try{sessionStorage.setItem(PIN
 function show(id){VIEWS.forEach(function(v){$('#'+v).hidden=v!==id})}
 function setupError(msg){var e=$('#setupErr');e.hidden=!msg;e.textContent=msg||''}
 function tag(r){var R=ROLES[r];return R?'<span class="roletag"><svg class="ic"><use href="#'+R.icon+'"/></svg>'+esc(R.short)+'</span>':''}
+function scChip(c){var S=SCEN[c];return '<span class="sc '+c+'"><span class="bars" data-n="'+S.bars+'"><i></i><i></i><i></i></span>'+esc(S.name)+'</span>'}
+function optShort(c){return c?c+'. '+OPT[c].title:''}
+function teamById(id){return state?state.teams.filter(function(t){return t.id===id})[0]||null:null}
+function active(){return state.teams.filter(function(t){return t.members.length})}
+function closedR(k){return !!(state.closed&&state.closed[k])}
+
+/* ---------- static content ---------- */
+$('#r1Figs').innerHTML=[['Existing daily orders','100'],['Average order value','VND 50,000'],['Profit per order before fees','VND 20,000'],['Orders switching to MoMo','40 per day'],['Potential additional orders','0–5 per day'],['MoMo transaction fee','1%']].map(function(r){return '<dt>'+esc(r[0])+'</dt><dd>'+esc(r[1])+'</dd>'}).join('');
+$('#pitchBar').innerHTML=PITCH.map(function(p){return '<li><b>'+p[0]+' seconds</b>'+esc(p[1])+'</li>'}).join('');
 
 /* ---------- team maths (same rule as the server) ---------- */
 function autoTeams(n){return Math.max(1,Math.min(10,Math.round(n/4)))}
@@ -291,79 +554,63 @@ function joinUrl(){
 }
 function qrSvg(text){var q=qrcode(0,'M');q.addData(text);q.make();return q.createSvgTag({cellSize:8,margin:2,scalable:true})}
 
-/* ---------- rendering ---------- */
-// static case data
-$('#mToday').innerHTML=FIG.today.map(function(r){return '<div class="metric"><dt>'+esc(r[0])+'</dt><dd>'+esc(r[1])+'</dd></div>'}).join('');
-$('#mMomo').innerHTML=FIG.momo.map(function(r){return '<div class="metric"><dt>'+esc(r[0])+'</dt><dd>'+esc(r[1])+'</dd></div>'}).join('');
-$('#mAssume').innerHTML=FIG.assume.map(function(a){return '<li>'+esc(a)+'</li>'}).join('');
-$('#r1Figs').innerHTML=FIG.today.slice(0,3).concat(FIG.momo).map(function(r){return '<dt>'+esc(r[0])+'</dt><dd>'+esc(r[1])+'</dd>'}).join('');
-
-function curTimer(){return state&&state.phase==='started'&&state.timers?state.timers[state.stage]||null:null}
-function paintTimer(){
-  var t=curTimer(),box=$('#timer');box.hidden=!t;if(!t){lastLeft=-1;return}
-  var l=Clock.left(t);
-  $('#tClock').textContent=Clock.text(l);
-  box.classList.toggle('low',t.running&&l>0&&l<=10000);box.classList.toggle('over',l<=0);
-  $('#tToggle').innerHTML='<svg class="ic"><use href="#i-'+(t.running&&l>0?'pause':'play')+'"/></svg>';
-  $('#tToggle').setAttribute('aria-label',t.running&&l>0?'Pause timer':'Start timer');
-  if(lastLeft>0&&l<=0&&t.running)beep();
-  lastLeft=l;
-}
+/* ---------- countdowns and sound ---------- */
+function stageKey(){if(!state||state.phase!=='started')return null;var s=state.stage;return s==='sim'||s==='talk'?'debrief':(s==='r1'||s==='r2'||s==='r3'||s==='r4')?s:null}
+function curTimer(){var k=stageKey();return k&&state.timers?state.timers[k]:null}
+function audio(){try{var C=window.AudioContext||window.webkitAudioContext;if(C){actx=actx||new C();if(actx.state==='suspended')actx.resume()}}catch(e){}}
 function beep(){
-  try{var C=window.AudioContext||window.webkitAudioContext;if(!C)return;actx=actx||new C();if(actx.state==='suspended')actx.resume();
+  if(!sound)return;
+  try{audio();if(!actx)return;
     [0,.28,.56].forEach(function(d,i){var o=actx.createOscillator(),g=actx.createGain();o.frequency.value=i===2?1175:880;
       g.gain.setValueAtTime(.0001,actx.currentTime+d);g.gain.exponentialRampToValueAtTime(.3,actx.currentTime+d+.02);g.gain.exponentialRampToValueAtTime(.0001,actx.currentTime+d+.24);
       o.connect(g);g.connect(actx.destination);o.start(actx.currentTime+d);o.stop(actx.currentTime+d+.26)})}catch(e){}
 }
-function renderSteps(){
-  var nav=$('#stepsNav'),on=state&&state.phase==='started';nav.hidden=!on;if(!on)return;
-  var cur=state.stage==='brief'?1:(state.stage==='r1'||state.stage==='r1done')?2:0,late=state.players.filter(function(p){return p.late}).length;
-  nav.innerHTML=STEPS.map(function(sx,i){var target=sx[0]==='r1'&&state.stage==='r1done'?'r1done':sx[0];
-    return '<button type="button" class="'+(i<cur?'done':i===cur?'now':'')+'" data-stage="'+target+'"'+(i===cur?' aria-current="step"':'')+'><b>'+(i<cur?'✓':i+1)+'</b>'+sx[1]+(i===0&&late?' <small>+'+late+' late</small>':'')+'</button>'}).join('');
-}
-function renderRound(){
-  var done=state.stage==='r1done',T=state.teams,decided=T.filter(function(t){return t.r1&&t.r1.choice});
-  $('#r1Kicker').textContent=done?'Round 1 is closed':'Round 1';
-  $('#r1Title').textContent=done?'Initial decisions':'Initial decision: what should Campus Café do?';
-  $('#closeR1').hidden=done;$('#reopenR1').hidden=!done;
-  $('#r1Cards').innerHTML=['A','B','C'].map(function(k){
-    var who=T.filter(function(t){return t.r1&&t.r1.choice===k});
-    return '<div class="opt"><span class="letter">'+k+'</span><span class="oname">OPTION '+k+'</span><span class="otitle">'+esc(OPT[k].title.toUpperCase())+'</span><span class="odesc">'+esc(OPT[k].desc)+'</span>'+
-      (done?'<span class="tally"><b class="num">'+who.length+'</b> '+(who.length===1?'team':'teams')+'</span><span class="who">'+(who.length?who.map(function(t){return '<span>Team '+t.id+'</span>'}).join(''):'<em>No team chose this</em>')+'</span>':'')+'</div>'}).join('');
-  $('#r1Count').innerHTML=done
-    ?(decided.length===T.length?'All <b class="num">'+T.length+'</b> teams decided':'<b class="num">'+(T.length-decided.length)+'</b> without a decision')
-    :'<b class="num">'+decided.length+'</b> of '+T.length+' teams have locked in';
-  $('#r1Chips').innerHTML=T.map(function(t){var c=t.r1&&t.r1.choice;
-    return '<button type="button" class="tchip'+(c?' ok':'')+'" data-rec-team="'+t.id+'">Team '+t.id+(c?(done?' <b>'+c+'</b>':' <svg class="ic"><use href="#i-check"/></svg>'):'')+'</button>'}).join('');
-  $('#r1Hint').textContent=done?'Select a team to correct its recorded decision.':'Decisions stay hidden until you close the round. Select a team to record one for it.';
-  show('h-r1');
+function crossed(key,t,l){var was=lastLeft[key];lastLeft[key]=l;if(was>0&&l<=0&&t.running)beep()}
+function paintTimer(){
+  var t=curTimer(),box=$('#timer');box.hidden=!t;
+  if(t){var l=Clock.left(t),run=t.running&&l>0;
+    $('#tClock').textContent=Clock.text(l);
+    box.classList.toggle('low',run&&l<=10000);box.classList.toggle('over',l<=0);
+    $('#tToggle').innerHTML='<svg class="ic"><use href="#i-'+(run?'pause':'play')+'"/></svg>';
+    $('#tToggle').setAttribute('aria-label',run?'Pause timer':'Start timer');
+    crossed(stageKey(),t,l);
+  }
+  if(state&&state.phase==='started'&&state.stage==='r4'&&state.timers){
+    var p=state.timers.pitch,pl=Clock.left(p),ring=$('#ring'),over=pl<=0;
+    $('#pitchClock').textContent=over?"Time's up":String(Math.ceil(pl/1000));
+    $('#ringPrg').setAttribute('stroke-dashoffset',String(628.32*(1-pl/p.dur)));
+    ring.classList.toggle('low',!over&&pl<=10000);ring.classList.toggle('over',over);
+    var el=(p.dur-pl)/1000,act=over?4:(pl===p.dur&&!p.running)?-1:el<10?0:el<30?1:el<45?2:3;
+    Array.prototype.forEach.call($('#pitchBar').children,function(li,i){li.classList.toggle('act',i===act);li.classList.toggle('past',i<act)});
+    $('#pStart').disabled=p.running&&!over;$('#pPause').disabled=!(p.running&&!over);
+    crossed('pitch',p,pl);
+  }
 }
 
-function render(){
-  renderSteps();paintTimer();
-  if(!state){show('h-setup');$('#roomBadge').hidden=true;return}
-  $('#roomBadge').hidden=false;$('#roomBadge').textContent='Room '+state.room;
-  var url=joinUrl();
-  if(lastQr!==url){lastQr=url;$('#qrBox').innerHTML=qrSvg(url)}
-  $('#joinUrl').textContent=url.replace(/^https?:\/\//,'').replace(/\/\?room=.*$/,'').replace(/\?room=.*$/,'');
-  $('#codeBig').textContent=state.room;
+/* ---------- rendering ---------- */
+function renderSteps(){
+  var nav=$('#stepsNav'),on=state&&state.phase==='started';nav.hidden=!on;document.body.classList.toggle('playing',!!on);if(!on)return;
+  var st=state.stage==='talk'?'sim':state.stage,cur=0;STEPS.forEach(function(x,i){if(x[0]===st)cur=i});
+  var late=state.players.filter(function(p){return p.late}).length;
+  nav.innerHTML=STEPS.map(function(x,i){
+    return '<button type="button" class="'+(i<cur?'done':i===cur?'now':'')+'" data-go="'+x[0]+'"'+(i===cur?' aria-current="step"':'')+'><b>'+(i<cur?'✓':i+1)+'</b>'+x[1]+(i===0&&late?' <small>+'+late+' late</small>':'')+'</button>'}).join('');
+}
+function renderLobby(){
   var P=state.players,n=P.length;
-  if(state.phase==='lobby'){
-    $('#pCount').textContent=n;$('#pCountLabel').textContent=n===1?'player in the room':'players in the room';
-    $('#pList').innerHTML=n?P.map(function(p){var isNew=!seen[p.id];seen[p.id]=1;
-      return '<li class="'+(p.connected?'':'off')+(isNew?' new':'')+'"'+(isNew?'':' style="animation:none"')+'>'+esc(p.name)+'<button class="x" type="button" data-remove="'+p.id+'" aria-label="Remove '+esc(p.name)+'">×</button></li>'}).join('')
-      :'<li class="empty" style="border:0;background:none;animation:none">Nobody has joined yet. Players scan the code or open the link and type the room code.</li>';
-    var t=teamCount(n,state.teamTarget);
-    $('#tCount').textContent=t||autoTeams(0);
-    $('#tAuto').setAttribute('aria-pressed',state.teamTarget?'false':'true');
-    $('#tMinus').disabled=t<=1;$('#tPlus').disabled=t>=Math.min(10,n);
-    $('#split').textContent=splitText(n,state.teamTarget);
-    $('#startBtn').disabled=!n;
-    show('h-lobby');return;
-  }
-  if(state.stage==='brief'){show('h-brief');return}
-  if(state.stage==='r1'||state.stage==='r1done'){renderRound();return}
-  var byId={};P.forEach(function(p){byId[p.id]=p});
+  $('#pCount').textContent=n;$('#pCountLabel').textContent=n===1?'player in the room':'players in the room';
+  $('#pList').innerHTML=n?P.map(function(p){var isNew=!seen[p.id];seen[p.id]=1;
+    return '<li class="'+(p.connected?'':'off')+(isNew?' new':'')+'"'+(isNew?'':' style="animation:none"')+'>'+esc(p.name)+'<button class="x" type="button" data-remove="'+p.id+'" aria-label="Remove '+esc(p.name)+'">×</button></li>'}).join('')
+    :'<li class="empty" style="border:0;background:none;animation:none">Nobody has joined yet. Players scan the code or open the link and type the room code.</li>';
+  var t=teamCount(n,state.teamTarget);
+  $('#tCount').textContent=t||autoTeams(0);
+  $('#tAuto').setAttribute('aria-pressed',state.teamTarget?'false':'true');
+  $('#tMinus').disabled=t<=1;$('#tPlus').disabled=t>=Math.min(10,n);
+  $('#split').textContent=splitText(n,state.teamTarget);
+  $('#startBtn').disabled=!n;
+  show('h-lobby');
+}
+function renderTeams(){
+  var P=state.players,n=P.length,byId={};P.forEach(function(p){byId[p.id]=p});
   var late=P.filter(function(p){return p.late}),placed=n-late.length,off=P.filter(function(p){return !p.connected&&!p.late}).length;
   $('#tSummary').textContent=placed+(placed===1?' player in ':' players in ')+state.teams.length+(state.teams.length===1?' team':' teams')+(off?' ('+off+' offline)':'');
   $('#lateBar').hidden=!late.length;
@@ -375,14 +622,140 @@ function render(){
       :'<p class="none">No members</p>')+'</li>'}).join('');
   show('h-teams');
 }
+function renderR1(){
+  var done=closedR('r1'),T=active(),decided=T.filter(function(t){return t.r1.choice}),anyCard=T.some(function(t){return t.card});
+  $('#r1Kicker').textContent=done?'Round 1 is closed':'Round 1';
+  $('#r1Title').textContent=done?'Initial decisions':'Should Campus Café accept MoMo?';
+  $('#closeR1').hidden=done;$('#reopenR1').hidden=!done||anyCard;$('#r1Next').hidden=!done;
+  $('#r1Cards').innerHTML=['A','B','C'].map(function(k){
+    var who=T.filter(function(t){return t.r1.choice===k});
+    return '<div class="opt"><div class="ohead"><span class="letter">'+k+'</span><span><span class="oname">OPTION '+k+'</span><span class="otitle">'+esc(OPT[k].title.toUpperCase())+'</span></span></div><span class="odesc">'+esc(OPT[k].desc)+'</span>'+
+      (done?'<span class="who"><span class="tally" style="background:none;padding:0"><b class="num">'+who.length+'</b> '+(who.length===1?'team':'teams')+'</span>'+who.map(function(t){return '<span>Team '+t.id+'</span>'}).join('')+'</span>':'')+'</div>'}).join('');
+  $('#r1Count').innerHTML=done
+    ?(decided.length===T.length?'All <b class="num">'+T.length+'</b> teams decided':'<b class="num">'+(T.length-decided.length)+'</b> without a decision')
+    :'<b class="num">'+decided.length+'</b> of '+T.length+' teams have locked in';
+  $('#r1Chips').innerHTML=T.map(function(t){var c=t.r1.choice;
+    return '<button type="button" class="tchip'+(c?' ok':'')+'" data-rec-team="'+t.id+'">Team '+t.id+(c?(done?' <b>'+c+'</b>':' <svg class="ic"><use href="#i-check"/></svg>'):'')+'</button>'}).join('');
+  $('#r1Hint').textContent=done?'Select a team to correct its recorded decision.':'Decisions stay hidden until you close the round. Select a team to record one for it.';
+  show('h-r1');
+}
+function nextDraw(){var T=active().filter(function(t){return !t.card});if(!T.length)return null;var p=T.filter(function(t){return t.id===pickTeam})[0];return p||T[0]}
+function renderR2(){
+  var left=state.deck.length,h='';
+  for(var i=0;i<left;i++)h+='<div class="cardback" style="transform:translate('+((left-1-i)*.16)+'rem,'+((left-1-i)*.2)+'rem) rotate('+((i%3-1)*.8)+'deg)"><b>?</b></div>';
+  $('#deck').innerHTML=h;$('#deck').classList.toggle('empty',!left);
+  $('#deckCount').innerHTML=left+' of '+state.deckSize+' cards remaining<span>3 Low, 4 Moderate, 3 High Demand at the start</span>';
+  var ld=teamById(state.lastDraw),fl=$('#flip');
+  if(ld&&ld.card){var S=SCEN[ld.card],sig=ld.id+':'+ld.card;
+    $('#flipFront').innerHTML='<span class="fteam">Team '+ld.id+'</span><span class="fname"><span class="bars" data-n="'+S.bars+'"><i></i><i></i><i></i></span>'+esc(S.name)+'</span><span class="fdesc">'+esc(S.desc)+'</span><span class="fx"><span>Expected additional orders</span><b class="num">'+S.range+' per day</b></span>';
+    fl.classList.add('shown');
+    if(shownDraw!==sig){shownDraw=sig;fl.classList.remove('deal');void fl.offsetWidth;fl.classList.add('deal')}
+  }else{shownDraw='';fl.classList.remove('shown','deal');$('#flipFront').innerHTML=''}
+  var nx=nextDraw(),waiting=active().filter(function(t){return !t.card}).length;
+  $('#drawBtn').hidden=!nx;$('#dealBtn').hidden=waiting<2;
+  if(nx)$('#drawBtn').textContent='Draw card for Team '+nx.id;
+  $('#board').innerHTML=active().map(function(t){
+    var cls=t.card?(t.id===state.lastDraw?'just':''):('wait'+(nx&&nx.id===t.id?' nextup':''));
+    var inner='<b>Team '+t.id+'</b>'+(t.card?scChip(t.card)+'<span class="num" style="color:var(--ink2);font-size:.85rem">'+SCEN[t.card].range+'</span>':'<span class="sc">'+(nx&&nx.id===t.id?'Next to draw':'Waiting')+'</span>');
+    return '<li class="'+cls+'">'+(t.card?inner:'<button type="button" data-pick="'+t.id+'" title="Draw for Team '+t.id+' next">'+inner+'</button>')+'</li>'}).join('');
+  $('#r2After').hidden=!!nx;
+  show('h-r2');
+}
+function sheetCount(t){return FIELDS.filter(function(f){return t.r3.fields[f[0]]}).length}
+function renderR3(){
+  var done=closedR('r3'),T=active(),locked=T.filter(function(t){return t.r3.choice}).length;
+  $('#r3Kicker').textContent=done?'Round 3 is closed':'Round 3: '+locked+' of '+T.length+' teams have locked in';
+  $('#r3Title').textContent=done?'Final decisions':'Final decision';
+  $('#closeR3').hidden=done;$('#reopenR3').hidden=!done;$('#r3Next').hidden=!done;
+  $('#r3Table').innerHTML='<tr><th>Team</th><th>Market card</th><th>Initial decision</th><th>Final decision</th><th>Sheet</th></tr>'+T.map(function(t){
+    var fin=done?(t.r3.choice?'<span class="fin">'+esc(optShort(t.r3.choice))+'</span>':'<span class="muted">No decision</span>')
+               :(t.r3.choice?'<span class="okk"><svg class="ic"><use href="#i-check"/></svg>Locked in</span>':'<span class="muted">Deciding…</span>');
+    return '<tr data-sheet="'+t.id+'" tabindex="0"><td><b>Team '+t.id+'</b></td><td>'+(t.card?scChip(t.card)+' <span class="muted num">'+SCEN[t.card].range+'</span>':'<span class="muted">No card</span>')+'</td><td>'+(t.r1.choice?esc(optShort(t.r1.choice)):'<span class="muted">Not recorded</span>')+'</td><td>'+fin+'</td><td class="num">'+sheetCount(t)+' of 5 answers</td></tr>'}).join('');
+  $('#r3Hint').textContent=done?'Select a team to open its sheet or correct its recorded decision. No decision is marked right or wrong.':'Final decisions stay hidden until you close the round. Select a team to open its sheet or record a decision for it.';
+  show('h-r3');
+}
+function renderR4(){
+  var L=state.pitch.lineup,idx=state.pitch.idx,cur=L[idx];
+  $('#pitchTeam').textContent=cur?'Team '+cur:'Team –';
+  var h='';
+  for(var i=0;i<4;i++){var id=L[i],t=id?teamById(id):null;
+    if(t)h+='<li class="'+(i===idx?'cur':i<idx?'done':'')+'"><span class="ord">'+(i+1)+'</span><span><b>Team '+id+'</b><small>'+(t.card?esc(SCEN[t.card].name):'No card')+'. Initial '+(t.r1.choice||'–')+', final '+(t.r3.choice||'–')+'.</small></span><span class="st">'+(i===idx?'Now pitching':i<idx?'Done':'Up next')+'</span></li>';
+    else h+='<li class="vacant"><span class="ord">'+(i+1)+'</span><span>Not selected yet</span><span></span></li>'}
+  $('#slots').innerHTML=h;
+  $('#pitchChips').innerHTML=active().map(function(t){var p=L.indexOf(t.id);return '<button type="button" class="tchip'+(p>=0?' sel':'')+'" data-pitch-team="'+t.id+'" aria-pressed="'+(p>=0?'true':'false')+'">Team '+t.id+(p>=0?' <b>#'+(p+1)+'</b>':'')+'</button>'}).join('');
+  $('#pNext').disabled=!(idx<L.length-1);
+  $('#pSound').setAttribute('aria-pressed',sound?'true':'false');$('#pSound span').textContent=sound?'Sound on':'Sound off';
+  show('h-r4');
+}
+function barPath(x,w,y0,y1){var h=Math.abs(y1-y0),r=Math.min(5,h),s=y1<y0?1:-1;
+  return 'M'+x+' '+y0+'V'+(y1+s*r)+'Q'+x+' '+y1+' '+(x+r)+' '+y1+'H'+(x+w-r)+'Q'+(x+w)+' '+y1+' '+(x+w)+' '+(y1+s*r)+'V'+y0+'Z'}
+function renderSim(){
+  var x=state.simX||0,c=calc(x);
+  $('#simX').value=x;$('#simXv').textContent=x;
+  var netB=$('#simNet');netB.classList.toggle('pos',c.net>0);netB.classList.toggle('neg',c.net<0);
+  $('#simNetV').textContent=F.signed(c.net);
+  $('#simVerdict').textContent=c.net>0?'▲ Profit rises compared with today':'▼ Profit falls compared with today';
+  $('#simOrders').textContent=c.orders;$('#simMomo').textContent=c.momo;$('#simRev').textContent=F.vnd(c.rev);$('#simFees').textContent=F.vnd(c.fees);$('#simTotal').textContent=F.vnd(c.total);
+  var cmp=$('#simCmp'),ap=Math.abs(c.pct);cmp.className='cmp '+(c.net>0?'pos':'neg');
+  cmp.textContent=(c.net>0?'▲ ':'▼ ')+F.signed(c.net)+' ('+(c.net>0?'+':'−')+ap.toFixed(ap===Math.round(ap)?0:ap<0.1?3:2)+'%)';
+  $('#simMath').innerHTML=
+    '<dt>Extra profit before fees: '+x+' × 20,000</dt><dd>'+F.n(c.gross)+' VND</dd>'+
+    '<dt>MoMo fees: (40 + '+x+') orders × 500 VND (1% of 50,000)</dt><dd>'+F.n(c.fees)+' VND</dd>'+
+    '<dt class="tot">Net change: '+F.n(c.gross)+' − '+F.n(c.fees)+' &nbsp;(same as 19,500 × '+x+' − 20,000)</dt><dd class="tot">'+F.signed(c.net)+'</dd>';
+  var L=58,R=630,T=22,B=206,lo=-38000,hi=90000,y=function(v){return T+(hi-v)/(hi-lo)*(B-T)},band=(R-L)/6,w=44,h='';
+  [-20000,0,20000,40000,60000,80000].forEach(function(v){h+='<line class="'+(v===0?'zero':'grid')+'" x1="'+L+'" x2="'+R+'" y1="'+y(v)+'" y2="'+y(v)+'"/><text x="'+(L-8)+'" y="'+(y(v)+4.5)+'" text-anchor="end">'+(v>0?'+':v<0?'−':'')+Math.abs(v/1000)+(v?'K':'')+'</text>'});
+  h+='<text x="'+R+'" y="'+(y(0)+17)+'" text-anchor="end">0 = today\'s profit</text>';
+  for(var i=0;i<=5;i++){var d=calc(i),cx=L+band*(i+.5),y0=y(0),y1=y(d.net);if(Math.abs(y1-y0)<3)y1=y0+(d.net<0?3:-3);
+    h+='<g class="col'+(i===x?' sel':'')+'" data-x="'+i+'" tabindex="0" role="button" aria-label="'+i+' additional orders: '+F.signed(d.net)+'">'+
+      '<rect class="hit" x="'+(cx-band/2+3)+'" y="'+(T-14)+'" width="'+(band-6)+'" height="'+(B-T+42)+'" rx="8"/>'+
+      '<path class="bar" d="'+barPath(cx-w/2,w,y0,y1)+'" fill="'+(d.net>0?'var(--green)':'var(--red)')+'"/>'+
+      '<text class="v" x="'+cx+'" y="'+(d.net>0?y1-8:y1+18)+'" text-anchor="middle">'+(d.net>0?'+':'−')+F.n(d.net)+'</text>'+
+      '<text class="xl" x="'+cx+'" y="'+(B+20)+'" text-anchor="middle" style="font-size:15px">'+i+'</text></g>'}
+  var bx=L+band*2.5;
+  h+='<text class="callout" x="'+(bx-8)+'" y="'+(y(62000))+'" text-anchor="end">First whole number</text><text class="callout" x="'+(bx-8)+'" y="'+(y(62000)+17)+'" text-anchor="end">that raises profit: 2 orders</text><path class="lead" fill="none" d="M'+bx+' '+(y(62000)-10)+'V'+(y(19000)-26)+'"/><path fill="#fff" d="M'+(bx-5)+' '+(y(19000)-28)+'h10l-5 7z"/>';
+  h+='<text x="'+((L+R)/2)+'" y="'+(B+42)+'" text-anchor="middle">Additional orders per day</text>';
+  $('#chart').innerHTML=h;
+  show('h-sim');
+}
+function render(){
+  renderSteps();
+  if(!state){show('h-setup');$('#roomBadge').hidden=true;paintTimer();return}
+  $('#roomBadge').hidden=false;$('#roomBadge').textContent='Room '+state.room;
+  var url=joinUrl();
+  if(lastQr!==url){lastQr=url;$('#qrBox').innerHTML=qrSvg(url)}
+  $('#joinUrl').textContent=url.replace(/^https?:\/\//,'').replace(/\/\?room=.*$/,'').replace(/\?room=.*$/,'');
+  $('#codeBig').textContent=state.room;
+  if(state.phase==='lobby')renderLobby();
+  else if(state.stage==='r1')renderR1();
+  else if(state.stage==='r2')renderR2();
+  else if(state.stage==='r3')renderR3();
+  else if(state.stage==='r4')renderR4();
+  else if(state.stage==='sim')renderSim();
+  else if(state.stage==='talk')show('h-talk');
+  else renderTeams();
+  paintTimer();
+}
 
 /* ---------- dialogs ---------- */
 var dlg=$('#dlg'),pendingOk=null;
 function openDlg(html){$('#dlgBody').innerHTML=html;if(!dlg.open)dlg.showModal()}
 function confirmBox(title,body,ok,danger,fn){pendingOk=fn;openDlg('<h2 id="dlgTitle">'+esc(title)+'</h2><p>'+esc(body)+'</p><div class="acts"><button class="btn" data-dlg="cancel" type="button">Cancel</button><button class="btn '+(danger?'danger':'primary')+'" data-dlg="ok" type="button">'+esc(ok)+'</button></div>')}
+function recRow(attr,id,cur){return '<div class="recrow">'+['A','B','C'].map(function(k){return '<button class="btn" type="button" '+attr+'="'+k+'" data-team="'+id+'" aria-pressed="'+(cur===k?'true':'false')+'"><b>'+k+'</b>'+esc(OPT[k].title)+'</button>'}).join('')+'</div>'}
+function sheetDlg(id){
+  var t=teamById(id);if(!t)return;
+  openDlg('<h2 id="dlgTitle">Team '+id+': Business Decision Sheet</h2><dl class="sheetd">'+
+    '<div><dt>Initial decision</dt><dd'+(t.r1.choice?'>'+esc(optShort(t.r1.choice)):' class="empty">Not recorded')+'</dd></div>'+
+    '<div><dt>Assigned market scenario</dt><dd'+(t.card?'>'+esc(SCEN[t.card].name)+', '+SCEN[t.card].range+' additional orders per day':' class="empty">No card drawn')+'</dd></div>'+
+    '<div><dt>Final decision</dt><dd'+(t.r3.choice?'>'+esc(optShort(t.r3.choice)):' class="empty">Not locked in')+'</dd></div>'+
+    FIELDS.map(function(f){var v=t.r3.fields[f[0]];return '<div><dt>'+esc(f[1])+'</dt><dd'+(v?'>'+esc(v):' class="empty">Not filled in')+'</dd></div>'}).join('')+
+    '</dl><p>Record the final decision for this team:</p>'+recRow('data-rec3',id,t.r3.choice)+
+    '<div class="acts">'+(t.r3.choice?'<button class="btn danger" type="button" data-rec3="none" data-team="'+id+'">Clear the decision</button>':'')+'<button class="btn primary" data-dlg="cancel" type="button">Close</button></div>');
+}
 dlg.addEventListener('click',function(e){
   var r=e.target.closest('[data-rec]');
   if(r){dlg.close();net.send({type:'host:r1',team:+r.dataset.team,choice:r.dataset.rec==='none'?null:r.dataset.rec});return}
+  var r3=e.target.closest('[data-rec3]');
+  if(r3){dlg.close();net.send({type:'host:r3',team:+r3.dataset.team,choice:r3.dataset.rec3==='none'?null:r3.dataset.rec3});return}
   var b=e.target.closest('[data-dlg]');if(!b)return;dlg.close();var f=pendingOk;pendingOk=null;if(b.dataset.dlg==='ok'&&f)f()});
 dlg.addEventListener('close',function(){pendingOk=null});
 
@@ -419,7 +792,7 @@ net=Net.connect({
   }
 });
 
-/* ---------- actions ---------- */
+/* ---------- actions: lobby ---------- */
 $('#setupForm').addEventListener('submit',function(e){
   e.preventDefault();setupError('');
   if(pinRequired&&!$('#pin').value.trim()){setupError('Enter the host PIN.');$('#pin').focus();return}
@@ -435,38 +808,74 @@ $('#startBtn').addEventListener('click',function(){
   confirmBox('Start the game with '+n+(n===1?' player?':' players?'),splitText(n,state.teamTarget)+' Teams and roles are drawn at random and appear on every phone.'+(off?' '+off+(off===1?' player is':' players are')+' offline right now and will still get a seat.':''),'Start and assign roles',false,function(){net.send({type:'host:start'})});
 });
 $('#closeBtn').addEventListener('click',function(){confirmBox('Close this room?','Everyone is disconnected and the room code stops working. This cannot be undone.','Close room',true,function(){net.send({type:'host:close'})})});
-$('#lobbyBtn').addEventListener('click',function(){confirmBox('Go back to the lobby?','The current teams and roles are thrown away. Players stay in the room and wait for a new start.','Back to lobby',true,function(){net.send({type:'host:lobby'})})});
+$('#lobbyBtn').addEventListener('click',function(){confirmBox('Go back to the lobby?','The current teams, roles, decisions and market cards are thrown away. Players stay in the room and wait for a new start.','Back to lobby',true,function(){net.send({type:'host:lobby'})})});
 $('#lateBtn').addEventListener('click',function(){net.send({type:'host:placeLate'})});
 $('#qrBtn').addEventListener('click',function(){var url=joinUrl();openDlg('<h2 id="dlgTitle">Scan to join</h2><div class="qrbox" style="margin:0 auto">'+qrSvg(url)+'</div><p style="text-align:center;margin-top:.8rem;font-weight:700;color:#fff">'+esc($('#joinUrl').textContent)+'<br>Room code '+esc(state.room)+'</p><p>People who join now wait until you add them to a team.</p><div class="acts"><button class="btn primary" data-dlg="cancel" type="button">Close</button></div>')});
 document.addEventListener('click',function(e){
+  var g=e.target.closest('[data-go]');
+  if(g&&state&&state.phase==='started'){audio();if(g.dataset.go!==state.stage&&!(g.dataset.go==='sim'&&state.stage==='talk'&&g.closest('#stepsNav')))net.send({type:'host:stage',stage:g.dataset.go});return}
   var b=e.target.closest('[data-remove]');if(!b||!state)return;
   var id=b.dataset.remove,p=state.players.filter(function(q){return q.id===id})[0];if(!p)return;
   if(state.phase==='lobby'){net.send({type:'host:remove',id:id});return}
   confirmBox('Remove '+p.name+'?','They leave their team and their role is shared among the teammates who remain.','Remove player',true,function(){net.send({type:'host:remove',id:id})});
 });
-function goStage(st){net.send({type:'host:stage',stage:st})}
-$('#stepsNav').addEventListener('click',function(e){var b=e.target.closest('[data-stage]');if(b&&state&&b.dataset.stage!==state.stage)goStage(b.dataset.stage)});
-$('#toBrief').addEventListener('click',function(){goStage('brief')});
-$('#toR1').addEventListener('click',function(){goStage('r1')});
-$('#reopenR1').addEventListener('click',function(){goStage('r1')});
-$('#closeR1').addEventListener('click',function(){
-  var miss=state.teams.filter(function(t){return !(t.r1&&t.r1.choice)});
-  if(!miss.length){goStage('r1done');return}
-  confirmBox('Close Round 1 now?',(miss.length===1?'Team '+miss[0].id+' has':miss.length+' teams have')+' not locked in a decision yet: '+miss.map(function(t){return 'Team '+t.id}).join(', ')+'. You can still record a decision for them afterwards, or reopen the round.','Close Round 1',false,function(){goStage('r1done')});
-});
-$('#tToggle').addEventListener('click',function(){var t=curTimer();if(!t)return;try{var C=window.AudioContext||window.webkitAudioContext;if(C){actx=actx||new C()}}catch(e){}
-  net.send({type:'host:timer',action:t.running&&Clock.left(t)>0?'pause':'start'})});
+
+/* ---------- actions: rounds ---------- */
+$('#tToggle').addEventListener('click',function(){var t=curTimer();if(!t)return;audio();net.send({type:'host:timer',action:t.running&&Clock.left(t)>0?'pause':'start'})});
 $('#tReset').addEventListener('click',function(){net.send({type:'host:timer',action:'reset'})});
+function closeRound(k,label,next){
+  var miss=active().filter(function(t){return !t[k].choice});
+  var go=function(){net.send({type:'host:round',round:k,closed:true})};
+  if(!miss.length){go();return}
+  confirmBox('Close '+label+' now?',(miss.length===1?'Team '+miss[0].id+' has':miss.length+' teams have')+' not locked in a decision yet: '+miss.map(function(t){return 'Team '+t.id}).join(', ')+'. You can still record a decision for them afterwards, or reopen the round.','Close '+label,false,go);
+}
+$('#closeR1').addEventListener('click',function(){closeRound('r1','Round 1')});
+$('#reopenR1').addEventListener('click',function(){net.send({type:'host:round',round:'r1',closed:false})});
+$('#closeR3').addEventListener('click',function(){closeRound('r3','Round 3')});
+$('#reopenR3').addEventListener('click',function(){net.send({type:'host:round',round:'r3',closed:false})});
 $('#r1Chips').addEventListener('click',function(e){
-  var b=e.target.closest('[data-rec-team]');if(!b)return;var id=+b.dataset.recTeam,t=state.teams.filter(function(x){return x.id===id})[0];if(!t)return;
-  var cur=t.r1&&t.r1.choice;
-  openDlg('<h2 id="dlgTitle">Record the decision of Team '+id+'</h2><p>Use this when a team decided on paper or its Business Manager is offline.</p><div class="recrow">'+['A','B','C'].map(function(k){return '<button class="btn" type="button" data-rec="'+k+'" data-team="'+id+'" aria-pressed="'+(cur===k?'true':'false')+'"><b>'+k+'</b>'+esc(OPT[k].title)+'</button>'}).join('')+'</div><div class="acts">'+(cur?'<button class="btn danger" type="button" data-rec="none" data-team="'+id+'">Clear the decision</button>':'')+'<button class="btn" data-dlg="cancel" type="button">Cancel</button></div>');
+  var b=e.target.closest('[data-rec-team]');if(!b)return;var id=+b.dataset.recTeam,t=teamById(id);if(!t)return;
+  var cur=t.r1.choice;
+  openDlg('<h2 id="dlgTitle">Record the decision of Team '+id+'</h2><p>Use this when a team decided on paper or its Business Manager is offline.</p>'+recRow('data-rec',id,cur)+'<div class="acts">'+(cur?'<button class="btn danger" type="button" data-rec="none" data-team="'+id+'">Clear the decision</button>':'')+'<button class="btn" data-dlg="cancel" type="button">Cancel</button></div>');
 });
-setInterval(paintTimer,250);
+$('#drawBtn').addEventListener('click',function(){var n=nextDraw();if(n){pickTeam=null;net.send({type:'host:draw',team:n.id})}});
+$('#dealBtn').addEventListener('click',function(){pickTeam=null;net.send({type:'host:draw',all:true})});
+$('#board').addEventListener('click',function(e){var b=e.target.closest('[data-pick]');if(b){pickTeam=+b.dataset.pick;renderR2()}});
+$('#reviewBtn').addEventListener('click',function(){
+  var cnt={low:0,mod:0,high:0};active().forEach(function(t){if(t.card)cnt[t.card]++});
+  openDlg('<h2 id="dlgTitle">Assigned scenarios</h2><p>Cards drawn so far: '+cnt.low+' Low, '+cnt.mod+' Moderate, '+cnt.high+' High Demand. '+state.deck.length+' of '+state.deckSize+' cards remain in the deck.</p><div style="overflow-x:auto"><table><tr><th>Team</th><th>Initial decision</th><th>Market scenario</th><th>Additional orders</th></tr>'+
+    active().map(function(t){return '<tr><td><b>Team '+t.id+'</b></td><td>'+(t.r1.choice?esc(optShort(t.r1.choice)):'Not recorded')+'</td><td>'+(t.card?esc(SCEN[t.card].name):'Not drawn')+'</td><td class="num">'+(t.card?SCEN[t.card].range+' per day':'')+'</td></tr>'}).join('')+'</table></div><div class="acts"><button class="btn primary" data-dlg="cancel" type="button">Close</button></div>');
+});
+$('#r3Table').addEventListener('click',function(e){var r=e.target.closest('[data-sheet]');if(r)sheetDlg(+r.dataset.sheet)});
+$('#r3Table').addEventListener('keydown',function(e){var r=e.target.closest('[data-sheet]');if(r&&(e.key==='Enter'||e.key===' ')){e.preventDefault();sheetDlg(+r.dataset.sheet)}});
+$('#printBtn').addEventListener('click',function(){window.print()});
+$('#pitchChips').addEventListener('click',function(e){
+  var b=e.target.closest('[data-pitch-team]');if(!b)return;var id=+b.dataset.pitchTeam,L=state.pitch.lineup.slice(),p=L.indexOf(id);
+  if(p>=0)L.splice(p,1);else if(L.length>=4){openDlg('<h2 id="dlgTitle">Four teams are already selected</h2><p>Remove one first.</p><div class="acts"><button class="btn primary" data-dlg="cancel" type="button">Close</button></div>');return}else L.push(id);
+  net.send({type:'host:pitch',action:'lineup',lineup:L});
+});
+$('#pStart').addEventListener('click',function(){audio();net.send({type:'host:pitch',action:'start'})});
+$('#pPause').addEventListener('click',function(){net.send({type:'host:pitch',action:'pause'})});
+$('#pReset').addEventListener('click',function(){net.send({type:'host:pitch',action:'reset'})});
+$('#pNext').addEventListener('click',function(){net.send({type:'host:pitch',action:'next'})});
+$('#pSound').addEventListener('click',function(){sound=!sound;try{localStorage.setItem(SOUNDKEY,sound?'on':'off')}catch(e){}if(sound)beep();renderR4()});
+function setX(x){if(!state)return;state.simX=x;renderSim();net.send({type:'host:sim',x:x})}
+$('#simX').addEventListener('input',function(){setX(+this.value)});
+var tip=$('#tip'),chartBox=$('#chartBox');
+function showTip(g){var d=calc(+g.dataset.x),b=g.querySelector('.bar').getBoundingClientRect(),r=chartBox.getBoundingClientRect();
+  tip.innerHTML='<b>'+d.x+' additional order'+(d.x===1?'':'s')+' per day</b>Extra profit before fees: '+F.n(d.gross)+' VND<br>MoMo fees on '+d.momo+' orders: '+F.n(d.fees)+' VND<br>Net change: '+F.signed(d.net);
+  tip.hidden=false;tip.style.left=Math.max(110,Math.min(r.width-110,b.left+b.width/2-r.left))+'px';tip.style.top=(Math.min(b.top,b.bottom-10)-r.top-30)+'px'}
+$('#chart').addEventListener('click',function(e){var g=e.target.closest('.col');if(g)setX(+g.dataset.x)});
+$('#chart').addEventListener('pointerover',function(e){var g=e.target.closest('.col');if(g)showTip(g)});
+$('#chart').addEventListener('pointerleave',function(){tip.hidden=true});
+$('#chart').addEventListener('focusin',function(e){var g=e.target.closest('.col');if(g)showTip(g)});
+$('#chart').addEventListener('focusout',function(){tip.hidden=true});
+$('#chart').addEventListener('keydown',function(e){var g=e.target.closest('.col');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();setX(+g.dataset.x)}});
 $('#fullBtn').addEventListener('click',function(){
   var d=document,el=d.documentElement;
   try{if(d.fullscreenElement||d.webkitFullscreenElement)(d.exitFullscreen||d.webkitExitFullscreen).call(d);else{var r=(el.requestFullscreen||el.webkitRequestFullscreen).call(el);if(r&&r.catch)r.catch(function(){})}}catch(err){}
 });
+setInterval(paintTimer,250);
 render();
 })();
 </script>

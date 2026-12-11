@@ -1,31 +1,73 @@
 # The Café Dilemma: bản nhiều người chơi
 
-Bản này tách thành hai giao diện:
-
-- **Màn hình ban tổ chức** (`host.html`): tạo phòng, hiện mã QR, xem ai đã vào, bấm Start để chia đội và chia vai.
-- **Điện thoại người chơi** (`index.html`): quét QR, nhập tên, bấm Join, vào phòng chờ, rồi nhận đội và vai khi ban tổ chức bấm Start.
-
-Đã có: phòng chờ, chia đội và vai, Case Briefing, Round 1 (quyết định ban đầu). Chưa có: Round 2 (thẻ thị trường), Round 3, pitching và simulator.
+Trò chơi mô phỏng cho workshop "Inside the E-wallet" của RMIT FinTech Club. Mọi số liệu và đề nghị hợp tác đều là giả định, không phải giá thật của MoMo, và workshop không do MoMo tài trợ.
 
 Đang chạy tại:
 
-- Người chơi: https://sprightly-sprinkles-f800ac.netlify.app
+- Người chơi: https://sprightly-sprinkles-f800ac.netlify.app (hoặc quét mã QR trên màn hình host)
 - Ban tổ chức: https://sprightly-sprinkles-f800ac.netlify.app/host.html
-- Server: https://cafe-dilemma-server.onrender.com (Render tự cập nhật mỗi lần đẩy code lên nhánh `main`, Netlify cũng vậy)
+- Server: https://cafe-dilemma-server.onrender.com
 
-## Cấu trúc thư mục
+Mỗi lần đẩy code lên nhánh `main`, Render và Netlify tự cập nhật.
+
+## Hai giao diện
+
+- **Màn hình ban tổ chức** (`host.html`): tạo phòng, mã QR, chia đội, điều khiển từng round, đồng hồ, simulator. Đây cũng là màn hình chiếu lên projector.
+- **Điện thoại người chơi** (`index.html`): nhập tên, nhận đội và vai, rồi làm việc của vai mình ở từng round.
+
+## Luồng chơi
+
+Thanh trên cùng của trang host có sáu bước: **Teams, Round 1, Round 2, Round 3, Round 4, Debrief**. Bấm bước nào cũng được, không phải chờ đồng hồ. Nút ▶ / ⏸ / ↺ cạnh đồng hồ để chạy, dừng, đặt lại.
+
+| Bước | Màn hình host | Điện thoại |
+|---|---|---|
+| Phòng chờ | Mã QR, danh sách tên, chọn số đội, nút Start | Nhập tên, Join, chờ |
+| Teams | Bảng đội và vai. Xếp người vào trễ. | Số đội, vai của mình, tên đồng đội |
+| Round 1 | Tình huống, đề nghị của MoMo, số liệu và ba lựa chọn trên cùng một màn hình. Đồng hồ 4 phút chạy khi bấm ▶. | Đọc tình huống, chạm A/B/C để đề xuất. Business Manager bấm Lock in để chốt. |
+| Round 2 | Bộ 10 thẻ, thẻ vừa rút, bảng thẻ của từng đội | Business Manager bấm rút thẻ. Cả đội thấy thẻ và quyết định ban đầu của mình. |
+| Round 3 | Bảng tiến độ từng đội, mở xem phiếu của đội bất kỳ, in phiếu giấy | Phiếu Business Decision Sheet: mỗi vai điền phần của mình, Manager chốt quyết định cuối |
+| Round 4 | Chọn 4 đội pitch, đồng hồ 60 giây, Start / Pause / Reset / Next Team, âm báo hết giờ | Đội đang pitch, đồng hồ, bốn phần của bài pitch. Đội pitch thấy phiếu của mình làm ghi chú. |
+| Debrief | Simulator lợi nhuận (thanh trượt 0 đến 5 đơn, biểu đồ, cách tính), rồi ba câu hỏi cho diễn giả | Kết quả theo thanh trượt của host, bảng sáu trường hợp, khoảng lời lỗ ứng với thẻ của đội mình |
+
+Chi tiết từng round:
+
+- **Round 1.** Ai cũng đề xuất được, cả đội thấy tên nhau dưới từng lựa chọn. Chỉ Business Manager chốt, và đổi lại được cho tới khi host bấm **Close Round 1**. Khi round còn mở, host chỉ thấy đội nào đã chốt (dấu ✓), không thấy chọn gì.
+- **Round 2.** Bộ bài được xáo một lần lúc bấm Start: 3 Low, 4 Moderate, 3 High Demand. Mỗi đội đúng một thẻ, rút không hoàn lại, không rút lại được. Host cũng rút thay được (**Draw card for Team N** hoặc **Deal all remaining cards**). Đội nào đã có thẻ thì quyết định ban đầu bị khóa. Khi mọi đội có thẻ, đồng hồ thảo luận 4 phút tự chạy.
+- **Round 3.** Vào round thì đồng hồ 4 phút tự chạy. Số đội, quyết định ban đầu và thẻ thị trường tự điền, không sửa được. Phân công trên phiếu: Manager chốt quyết định cuối, viết lý do chính và rủi ro lớn nhất; Finance viết tác động tài chính; Marketing viết lợi ích kinh doanh; Operations viết chỉ số cần theo dõi. Cả đội thấy phiếu cập nhật ngay khi có người gõ. **Close Round 3** thì khóa phiếu và hiện quyết định cuối của các đội.
+- **Round 4.** Bấm tên đội để chọn thứ tự pitch (tối đa 4). Không có bảng xếp hạng, không chọn đội thắng.
+- **Debrief.** Lời lỗ và điểm hòa vốn chỉ xuất hiện ở bước này.
+
+Host ghi thay được quyết định cho một đội ở Round 1 (bấm tên đội ở thanh dưới) và Round 3 (bấm dòng của đội), dùng khi đội quyết trên giấy hoặc Business Manager mất mạng. Không quyết định nào bị chấm đúng sai.
+
+## Luật chia đội và vai
+
+- Tự động khoảng 4 người một đội, tối đa 10 đội. Host chỉnh số đội bằng nút − / +.
+- Đội 4 người: mỗi người một vai. Đội 3 người: Business Manager kiêm Operations. Đội 2 người: thêm Finance kiêm Marketing.
+- Đội 5 người trở lên: người dư nhận thêm Marketing, rồi Finance, Operations.
+- Mỗi đội luôn có đúng một Business Manager.
+- Người vào sau khi Start sẽ chờ. Host vào bước Teams bấm **Add them to teams** để xếp vào đội ít người nhất.
+
+## Khi mất kết nối
+
+- Điện thoại khóa màn hình hoặc tải lại trang: tự vào lại đúng chỗ, giữ nguyên đội, vai và mọi thứ đã làm.
+- Trang host tải lại: tự vào lại đúng phòng.
+- Server Render khởi động lại giữa chừng: trang host tự dựng lại cả ván chơi với cùng mã phòng, điện thoại tự nối lại sau vài giây.
+- Gói miễn phí của Render ngủ sau 15 phút không có kết nối và cần khoảng một phút để thức. Mở trang host trước giờ chơi vài phút.
+
+## Cài đặt
 
 | Thư mục / file | Dùng để làm gì | Đặt ở đâu |
 |---|---|---|
-| `web/` | Trang người chơi, trang host, giao diện | Netlify |
-| `web/config.js` | Địa chỉ server. **Phải sửa sau khi có link Render** | Netlify |
+| `web/` | Trang người chơi, trang host | Netlify (`netlify.toml` đã khai báo) |
+| `web/config.js` | Địa chỉ server (`SERVER_URL`) | Netlify |
 | `server/` | Server Node.js giữ phòng chơi và đồng bộ các máy | Render |
-| `netlify.toml` | Báo Netlify lấy thư mục `web` | gốc repo |
-| `render.yaml` | Cấu hình sẵn cho Render (tùy chọn) | gốc repo |
 
-## A. Chạy thử trên laptop (không cần internet)
+Biến môi trường trên Render:
 
-Cần Node.js 18 trở lên.
+- `ALLOWED_ORIGINS` (đang bật): chỉ các trang trong danh sách kết nối được. Đổi tên site Netlify thì phải sửa biến này.
+- `HOST_PIN` (đang tắt): mã PIN mà trang host phải nhập mới tạo được phòng. Không đặt thì ai có link `host.html` cũng tạo được phòng riêng.
+
+Chạy thử trên laptop, không cần internet (Node.js 18 trở lên):
 
 ```
 cd server
@@ -33,94 +75,26 @@ npm install
 npm start
 ```
 
-Mở `http://localhost:3000/host.html`, bấm **Create a game room**. Điện thoại cùng Wi-Fi quét QR là vào được (mã QR tự dùng địa chỉ mạng nội bộ của laptop). Mở thêm vài tab `http://localhost:3000/?room=MÃ` để giả làm người chơi.
+Mở `http://localhost:3000/host.html`. Khi chạy trên máy, đổi `SERVER_URL` trong `web/config.js` thành `''`. Điện thoại cùng Wi-Fi quét QR là vào được.
 
-## B. Đưa lên mạng
+## Đã kiểm tra gì
 
-1. **GitHub**: tạo một repo mới (ví dụ `cafe-dilemma`) và đưa toàn bộ thư mục này lên, giữ nguyên cấu trúc (`web/`, `server/`, `netlify.toml`, `render.yaml` nằm ở gốc repo).
-2. **Render** (server): New, Web Service, chọn repo vừa tạo.
-   - Runtime: Node
-   - Build Command: `cd server && npm install`
-   - Start Command: `cd server && npm start`
-   - Instance type: Free. Region: Singapore.
-   - Health Check Path: `/health`
-   - Xong sẽ có link dạng `https://ten-dich-vu.onrender.com`. Mở link đó thấy trang Join là server đã chạy.
-3. **config.js**: mở `web/config.js`, điền link Render vào `SERVER_URL`, lưu và đẩy lên GitHub.
-4. **Netlify** (web): Add new site, Import an existing project, chọn cùng repo. Netlify đọc `netlify.toml` nên không cần điền gì thêm. Hoặc kéo thả thư mục `web` vào Netlify Drop.
-5. **Bảo vệ (nên bật trước hôm workshop)**, đặt trong Environment của Render:
-   - `HOST_PIN`: mã PIN mà trang host phải nhập mới tạo được phòng. Không đặt thì ai mở `host.html` cũng tạo phòng được.
-   - `ALLOWED_ORIGINS`: link trang Netlify, ví dụ `https://cafe-dilemma.netlify.app`. Khi đặt biến này thì chỉ trang đó kết nối được vào server.
+Chạy server trên máy thử, một trang host và các điện thoại giả lập bằng trình duyệt.
 
-Sau bước này: người chơi vào `https://ten-site.netlify.app/?room=MÃ` (chính là mã QR), ban tổ chức vào `https://ten-site.netlify.app/host.html`.
-
-## C. Dùng trong buổi workshop
-
-1. Mở `host.html` trước giờ chơi vài phút. Gói miễn phí của Render ngủ sau 15 phút không có ai kết nối và mất khoảng một phút để thức dậy. Khi trang host đang mở thì server không ngủ.
-2. Bấm **Create a game room**, chiếu màn hình có mã QR.
-3. Người chơi quét, nhập tên, bấm Join. Tên hiện dần trên màn hình host. Bấm dấu × cạnh tên để xóa ai đó.
-4. Mục **Teams**: để Auto (khoảng 4 người một đội, tối đa 10 đội) hoặc bấm − / + để tự chọn số đội.
-5. Bấm **Start game and assign roles**. App chia đội và vai ngẫu nhiên, mỗi điện thoại hiện số đội, vai của mình và tên đồng đội.
-6. Ai vào trễ sẽ thấy màn hình chờ. Host bấm **Add them to teams** để xếp họ vào đội ít người nhất.
-7. **Back to lobby** để chia lại từ đầu. **Close room** để kết thúc.
-
-### Case Briefing và Round 1
-
-Sau khi chia vai, thanh trên cùng của trang host có ba bước **Teams, Briefing, Round 1**. Bấm vào bước nào cũng được, không phải chờ đồng hồ.
-
-1. **Next: Case briefing**: màn hình host hiện tình huống, đề nghị của MoMo và số liệu. Điện thoại hiện cùng nội dung kèm đội và vai. Đồng hồ 3 phút bấm nút ▶ mới chạy.
-2. **Start Round 1**: đồng hồ 4 phút tự chạy trên host và mọi điện thoại (bấm ⏸ để dừng, ↺ để đặt lại).
-3. Trên điện thoại, ai cũng chạm được vào A, B hoặc C để đề xuất; cả đội thấy tên nhau dưới từng lựa chọn. **Chỉ Business Manager** có nút **Lock in** để chốt quyết định của đội, và đổi lại được cho tới khi host đóng round.
-4. Màn hình host chỉ hiện đội nào đã chốt (dấu ✓), không hiện đội chọn gì, để các đội không nhìn nhau.
-5. **Close Round 1**: nếu còn đội chưa chốt, host được nhắc tên các đội đó. Sau khi đóng, màn hình host hiện từng đội dưới lựa chọn của mình, điện thoại hiện quyết định của đội, và người chơi không đổi được nữa.
-6. Bấm vào tên một đội ở thanh dưới cùng để host ghi quyết định thay (đội quyết trên giấy, hoặc Business Manager mất mạng). **Reopen Round 1** để mở lại.
-
-Luật chia vai:
-
-- Đội 4 người: mỗi người một vai (Business Manager, Finance, Marketing, Operations).
-- Đội 3 người: Business Manager kiêm Operations. Đội 2 người: thêm Finance kiêm Marketing.
-- Đội 5 người trở lên: người dư nhận thêm một vai Marketing, rồi tới Finance, Operations.
-- Mỗi đội luôn có đúng một Business Manager.
-
-Khi mất kết nối:
-
-- Điện thoại khóa màn hình hoặc tải lại trang: tự vào lại đúng chỗ cũ, giữ nguyên đội và vai.
-- Trang host tải lại: tự vào lại đúng phòng.
-- Server Render khởi động lại giữa chừng: trang host tự dựng lại phòng với cùng mã, điện thoại tự kết nối lại trong vài giây. Nếu có đặt `HOST_PIN` và đã đóng trình duyệt thì host phải nhập lại PIN.
-
-## D. Đã kiểm tra gì
-
-Chạy server trên máy thử. Phần phòng chờ và chia vai: một trang host, 4 điện thoại giả lập bằng trình duyệt và 36 người chơi giả lập (tổng 40). Phần Briefing và Round 1: một trang host và 8 điện thoại giả lập (2 đội).
-
-| Tình huống | Kết quả |
+| Phần | Kết quả |
 |---|---|
-| Host tạo phòng, hiện QR và mã phòng | Đạt |
-| Người chơi nhập tên, Join, vào phòng chờ, tên hiện trên host | Đạt |
-| Tên trùng, tên trống, sai mã phòng đều bị từ chối kèm thông báo | Đạt |
-| 40 người vào, mọi điện thoại thấy số người cập nhật | Đạt |
-| Start chia 40 người thành 10 đội 4 người, mỗi đội đủ 4 vai | Đạt |
-| Mỗi điện thoại hiện đúng đội, vai và 3 đồng đội của mình | Đạt |
-| Tải lại trang người chơi vẫn giữ nguyên đội và vai | Đạt |
-| Người vào trễ chờ, host xếp vào đội | Đạt |
-| Host xóa người chơi, đội còn lại vẫn đủ 4 vai | Đạt |
-| Host tải lại trang vẫn vào đúng phòng | Đạt |
-| Tắt và bật lại server giữa game: phòng được dựng lại, điện thoại tự vào lại | Đạt |
-| Back to lobby, người chơi tự rời, Close room | Đạt |
-| 6 người thành 2 đội 3 người, có người kiêm 2 vai | Đạt |
-| Host PIN và danh sách trang được phép kết nối | Đạt |
-| Luật chia vai với mọi sĩ số từ 1 đến 80 (1.600 lần chia ngẫu nhiên) | Đạt |
-| Briefing hiện trên host và điện thoại; đồng hồ khớp nhau và dừng cùng lúc | Đạt |
-| Start Round 1 mở màn hình quyết định trên mọi điện thoại, đồng hồ 4 phút tự chạy | Đạt |
-| Thành viên đề xuất, đồng đội thấy ngay; chỉ Business Manager chốt được | Đạt |
-| Manager đổi quyết định trước khi đóng round; sau khi đóng thì bị từ chối | Đạt |
-| Host thấy tiến độ nhưng không thấy đáp án cho tới khi đóng round | Đạt |
-| Đóng round có cảnh báo đội chưa chốt; host ghi thay được | Đạt |
-| Round 1 giữ nguyên sau khi tải lại trang và sau khi server khởi động lại | Đạt |
-| Briefing và Round 1 không lộ số liệu lời lỗ hay điểm hòa vốn | Đạt |
+| Phòng chờ và chia vai với 40 người (4 trình duyệt và 36 kết nối giả lập): Join, tên trùng, sai mã, chia 10 đội đủ 4 vai, vào trễ, xóa người, Close room | 17/17 đạt |
+| Cả ván chơi với 8 điện thoại (2 đội), từ Round 1 tới Debrief | 24/24 đạt |
+| Round 1: tình huống và lựa chọn chung một màn hình; đồng hồ khớp giữa host và điện thoại; chỉ Manager chốt được; host ghi thay | Đạt |
+| Round 2: Manager rút thẻ trên điện thoại; rút lần hai bị từ chối; host rút thay; đồng hồ tự chạy khi đủ thẻ; quyết định ban đầu bị khóa sau khi có thẻ | Đạt |
+| Bộ bài luôn đúng 3 Low, 4 Moderate, 3 High; với 10 đội chia hết 10 thẻ, không trùng | Đạt |
+| Round 3: ba ô tự điền không sửa được; mỗi vai chỉ sửa được phần của mình; đồng đội thấy ngay; sau khi đóng round thì khóa | Đạt |
+| Round 4: thứ tự pitch, đồng hồ 60 giây khớp trên host và điện thoại, Pause, Next Team | Đạt |
+| Debrief: sáu kết quả khớp bảng (−20.000 / −500 / +19.000 / +38.500 / +58.000 / +77.500), điện thoại hiện theo host | Đạt |
+| Round 1 tới Round 4 không lộ số liệu lời lỗ hay điểm hòa vốn; không có bảng xếp hạng hay chấm đúng sai | Đạt |
+| Tải lại trang và tắt/bật lại server giữa ván: giữ nguyên bước, thẻ, phiếu, thứ tự pitch | Đạt |
+| Mọi màn hình host vừa khung 1280 × 720, không phải cuộn | Đạt |
 
-Chưa kiểm tra được từ đây: chạy thật trên Render và Netlify, quét QR bằng camera điện thoại thật, và 40 điện thoại thật qua Wi-Fi trường hoặc 4G. Nên thử một lần với 5 đến 10 máy thật trước hôm workshop.
+Chưa kiểm tra được từ đây: 40 điện thoại thật qua Wi-Fi trường hoặc 4G, quét QR bằng camera thật, âm báo hết giờ, in phiếu từ trình duyệt, và Safari trên iPhone. Nên chạy thử một lần với 5 đến 10 máy thật trước hôm workshop.
 
-## Ghi chú kỹ thuật
-
-- Dữ liệu phòng chơi nằm trong bộ nhớ của server, không có database. Tên người chơi chỉ tồn tại trong lúc phòng còn mở.
-- Trang web không dùng thư viện ngoài, trừ bộ tạo mã QR `web/vendor/qrcode.js` (giấy phép MIT, đã kèm sẵn).
-- Chạy lại kiểm tra luật chia vai: `cd server && npm test`.
+Chạy lại kiểm tra luật chia vai và bộ bài: `cd server && npm test`.
