@@ -321,6 +321,7 @@ function pinOk(ws, pin) {
   return false;
 }
 function attachHost(ws, room) {
+  if (ws.role === 'host' && ws.room && ws.room !== room) ws.room.hosts.delete(ws);   // switching rooms on one connection
   ws.role = 'host'; ws.room = room; room.hosts.add(ws);
   send(ws, { type: 'host:ready', room: room.code, hostKey: room.hostKey });
   broadcast(room);

@@ -17,6 +17,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}
 .btn.primary{background:var(--blue);border-color:var(--blue)}.btn.primary:hover{background:#4A8DFF}
 .btn.danger{border-color:rgba(255,92,108,.6);color:#FFB3BB;background:rgba(255,92,108,.08)}
 .btn:disabled{opacity:.42;cursor:not-allowed}
+a.btn,a.btn:visited{color:#fff;text-decoration:none}
 .panel{background:linear-gradient(180deg,rgba(24,43,102,.72),rgba(16,29,71,.72));border:1px solid var(--line);border-radius:1rem}
 .fld{display:grid;gap:.35rem}.fld label{font-size:.9rem;font-weight:650;color:var(--ink2)}
 .fld input{width:100%;padding:.8rem .9rem;border-radius:.7rem;border:1px solid var(--line);background:rgba(6,13,36,.6);font-size:1.15rem}

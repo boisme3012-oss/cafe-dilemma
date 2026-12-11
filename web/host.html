@@ -23,6 +23,13 @@ main{overflow:auto;padding:1.3rem 2rem 1.3rem}
 .view{min-height:100%;display:grid;gap:1.2rem}
 h1{font-size:2.4rem;font-weight:800}h2{font-size:1.5rem;font-weight:750}
 
+/* rooms */
+.roombtn{cursor:pointer;background:rgba(46,123,255,.12);font-size:.78rem}.roombtn:hover{border-color:var(--blue-hi)}.roombtn::after{content:" ▾"}
+.roomlist{display:grid;gap:.4rem}
+.roomlist li{display:flex;align-items:center;gap:.7rem;flex-wrap:wrap;padding:.5rem .7rem;border-radius:.7rem;border:1px solid var(--line);background:rgba(6,13,36,.5)}
+.roomlist li.cur{border-color:var(--blue);background:rgba(46,123,255,.2)}
+.roomlist b{font-size:1.2rem;letter-spacing:.12em}.roomlist .rs{color:var(--ink2);font-size:.9rem;flex:1;min-width:8rem}
+.roomlist .btn{padding:.35rem .8rem;font-size:.85rem;text-decoration:none}
 /* setup */
 #h-setup{align-content:center;justify-items:start;max-width:38rem;margin:0 auto;gap:1rem}
 #h-setup .lede{font-size:1.15rem;color:var(--ink2)}
@@ -256,7 +263,7 @@ dialog dl.sheetd{display:grid;gap:.5rem;margin:.6rem 0}dialog dl.sheetd dt{font-
 <header class="bar">
   <div class="brand"><svg class="ic"><use href="#i-cup"/></svg><span>The Café Dilemma</span></div>
   <span class="badge host">Host control</span>
-  <span class="badge num" id="roomBadge" hidden></span>
+  <button class="badge num roombtn" id="roomBadge" type="button" hidden aria-haspopup="dialog" title="Your rooms: switch, create or close"></button>
   <nav class="steps-nav" id="stepsNav" aria-label="Game stages" hidden></nav>
   <span class="sp"></span>
   <div class="timer" id="timer" hidden>
@@ -279,6 +286,11 @@ dialog dl.sheetd{display:grid;gap:.5rem;margin:.6rem 0}dialog dl.sheetd dt{font-
       <button class="btn primary" id="createBtn" type="submit" style="font-size:1.15rem;padding:.8rem 1.4rem" disabled>Create a game room</button>
     </form>
     <p class="help" id="cfgHelp" hidden></p>
+    <div id="myRooms" hidden>
+      <h2 style="font-size:1.2rem;margin-bottom:.5rem">Your open rooms on this computer</h2>
+      <ul class="roomlist" id="roomList"></ul>
+      <p class="fine" style="margin-top:.5rem">Every room is its own game with its own code, teams and cards. You can run several at once, each in its own tab.</p>
+    </div>
   </section>
 
   <section class="view" id="h-lobby" hidden>
@@ -507,17 +519,52 @@ dialog dl.sheetd{display:grid;gap:.5rem;margin:.6rem 0}dialog dl.sheetd dt{font-
 (function(){
 'use strict';
 var $=function(s){return document.querySelector(s)};
-var KEY='cafe-host-v1', PINKEY='cafe-host-pin', SOUNDKEY='cafe-host-sound';
+var KEY='cafe-host-rooms-v2', OLDKEY='cafe-host-v1', PINKEY='cafe-host-pin', SOUNDKEY='cafe-host-sound';
 var ROLES=window.CAFE_ROLES, OPT=window.CAFE_OPTIONS, FIG=window.CAFE_FIGURES, SCEN=window.CAFE_SCEN, FIELDS=window.CAFE_FIELDS, PITCH=window.CAFE_PITCH,
     Clock=window.CafeClock, calc=window.cafeCalc, F=window.cafeFmt, esc=window.cafeEsc, Net=window.CafeNet;
 var VIEWS=['h-setup','h-lobby','h-teams','h-r1','h-r2','h-r3','h-r4','h-sim','h-talk'];
 var STEPS=[['roles','Teams'],['r1','Round 1'],['r2','Round 2'],['r3','Round 3'],['r4','Round 4'],['sim','Debrief']];
 var saved=null, state=null, pinRequired=false, restoring=false, lastQr='', seen={}, net, failCount=0;
 var lastLeft={}, actx=null, sound=true, shownDraw='', pickTeam=null;
-try{saved=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
 try{sound=localStorage.getItem(SOUNDKEY)!=='off'}catch(e){}
-if(saved&&(!saved.room||!saved.hostKey))saved=null;
-function store(){try{saved?localStorage.setItem(KEY,JSON.stringify(saved)):localStorage.removeItem(KEY)}catch(e){}}
+
+/* ---------- rooms this browser hosts ----------
+   One entry per room, so a host can create as many rooms as they like and switch between them.
+   Each browser tab works on the room named in its address (?room=CODE). */
+var book={rooms:{}}, dropped=[], query=new URLSearchParams(location.search), wantNew=query.has('new');
+function readBook(){var b=null;try{b=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}if(!b||typeof b.rooms!=='object'||!b.rooms)b={rooms:{}};return b}
+(function(){
+  book=readBook();var changed=false,now=Date.now();
+  try{var old=JSON.parse(localStorage.getItem(OLDKEY)||'null');     // rooms saved by the earlier single-room version
+    if(old&&old.room&&old.hostKey&&!book.rooms[old.room]){book.rooms[old.room]={hostKey:old.hostKey,snapshot:old.snapshot||null,at:now};changed=true;if(!query.has('room')&&!wantNew)query.set('room',old.room)}
+    if(old)localStorage.removeItem(OLDKEY)}catch(e){}
+  Object.keys(book.rooms).forEach(function(c){var r=book.rooms[c];if(!r||!r.hostKey||now-(r.at||0)>24*3600*1000){delete book.rooms[c];changed=true}});
+  if(changed){try{localStorage.setItem(KEY,JSON.stringify(book))}catch(e){}}
+  var want=(query.get('room')||'').toUpperCase();
+  if(!wantNew&&book.rooms[want])saved={room:want,hostKey:book.rooms[want].hostKey,snapshot:book.rooms[want].snapshot||null};
+})();
+// Re-read before writing so two tabs hosting different rooms never overwrite each other.
+function store(){
+  try{var b=readBook();
+    if(saved)b.rooms[saved.room]={hostKey:saved.hostKey,snapshot:saved.snapshot,at:Date.now()};
+    dropped.forEach(function(c){delete b.rooms[c]});dropped=[];
+    book=b;localStorage.setItem(KEY,JSON.stringify(b))}catch(e){}
+}
+function setUrl(code){try{history.replaceState(null,'',code?'?room='+code:location.pathname)}catch(e){}}
+function leaveRoom(){if(saved)dropped.push(saved.room);saved=null;state=null;seen={};setUrl(null);store()}
+function roomSummary(snap){
+  if(!snap)return 'Not opened yet';
+  var n=(snap.players||[]).length,where=snap.phase==='lobby'?'in the lobby':({roles:'teams assigned',r1:'Round 1',r2:'Round 2',r3:'Round 3',r4:'Round 4',sim:'debrief',talk:'debrief'})[snap.stage]||'in play';
+  return n+(n===1?' player, ':' players, ')+where;
+}
+function roomRows(){
+  book=readBook();
+  return Object.keys(book.rooms).sort(function(a,b){return (book.rooms[b].at||0)-(book.rooms[a].at||0)}).map(function(c){
+    var mine=saved&&saved.room===c,snap=mine&&state?state:book.rooms[c].snapshot;
+    return '<li class="'+(mine?'cur':'')+'"><b>'+esc(c)+'</b><span class="rs">'+esc(roomSummary(snap))+(mine?' (this tab)':'')+'</span>'+
+      (mine?'':'<a class="btn" href="?room='+esc(c)+'">Open</a><button class="btn" type="button" data-forget="'+esc(c)+'">Remove from list</button>')+'</li>'}).join('');
+}
+window.cafeHostSnapshot=function(){return saved?saved.snapshot:null};
 function pin(){var v=$('#pin').value.trim();if(v){try{sessionStorage.setItem(PINKEY,v)}catch(e){}return v}try{return sessionStorage.getItem(PINKEY)||''}catch(e){return ''}}
 
 function show(id){VIEWS.forEach(function(v){$('#'+v).hidden=v!==id})}
@@ -719,7 +766,10 @@ function renderSim(){
 }
 function render(){
   renderSteps();
-  if(!state){show('h-setup');$('#roomBadge').hidden=true;paintTimer();return}
+  if(!state){
+    var rows=roomRows();$('#myRooms').hidden=!rows;$('#roomList').innerHTML=rows;
+    $('#createBtn').textContent=saved&&saved.snapshot?'Restore the game':rows?'Create another game room':'Create a game room';
+    show('h-setup');$('#roomBadge').hidden=true;paintTimer();return}
   $('#roomBadge').hidden=false;$('#roomBadge').textContent='Room '+state.room;
   var url=joinUrl();
   if(lastQr!==url){lastQr=url;$('#qrBox').innerHTML=qrSvg(url)}
@@ -775,21 +825,35 @@ net=Net.connect({
         :'This page is trying to reach a game server at its own address and getting no answer. If the site is on Netlify, open <code>config.js</code> and set <code>SERVER_URL</code> to your Render address.';}
   },
   onMessage:function(m){
-    if(m.type==='hello'){pinRequired=!!m.pinRequired;$('#pinFld').hidden=!pinRequired;return}
-    if(m.type==='host:ready'){saved={room:m.room,hostKey:m.hostKey,snapshot:saved&&saved.room===m.room?saved.snapshot:null};store();restoring=false;setupError('');return}
+    if(m.type==='hello'){pinRequired=!!m.pinRequired;$('#pinFld').hidden=!pinRequired;
+      if(wantNew&&!saved&&!pinRequired){wantNew=false;net.send({type:'host:create',pin:''})}   // arrived through "Create a new room"
+      return}
+    if(m.type==='host:ready'){saved={room:m.room,hostKey:m.hostKey,snapshot:saved&&saved.room===m.room?saved.snapshot:null};wantNew=false;setUrl(m.room);store();restoring=false;setupError('');return}
     if(m.type==='host:state'){Clock.sync(m.now);state=m;if(saved){saved.snapshot=m;store()}render();return}
-    if(m.type==='closed'){saved=null;state=null;seen={};store();render();return}
+    if(m.type==='closed'){leaveRoom();render();return}
     if(m.type==='error'){
       if(m.code==='room_not_found'&&saved){
         if(saved.snapshot&&!restoring){restoring=true;var snap=JSON.parse(JSON.stringify(saved.snapshot));snap.hostKey=saved.hostKey;net.send({type:'host:restore',pin:pin(),snapshot:snap});return}
-        saved=null;state=null;store();render();setupError('The previous game room is no longer open. Create a new one.');return;
+        leaveRoom();render();setupError('That game room is no longer open. Create a new one.');return;
       }
       if(m.code==='bad_pin'&&restoring){restoring=false;state=null;render();$('#createBtn').textContent='Restore the game';setupError('The server restarted. Enter the host PIN to restore your game.');return}
-      if(m.code==='bad_snapshot'){restoring=false;saved=null;state=null;store();render();setupError('The saved game could not be restored. Create a new room.');return}
+      if(m.code==='bad_snapshot'){restoring=false;leaveRoom();render();setupError('The saved game could not be restored. Create a new room.');return}
       if(state)openDlg('<h2 id="dlgTitle">That did not work</h2><p>'+esc(m.message||'Try again.')+'</p><div class="acts"><button class="btn primary" data-dlg="cancel" type="button">Close</button></div>');
       else setupError(m.message||'Something went wrong. Try again.');
     }
   }
+});
+
+/* ---------- actions: rooms ---------- */
+$('#roomBadge').addEventListener('click',function(){
+  openDlg('<h2 id="dlgTitle">Your rooms</h2><p>Every room is its own game. A room stays open, with its players, while you work in another one.</p><ul class="roomlist">'+roomRows()+'</ul>'+
+    '<div class="acts"><button class="btn danger" type="button" data-room-act="close">Close this room</button><a class="btn primary" href="?new=1">Create a new room</a><button class="btn" data-dlg="cancel" type="button">Done</button></div>');
+});
+document.addEventListener('click',function(e){
+  var f=e.target.closest('[data-forget]');
+  if(f){dropped.push(f.dataset.forget);store();if(dlg.open)dlg.close();render();if(state)$('#roomBadge').click();return}
+  var a=e.target.closest('[data-room-act="close"]');
+  if(a){confirmBox('Close room '+state.room+'?','Everyone in this room is disconnected and its code stops working. Your other rooms are not affected. This cannot be undone.','Close room',true,function(){net.send({type:'host:close'})})}
 });
 
 /* ---------- actions: lobby ---------- */

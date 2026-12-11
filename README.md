@@ -39,6 +39,15 @@ Chi tiết từng round:
 
 Host ghi thay được quyết định cho một đội ở Round 1 (bấm tên đội ở thanh dưới) và Round 3 (bấm dòng của đội), dùng khi đội quyết trên giấy hoặc Business Manager mất mạng. Không quyết định nào bị chấm đúng sai.
 
+## Nhiều phòng
+
+- Tạo bao nhiêu phòng cũng được. Mỗi phòng là một ván riêng: mã phòng, người chơi, đội, bộ bài và đồng hồ riêng, không ảnh hưởng nhau.
+- Khi đang ở trong một phòng, bấm ô **Room XXXX ▾** trên thanh trên cùng để xem danh sách phòng, mở phòng khác, **Create a new room** hoặc **Close this room**.
+- Phòng cũ vẫn mở, người chơi vẫn giữ chỗ khi bạn sang phòng khác. Muốn chạy hai phòng cùng lúc thì mở mỗi phòng trong một tab (địa chỉ có dạng `host.html?room=MÃ`).
+- Mở `host.html` không kèm mã sẽ thấy danh sách các phòng đang mở trên máy này và nút tạo phòng mới.
+- Danh sách phòng lưu trong trình duyệt của máy host, tự bỏ phòng quá 24 giờ. **Remove from list** chỉ xóa khỏi danh sách, không đóng phòng.
+- Server cho tối đa 100 phòng cùng lúc và tự xóa phòng không ai kết nối sau 6 giờ.
+
 ## Luật chia đội và vai
 
 - Tự động khoảng 4 người một đội, tối đa 10 đội. Host chỉnh số đội bằng nút − / +.
@@ -94,6 +103,7 @@ Chạy server trên máy thử, một trang host và các điện thoại giả 
 | Round 1 tới Round 4 không lộ số liệu lời lỗ hay điểm hòa vốn; không có bảng xếp hạng hay chấm đúng sai | Đạt |
 | Tải lại trang và tắt/bật lại server giữa ván: giữ nguyên bước, thẻ, phiếu, thứ tự pitch | Đạt |
 | Mọi màn hình host vừa khung 1280 × 720, không phải cuộn | Đạt |
+| Nhiều phòng: tạo phòng mới khi phòng cũ đang chơi, hai phòng chạy song song ở hai tab, tạo liền 7 phòng, đóng một phòng không ảnh hưởng phòng khác | 7/7 đạt |
 
 Chưa kiểm tra được từ đây: 40 điện thoại thật qua Wi-Fi trường hoặc 4G, quét QR bằng camera thật, âm báo hết giờ, in phiếu từ trình duyệt, và Safari trên iPhone. Nên chạy thử một lần với 5 đến 10 máy thật trước hôm workshop.
 
