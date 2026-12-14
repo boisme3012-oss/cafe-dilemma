@@ -206,7 +206,7 @@ dialog dl.sheetd{display:grid;gap:.5rem;margin:.6rem 0}dialog dl.sheetd dt{font-
 .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:.55rem}
 .tile{padding:.45rem .8rem;border-radius:.7rem;background:rgba(6,13,36,.55);border:1px solid var(--line)}
 .tile span{display:block;font-size:.82rem;color:var(--ink2);line-height:1.2}.tile b{font-size:1.3rem;font-weight:750;white-space:nowrap}
-.tile.wide{grid-column:span 3;display:flex;align-items:center;justify-content:space-between;gap:1rem}.tile .cmp{font-size:.95rem;font-weight:700}.tile .cmp.pos{color:var(--green)}.tile .cmp.neg{color:var(--red)}
+.tile.wide{display:flex;align-items:center;gap:1rem;padding:.6rem 1.2rem}.tile.wide>span:first-child{font-size:.95rem;flex:1}.tile.wide .cmp{white-space:nowrap}.tile .cmp{font-size:.95rem;font-weight:700}.tile .cmp.pos{color:var(--green)}.tile .cmp.neg{color:var(--red)}
 .simL,.simR{display:grid;gap:.6rem}
 .chart{padding:.8rem 1rem .6rem;position:relative}
 .chart h3{font-size:1.02rem;font-weight:700}.chart h3 small{display:block;font-weight:500;color:var(--ink2);font-size:.82rem}
@@ -441,14 +441,7 @@ dialog dl.sheetd{display:grid;gap:.5rem;margin:.6rem 0}dialog dl.sheetd dt{font-
         <div><p class="lab">Net change in daily profit</p><p class="verdict" id="simVerdict"></p></div>
         <p class="val num" id="simNetV"></p>
       </div>
-      <div class="tiles num">
-        <div class="tile"><span>Total daily orders</span><b id="simOrders"></b></div>
-        <div class="tile"><span>Total MoMo transactions</span><b id="simMomo"></b></div>
-        <div class="tile"><span>Additional revenue</span><b id="simRev"></b></div>
-        <div class="tile"><span>Total transaction fees</span><b id="simFees"></b></div>
-        <div class="tile" style="grid-column:span 2"><span>Total daily profit with MoMo</span><b id="simTotal"></b></div>
-        <div class="tile wide"><span>Compared with today's profit of VND 2,000,000</span><span class="cmp" id="simCmp"></span></div>
-      </div>
+      <div class="tile wide num"><span>Total daily profit with MoMo</span><b id="simTotal"></b><span class="cmp" id="simCmp"></span></div>
     </div>
     <div class="simR">
       <div class="panel chart" id="chartBox">
@@ -742,9 +735,9 @@ function renderSim(){
   var netB=$('#simNet');netB.classList.toggle('pos',c.net>0);netB.classList.toggle('neg',c.net<0);
   $('#simNetV').textContent=F.signed(c.net);
   $('#simVerdict').textContent=c.net>0?'▲ Profit rises compared with today':'▼ Profit falls compared with today';
-  $('#simOrders').textContent=c.orders;$('#simMomo').textContent=c.momo;$('#simRev').textContent=F.vnd(c.rev);$('#simFees').textContent=F.vnd(c.fees);$('#simTotal').textContent=F.vnd(c.total);
+  $('#simTotal').textContent=F.vnd(c.total);
   var cmp=$('#simCmp'),ap=Math.abs(c.pct);cmp.className='cmp '+(c.net>0?'pos':'neg');
-  cmp.textContent=(c.net>0?'▲ ':'▼ ')+F.signed(c.net)+' ('+(c.net>0?'+':'−')+ap.toFixed(ap===Math.round(ap)?0:ap<0.1?3:2)+'%)';
+  cmp.textContent=(c.net>0?'▲ +':'▼ −')+ap.toFixed(ap===Math.round(ap)?0:ap<0.1?3:2)+'% vs today';
   $('#simMath').innerHTML=
     '<dt>Extra profit before fees: '+x+' × 20,000</dt><dd>'+F.n(c.gross)+' VND</dd>'+
     '<dt>MoMo fees: (40 + '+x+') orders × 500 VND (1% of 50,000)</dt><dd>'+F.n(c.fees)+' VND</dd>'+

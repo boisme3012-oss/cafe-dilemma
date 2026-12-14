@@ -37,7 +37,7 @@ const CHOICES = ['A', 'B', 'C'];
 const CARDS = ['low', 'mod', 'high'];
 // Round 3 sheet: which role writes which answer.
 const FIELDS = { reason: 'manager', risk: 'manager', impact: 'finance', benefit: 'marketing', metric: 'operations' };
-const FIELD_MAX = 240;
+const FIELD_MAX = 120;
 
 function timerKey(stage) {
   if (stage === 'sim' || stage === 'talk') return 'debrief';

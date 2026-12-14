@@ -64,6 +64,9 @@ html{font-size:17px}
 .figs dl{display:grid;grid-template-columns:1fr auto;gap:.3rem .8rem;font-size:.95rem}.figs dt{color:var(--ink2)}.figs dd{font-weight:700;text-align:right;white-space:nowrap}
 .assume{display:grid;gap:.25rem;font-size:.88rem;color:var(--ink2);padding-left:1.1rem;list-style:disc}
 details.figs summary{font-weight:700;cursor:pointer}details.figs[open] summary{margin-bottom:.6rem}
+.figs .bg{font-size:.95rem;color:var(--ink2);margin-bottom:.7rem}.figs .bg strong{color:#fff}.figs .perks{display:grid;gap:.2rem;font-size:.95rem;margin-bottom:.7rem}.figs .perks li::before{content:"✓";color:var(--magenta-hi);font-weight:800;margin-right:.5rem}.figs .assume{margin-top:0}
+p.story{display:block}
+#v-r1 h1{font-size:1.45rem;line-height:1.15}#v-r1 p.story{font-size:.98rem;line-height:1.35}#v-r1 .lede{font-size:.95rem}#v-r1 .optb{padding:.65rem .9rem}
 
 /* round 1 */
 .opts{display:grid;gap:.6rem}
@@ -175,36 +178,24 @@ details.figs summary{font-weight:700;cursor:pointer}details.figs[open] summary{m
   </section>
 
   <section class="view" id="v-r1" hidden>
-    <p class="kicker">Round 1: the case</p>
+    <p class="kicker">Round 1: initial decision</p>
     <h1>Should Campus Café accept MoMo?</h1>
-    <div class="story">
-      <p><strong>Campus Café</strong> is a coffee shop near a university with a stable customer base. It accepts cash and bank QR transfers, both with no transaction fee in this simulation.</p>
-      <p>MoMo proposes a partnership. In exchange, the café pays a <strong>transaction fee of 1%</strong> on every order paid through MoMo.</p>
-      <p><strong>Your mission is to decide whether the potential benefits justify the additional costs.</strong></p>
-    </div>
-    <div class="panel offer">
-      <h2>MoMo Partnership Offer</h2>
-      <h3>Benefits</h3>
-      <ul><li>Payment convenience</li><li>Transaction management</li><li>Customer exposure</li><li>Potential marketing opportunities</li></ul>
-      <h3>Cost</h3>
-      <p class="cost"><b class="num">1%</b><span>transaction fee on every order paid through MoMo</span></p>
-      <p class="fine" style="margin-top:.6rem">This offer and its fee are hypothetical. They are not MoMo's actual pricing.</p>
-    </div>
-    <div class="panel figs"><h2>Campus Café today</h2><dl class="num" data-figs="today"></dl><h2>If MoMo is accepted</h2><dl class="num" data-figs="momo"></dl></div>
-    <ul class="assume" data-figs="assume"></ul>
-    <h2 class="sub">Your team's initial decision</h2>
+    <p class="story">MoMo proposes a partnership. In exchange, the café pays a <strong>transaction fee of 1%</strong> on every order paid through MoMo.</p>
     <p class="lede" id="r1Lede">Tap the option you recommend, then discuss it with your team.</p>
     <div class="panel lockedbox" id="r1Locked" hidden><span>Team decision locked in</span><b id="r1LockedWhat"></b><span id="r1LockedBy"></span></div>
     <div class="opts" id="r1Opts"></div>
     <button class="btn primary big" id="lockBtn" type="button" hidden></button>
     <button class="btn big" id="unlockBtn" type="button" hidden>Change the team decision</button>
     <p class="mgrnote" id="r1Note"></p>
-    <ol class="steps">
-      <li>Discuss the proposal according to your management role.</li>
-      <li>Consider potential benefits, costs and risks.</li>
-      <li>Select one initial decision.</li>
-      <li>Record your decision on the team worksheet.</li>
-    </ol>
+    <details class="panel figs" id="r1Case"><summary>Case, offer and figures</summary>
+      <p class="bg"><strong>Campus Café</strong> is a coffee shop near a university with a stable customer base. It accepts cash and bank QR transfers, both with no transaction fee in this simulation.</p>
+      <h2>MoMo Partnership Offer</h2>
+      <ul class="perks"><li>Payment convenience</li><li>Transaction management</li><li>Customer exposure</li><li>Potential marketing opportunities</li></ul>
+      <h2>Campus Café today</h2><dl class="num" data-figs="today"></dl>
+      <h2>If MoMo is accepted</h2><dl class="num" data-figs="momo"></dl>
+      <h2>Assumptions</h2><ul class="assume" data-figs="assume"></ul>
+    </details>
+    <p class="fine">This offer and its fee are hypothetical. They are not MoMo's actual pricing.</p>
   </section>
 
   <section class="view" id="v-done" hidden>
@@ -393,7 +384,7 @@ function renderR2(s){
 function renderR3(s){
   var r=s.r3,closed=!!(s.closed&&s.closed.r3),locked=!!r.choice;
   $('#r3Kicker').textContent=closed?'Round 3 is closed':'Round 3: final decision';
-  $('#r3Lede').textContent=closed?'Your team’s sheet is locked. Get ready for the pitches.':'Each role fills in its own answer. Everyone on the team sees the sheet update live.';
+  $('#r3Lede').textContent=closed?'Your team’s sheet is locked. Get ready for the pitches.':'One sentence in your own box. Your team sees it live.';
   $('#r3Team').textContent='Team '+s.team.id;
   $('#r3Initial').textContent=s.r1.choice?s.r1.choice+'. '+OPT[s.r1.choice].title:'Not recorded';
   $('#r3Card').innerHTML=s.card?scChip(s.card)+' <span class="fine num">'+SCEN[s.card].range+' per day</span>':'<span class="fine">No card drawn</span>';
@@ -408,7 +399,7 @@ function renderR3(s){
   var box=$('#r3Fields');
   if(sig!==r3Sig){r3Sig=sig;
     box.innerHTML=FIELDS.map(function(f){var d=r.fields[f[0]],R=ROLES[f[2]],can=d.canEdit&&!closed;
-      return '<div class="sheetf'+(can?' mine':'')+'"><label for="f-'+f[0]+'">'+esc(f[1])+tag(f[2])+'</label><textarea id="f-'+f[0]+'" data-f="'+f[0]+'" rows="3" maxlength="240"'+(can?'':' readonly')+' placeholder="'+esc(can?'Your answer as '+R.name:'Filled in by '+R.short+(d.owners.length?': '+d.owners.join(', '):''))+'"></textarea></div>'}).join('');
+      return '<div class="sheetf'+(can?' mine':'')+'"><label for="f-'+f[0]+'">'+esc(f[1])+tag(f[2])+'</label><textarea id="f-'+f[0]+'" data-f="'+f[0]+'" rows="2" maxlength="120"'+(can?'':' readonly')+' placeholder="'+esc(can?'One sentence as '+R.short:'Filled in by '+R.short+(d.owners.length?': '+d.owners.join(', '):''))+'"></textarea></div>'}).join('');
   }
   FIELDS.forEach(function(f){var ta=$('#f-'+f[0]),d=r.fields[f[0]];
     if(document.activeElement===ta&&d.canEdit&&!closed)return;       // do not overwrite what this person is typing
