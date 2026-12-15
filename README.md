@@ -5,7 +5,7 @@ Trò chơi mô phỏng cho workshop "Inside the E-wallet" của RMIT FinTech Clu
 Đang chạy tại:
 
 - Người chơi: https://sprightly-sprinkles-f800ac.netlify.app (hoặc quét mã QR trên màn hình host)
-- Ban tổ chức: https://sprightly-sprinkles-f800ac.netlify.app/host.html
+- Ban tổ chức: https://sprightly-sprinkles-f800ac.netlify.app/host (hoặc `/host.html`)
 - Server: https://cafe-dilemma-server.onrender.com
 
 Mỗi lần đẩy code lên nhánh `main`, Render và Netlify tự cập nhật.
@@ -24,15 +24,15 @@ Thanh trên cùng của trang host có sáu bước: **Teams, Round 1, Round 2, 
 | Phòng chờ | Mã QR, danh sách tên, chọn số đội, nút Start | Nhập tên, Join, chờ |
 | Teams | Bảng đội và vai. Xếp người vào trễ. | Số đội, vai của mình, tên đồng đội |
 | Round 1 | Tình huống, đề nghị của MoMo, số liệu và ba lựa chọn trên cùng một màn hình. Đồng hồ 4 phút chạy khi bấm ▶. | Đọc tình huống, chạm A/B/C để đề xuất. Business Manager bấm Lock in để chốt. |
-| Round 2 | Bộ 10 thẻ, thẻ vừa rút, bảng thẻ của từng đội | Business Manager bấm rút thẻ. Cả đội thấy thẻ và quyết định ban đầu của mình. |
+| Round 2 | Cả ba loại thẻ kèm mô tả, tên đội dưới thẻ mình rút được. Host bốc thẻ cho từng đội. | Thẻ úp, tự lật khi host bốc tới đội mình. Cả đội thấy thẻ và quyết định ban đầu. |
 | Round 3 | Bảng tiến độ từng đội, mở xem phiếu của đội bất kỳ, in phiếu giấy | Phiếu Business Decision Sheet: mỗi vai điền phần của mình, Manager chốt quyết định cuối |
-| Round 4 | Chọn 4 đội pitch, đồng hồ 60 giây, Start / Pause / Reset / Next Team, âm báo hết giờ | Đội đang pitch, đồng hồ, bốn phần của bài pitch. Đội pitch thấy phiếu của mình làm ghi chú. |
-| Debrief | Simulator lợi nhuận (thanh trượt 0 đến 5 đơn, biểu đồ, cách tính), rồi ba câu hỏi cho diễn giả | Kết quả theo thanh trượt của host, bảng sáu trường hợp, khoảng lời lỗ ứng với thẻ của đội mình |
+| Round 4 | Chọn 4 đội pitch, đồng hồ 60 giây (không có đồng hồ cả round), Start / Pause / Reset / Next Team, âm báo hết giờ | Đội đang pitch, đồng hồ, bốn phần của bài pitch. Đội pitch thấy phiếu của mình làm ghi chú. |
+| Debrief | Simulator lợi nhuận (thanh trượt 0 đến 5 đơn, biểu đồ, cách tính), rồi ba câu hỏi cho diễn giả và nút **Start a new game** | Khoảng lời lỗ ứng với thẻ của đội mình, bảng sáu trường hợp, rồi câu takeaway |
 
 Chi tiết từng round:
 
 - **Round 1.** Ai cũng đề xuất được, cả đội thấy tên nhau dưới từng lựa chọn. Chỉ Business Manager chốt, và đổi lại được cho tới khi host bấm **Close Round 1**. Khi round còn mở, host chỉ thấy đội nào đã chốt (dấu ✓), không thấy chọn gì.
-- **Round 2.** Bộ bài được xáo một lần lúc bấm Start: 3 Low, 4 Moderate, 3 High Demand. Mỗi đội đúng một thẻ, rút không hoàn lại, không rút lại được. Host cũng rút thay được (**Draw card for Team N** hoặc **Deal all remaining cards**). Đội nào đã có thẻ thì quyết định ban đầu bị khóa. Khi mọi đội có thẻ, đồng hồ thảo luận 4 phút tự chạy.
+- **Round 2.** Bộ bài được xáo một lần lúc bấm Start: 3 Low, 4 Moderate, 3 High Demand. Mỗi đội đúng một thẻ, rút không hoàn lại, không rút lại được. Chỉ host bốc: **Draw card for Team N** cho từng đội, hoặc **Deal all remaining cards** để chia hết một lần. Điện thoại không có nút bốc. Đội nào đã có thẻ thì quyết định ban đầu bị khóa. Khi mọi đội có thẻ, đồng hồ thảo luận 4 phút tự chạy.
 - **Round 3.** Vào round thì đồng hồ 4 phút tự chạy. Số đội, quyết định ban đầu và thẻ thị trường tự điền, không sửa được. Phân công trên phiếu: Manager chốt quyết định cuối, viết lý do chính và rủi ro lớn nhất; Finance viết tác động tài chính; Marketing viết lợi ích kinh doanh; Operations viết chỉ số cần theo dõi. Cả đội thấy phiếu cập nhật ngay khi có người gõ. **Close Round 3** thì khóa phiếu và hiện quyết định cuối của các đội.
 - **Round 4.** Bấm tên đội để chọn thứ tự pitch (tối đa 4). Không có bảng xếp hạng, không chọn đội thắng.
 - **Debrief.** Lời lỗ và điểm hòa vốn chỉ xuất hiện ở bước này.
@@ -48,6 +48,16 @@ Host ghi thay được quyết định cho một đội ở Round 1 (bấm tên 
 - Danh sách phòng lưu trong trình duyệt của máy host, tự bỏ phòng quá 24 giờ. **Remove from list** chỉ xóa khỏi danh sách, không đóng phòng.
 - Server cho tối đa 100 phòng cùng lúc và tự xóa phòng không ai kết nối sau 6 giờ.
 
+## Chơi ván mới
+
+Ở màn cuối (câu hỏi cho diễn giả) có nút **Start a new game**:
+
+- Phòng cũ đóng, phòng mới mở với mã và QR mới. Nội dung, số liệu và luật y như cũ; bộ bài được xáo lại khi bấm Start.
+- Điện thoại đang ở phòng cũ hiện nút **Join the new game**, bấm một lần là vào phòng mới với tên cũ. Điện thoại mất mạng lúc đó cũng được chuyển sang khi nối lại.
+- Người mới thì quét QR mới như bình thường.
+
+Muốn giữ phòng cũ mà vẫn mở thêm ván khác thì dùng **Create a new room** trong ô Room.
+
 ## Luật chia đội và vai
 
 - Tự động khoảng 4 người một đội, tối đa 10 đội. Host chỉnh số đội bằng nút − / +.
@@ -62,6 +72,17 @@ Host ghi thay được quyết định cho một đội ở Round 1 (bấm tên 
 - Trang host tải lại: tự vào lại đúng phòng.
 - Server Render khởi động lại giữa chừng: trang host tự dựng lại cả ván chơi với cùng mã phòng, điện thoại tự nối lại sau vài giây.
 - Gói miễn phí của Render ngủ sau 15 phút không có kết nối và cần khoảng một phút để thức. Mở trang host trước giờ chơi vài phút.
+
+## Gắn tên miền riêng
+
+1. Mua tên miền, ví dụ `cafedilemma.vn`.
+2. Trên Netlify: vào site → **Domain management** → **Add a domain**, nhập tên miền, làm theo hướng dẫn trỏ DNS. Netlify tự cấp HTTPS.
+3. Báo tên miền để thêm vào biến `ALLOWED_ORIGINS` của server trên Render, dạng `https://cafedilemma.vn,https://www.cafedilemma.vn` (giữ cả địa chỉ Netlify cũ). Thiếu bước này thì trang trên tên miền mới không kết nối được server.
+4. Mã QR tự dùng tên miền đang mở trang host, không cần sửa gì thêm.
+
+## Máy chủ luôn thức
+
+Gói miễn phí của Render ngủ sau 15 phút không dùng. Muốn máy chủ luôn sẵn sàng thì nâng dịch vụ `cafe-dilemma-server` lên gói trả phí trong bảng điều khiển Render (Settings → Instance type). Không cần sửa code.
 
 ## Cài đặt
 

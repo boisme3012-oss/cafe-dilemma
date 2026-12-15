@@ -66,6 +66,15 @@ html{font-size:17px}
 details.figs summary{font-weight:700;cursor:pointer}details.figs[open] summary{margin-bottom:.6rem}
 .figs .bg{font-size:.95rem;color:var(--ink2);margin-bottom:.7rem}.figs .bg strong{color:#fff}.figs .perks{display:grid;gap:.2rem;font-size:.95rem;margin-bottom:.7rem}.figs .perks li::before{content:"✓";color:var(--magenta-hi);font-weight:800;margin-right:.5rem}.figs .assume{margin-top:0}
 p.story{display:block}
+.feechip{justify-self:start;display:flex;align-items:baseline;gap:.5rem;padding:.35rem .85rem;border-radius:2rem;border:1px solid rgba(229,54,143,.6);background:rgba(229,54,143,.14);font-weight:650;font-size:.98rem}.feechip b{font-size:1.25rem;font-weight:800;color:var(--magenta-hi)}
+.opts.cmp .optb{padding:.55rem .85rem;gap:0 .8rem}.opts.cmp .optb .l{width:2.4rem;height:2.4rem;font-size:1.4rem;grid-row:span 3}.opts.cmp .optb .t{font-size:1.15rem}.opts.cmp .optb .d{font-size:.88rem}.opts.cmp .optb .who:empty{display:none}
+#v-r2 h1,#v-r3 h1,#v-sim h1,#v-talk h1{font-size:1.6rem}#v-r2 .cardwrap{height:13rem}
+.strip{display:flex;flex-wrap:wrap;gap:.4rem}.strip>span{display:inline-flex;align-items:center;gap:.4rem;padding:.3rem .7rem;border-radius:2rem;border:1px dashed var(--line);background:rgba(6,13,36,.5);font-size:.9rem;font-weight:700}.strip>span>i{font-style:normal;font-weight:600;color:var(--ink2)}
+.rolist{display:grid;gap:0;border:1px solid var(--line);border-radius:.8rem;overflow:hidden;background:rgba(6,13,36,.4)}.rolist h2{font-size:.8rem;font-weight:650;color:var(--ink3);padding:.45rem .8rem .2rem}
+.rof{display:grid;gap:.05rem;padding:.4rem .8rem;border-top:1px solid var(--line)}.rolist h2+.rof{border-top:0}.rof span{font-size:.78rem;font-weight:650;color:var(--ink3)}.rof p{font-size:.95rem;line-height:1.3;overflow-wrap:anywhere}.rof p:empty::before{content:"—";color:var(--ink3)}
+.sheetf.mine textarea{min-height:3.6rem}
+#v-r4 .pitchlist{grid-template-columns:1fr 1fr}#v-r4 .pitchlist li{grid-template-columns:auto 1fr;gap:.45rem;padding:.4rem .6rem;font-size:.88rem;align-items:center}
+.mycard{padding:.9rem 1.1rem;display:grid;gap:.15rem;border-width:2px}.mycard span{font-size:.9rem;font-weight:650;color:var(--ink2)}.mycard b{font-size:1.5rem;font-weight:800;line-height:1.15}.mycard.pos{border-color:var(--green)}.mycard.pos b{color:var(--green)}.mycard.neg{border-color:var(--red)}.mycard.neg b{color:var(--red)}.mycard.mix b{color:#fff}
 #v-r1 h1{font-size:1.45rem;line-height:1.15}#v-r1 p.story{font-size:.98rem;line-height:1.35}#v-r1 .lede{font-size:.95rem}#v-r1 .optb{padding:.65rem .9rem}
 
 /* round 1 */
@@ -180,14 +189,13 @@ p.story{display:block}
   <section class="view" id="v-r1" hidden>
     <p class="kicker">Round 1: initial decision</p>
     <h1>Should Campus Café accept MoMo?</h1>
-    <p class="story">MoMo proposes a partnership. In exchange, the café pays a <strong>transaction fee of 1%</strong> on every order paid through MoMo.</p>
-    <p class="lede" id="r1Lede">Tap the option you recommend, then discuss it with your team.</p>
-    <div class="panel lockedbox" id="r1Locked" hidden><span>Team decision locked in</span><b id="r1LockedWhat"></b><span id="r1LockedBy"></span></div>
-    <div class="opts" id="r1Opts"></div>
+    <p class="feechip"><b>1%</b> fee on every MoMo order</p>
+    <div class="panel lockedbox" id="r1Locked" hidden><span>Team decision</span><b id="r1LockedWhat"></b><span id="r1LockedBy"></span></div>
+    <div class="opts cmp" id="r1Opts"></div>
     <button class="btn primary big" id="lockBtn" type="button" hidden></button>
     <button class="btn big" id="unlockBtn" type="button" hidden>Change the team decision</button>
     <p class="mgrnote" id="r1Note"></p>
-    <details class="panel figs" id="r1Case"><summary>Case, offer and figures</summary>
+    <details class="panel figs" id="r1Case"><summary>Case data</summary>
       <p class="bg"><strong>Campus Café</strong> is a coffee shop near a university with a stable customer base. It accepts cash and bank QR transfers, both with no transaction fee in this simulation.</p>
       <h2>MoMo Partnership Offer</h2>
       <ul class="perks"><li>Payment convenience</li><li>Transaction management</li><li>Customer exposure</li><li>Potential marketing opportunities</li></ul>
@@ -195,7 +203,7 @@ p.story{display:block}
       <h2>If MoMo is accepted</h2><dl class="num" data-figs="momo"></dl>
       <h2>Assumptions</h2><ul class="assume" data-figs="assume"></ul>
     </details>
-    <p class="fine">This offer and its fee are hypothetical. They are not MoMo's actual pricing.</p>
+    <p class="fine">Hypothetical figures, not MoMo's actual pricing.</p>
   </section>
 
   <section class="view" id="v-done" hidden>
@@ -207,42 +215,33 @@ p.story{display:block}
 
   <section class="view" id="v-r2" hidden>
     <p class="flash">MARKET UPDATE!</p>
-    <h1>New customer research has arrived</h1>
-    <p class="lede">Will your team reconsider its business decision?</p>
+    <h1>New customer research</h1>
     <div class="cardwrap"><div class="flip" id="pFlip"><div class="face back"><b>?</b></div><div class="face front" id="pFront" aria-live="polite"></div></div></div>
-    <button class="btn primary big" id="drawBtn" type="button" hidden>Draw your team's market card</button>
+    <button class="btn primary big" id="drawBtn" type="button" hidden>Draw your team's card</button>
     <p class="mgrnote" id="r2Note"></p>
-    <div class="panel lockedbox" id="r2Initial"><span>Your team's initial decision</span><b id="r2InitialWhat"></b></div>
-    <p class="nextstep" id="r2After" hidden>Your team has received new market information. Review your initial decision and determine whether you should change your strategy.</p>
-    <p class="fine">Each team gets one card and it cannot be redrawn. These forecasts are uncertain estimates, not guaranteed outcomes.</p>
+    <div class="panel lockedbox" id="r2Initial"><span>Initial decision</span><b id="r2InitialWhat"></b></div>
+    <p class="nextstep" id="r2After" hidden>Keep your decision or change it? Discuss with your team.</p>
   </section>
 
   <section class="view" id="v-r3" hidden>
     <p class="kicker" id="r3Kicker">Round 3: final decision</p>
     <h1>Business Decision Sheet</h1>
-    <p class="lede" id="r3Lede"></p>
-    <dl class="facts">
-      <div><dt>Team number</dt><dd class="num" id="r3Team"></dd></div>
-      <div><dt>Initial decision</dt><dd id="r3Initial"></dd></div>
-      <div><dt>Assigned market scenario</dt><dd id="r3Card"></dd></div>
-    </dl>
-    <h2 class="sub">Final decision</h2>
-    <div class="opts" id="r3Opts"></div>
+    <p class="strip" id="r3Strip"></p>
+    <div class="panel lockedbox" id="r3Locked" hidden><span>Final decision</span><b id="r3LockedWhat"></b></div>
+    <div class="opts cmp" id="r3Opts"></div>
     <button class="btn primary big" id="r3LockBtn" type="button" hidden></button>
     <button class="btn big" id="r3UnlockBtn" type="button" hidden>Change the final decision</button>
     <p class="mgrnote" id="r3Note"></p>
-    <div id="r3Fields"></div>
+    <div id="r3Fields" style="display:grid;gap:.8rem"></div>
     <details class="panel figs"><summary>Case data</summary><h2>Campus Café today</h2><dl class="num" data-figs="today"></dl><h2>If MoMo is accepted</h2><dl class="num" data-figs="momo"></dl></details>
   </section>
 
   <section class="view" id="v-r4" hidden>
-    <p class="kicker">Round 4</p>
-    <h1>Pitching arena</h1>
+    <p class="kicker">Round 4: pitching arena</p>
     <div class="panel pitchnow"><span id="p4Label">Now pitching</span><b class="num" id="p4Team"></b><span class="pc num" id="p4Clock"></span></div>
     <p class="nextstep" id="p4You"></p>
     <ol class="pitchlist" id="p4List"></ol>
-    <div class="panel notes" id="p4Notes" hidden><h2>Your team's speaking notes</h2><dl id="p4Sheet"></dl></div>
-    <p class="fine">A pitch is judged on the quality of its reasoning, not only on its projected profit.</p>
+    <div class="panel notes" id="p4Notes" hidden><h2>Your speaking notes</h2><dl id="p4Sheet"></dl></div>
   </section>
 
   <section class="view" id="v-sim" hidden>
@@ -253,13 +252,9 @@ p.story{display:block}
 
   <section class="view" id="v-talk" hidden>
     <p class="kicker">Expert debrief</p>
-    <h1>Questions for our guest speaker</h1>
-    <ol class="qs">
-      <li class="panel">Why would merchants pay e-wallet transaction fees when bank QR transfers are free?</li>
-      <li class="panel">How can merchants distinguish genuine additional sales from existing customers switching payment methods?</li>
-      <li class="panel">What metrics should a real business monitor before continuing an e-wallet partnership?</li>
-    </ol>
+    <h1>Over to our guest speaker</h1>
     <div class="panel takeaway"><h2>Final learning takeaway</h2><blockquote>An e-wallet creates sustainable business value when the benefits it delivers to customers and merchants justify the costs involved.</blockquote></div>
+    <p class="fine">The three discussion questions are on the big screen.</p>
   </section>
 
   <section class="view" id="v-late" hidden>
@@ -287,43 +282,49 @@ var KEY='cafe-player-v1', ROLES=window.CAFE_ROLES, OPT=window.CAFE_OPTIONS, FIG=
 var VIEWS=['v-join','v-wait','v-role','v-r1','v-done','v-r2','v-r3','v-r4','v-sim','v-talk','v-late','v-end'];
 var QUIET={not_manager:1,round_closed:1,wrong_stage:1,has_card:1,not_your_field:1};
 var roomParam=(new URLSearchParams(location.search).get('room')||'').toUpperCase().replace(/[^A-Z]/g,'').slice(0,4);
-var creds=null, pendingJoin=null, resumeTries=0, resumeT=0, lastView='', shownRole='', shownCard='', r3Pick=null, r3Sig='', fieldT={}, last=null, net;
+var nextRoom=null, keepName='', creds=null, pendingJoin=null, resumeTries=0, resumeT=0, lastView='', shownRole='', shownCard='', r3Pick=null, r3Sig='', fieldT={}, last=null, net;
 
 try{creds=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
 if(creds&&(!creds.room||!creds.id||!creds.token))creds=null;
 if(creds&&roomParam&&creds.room!==roomParam)creds=null;      // scanned a different room: join fresh
+if(creds&&!(creds.at&&Date.now()-creds.at<8*3600*1000))creds=null;   // a seat from an earlier session: start fresh
+if(!creds)try{localStorage.removeItem(KEY)}catch(e){}
 function saveCreds(){try{creds?localStorage.setItem(KEY,JSON.stringify(creds)):localStorage.removeItem(KEY)}catch(e){}}
 
 // static case data
 document.querySelectorAll('[data-figs]').forEach(function(el){var k=el.getAttribute('data-figs');
   el.innerHTML=k==='assume'?FIG.assume.map(function(a){return '<li>'+esc(a)+'</li>'}).join(''):FIG[k].map(function(r){return '<dt>'+esc(r[0])+'</dt><dd>'+esc(r[1])+'</dd>'}).join('')});
-$('#p4List').innerHTML=PITCH.map(function(p){return '<li><b>'+p[0]+' seconds</b><span>'+esc(p[1])+'</span></li>'}).join('');
+var PSHORT=['Final decision','Reasoning from data','Benefits and risks','One metric'];
+$('#p4List').innerHTML=PITCH.map(function(p,i){return '<li><b>'+p[0]+'s</b><span>'+PSHORT[i]+'</span></li>'}).join('');
 
 function show(id){
   VIEWS.forEach(function(v){$('#'+v).hidden=v!==id});
   if(lastView!==id){lastView=id;window.scrollTo(0,0)}
 }
 function setRoomChip(code){var c=$('#pRoom');c.hidden=!code;c.textContent=code?'Room '+code:''}
+function rememberName(n){try{if(n)localStorage.setItem('cafe-player-name',n)}catch(e){}}
 function joinError(msg){var e=$('#joinErr');e.hidden=!msg;e.textContent=msg||'';$('#joinBtn').disabled=false;$('#joinBtn').textContent='Join'}
 function showJoin(msg){
   $('#codeFld').hidden=!!roomParam;setRoomChip(roomParam);$('#seat').hidden=true;last=null;
   if(creds&&creds.name&&!$('#name').value)$('#name').value=creds.name;
+  if(!$('#name').value){try{var nm=localStorage.getItem('cafe-player-name');if(nm)$('#name').value=nm}catch(e){}}
   show('v-join');joinError(msg||'');
 }
 function end(title,text){$('#seat').hidden=true;last=null;$('#endTitle').textContent=title;$('#endText').textContent=text;show('v-end')}
 function tag(r){var R=ROLES[r];return R?'<span class="roletag"><svg class="ic"><use href="#'+R.icon+'"/></svg>'+esc(R.short)+'</span>':''}
-function optLine(c){return c?'Option '+c+': '+OPT[c].title:''}
 function scChip(c){var S=SCEN[c];return '<span class="bars" data-n="'+S.bars+'"><i></i><i></i><i></i></span>'+esc(S.name)}
 function ordinal(n){return ['1st','2nd','3rd','4th'][n-1]||n+'th'}
+var HINT={A:'Cash and bank QR only',B:'Add MoMo as a payment method',C:'Test MoMo for 7 days'}, SHORT={reason:'Main reason',impact:'Financial impact',benefit:'Key benefit',risk:'Biggest risk',metric:'Metric to track'};
+function optLine(c){return c?c+': '+OPT[c].title:''}
 function optButtons(sel,final,disabled,votes){
   return ['A','B','C'].map(function(k){
     var who=(votes||[]).filter(function(v){return v.pick===k}).map(function(v){return '<span class="'+(v.you?'me':'')+'">'+(v.you?'You':esc(v.name))+'</span>'}).join('');
-    return '<button class="optb'+(final===k?' final':'')+'" type="button" data-pick="'+k+'" aria-pressed="'+((final||sel)===k?'true':'false')+'"'+(disabled?' disabled':'')+'><span class="l">'+k+'</span><span class="t">'+esc(OPT[k].title)+'</span><span class="d">'+esc(OPT[k].desc)+'</span><span class="who">'+who+'</span></button>'}).join('');
+    return '<button class="optb'+(final===k?' final':'')+'" type="button" data-pick="'+k+'" aria-pressed="'+((final||sel)===k?'true':'false')+'"'+(disabled?' disabled':'')+'><span class="l">'+k+'</span><span class="t">'+esc(OPT[k].title)+'</span><span class="d">'+esc(HINT[k])+'</span><span class="who">'+who+'</span></button>'}).join('');
 }
 
 function paintClock(){
   var c=$('#seatClock');
-  if(!last||!last.timer||$('#seat').hidden){c.hidden=true}
+  if(!last||!last.timer||$('#seat').hidden||last.stage==='r4'){c.hidden=true}
   else{var t=last.timer,l=Clock.left(t),started=t.running||l<t.dur;
     c.hidden=!started;
     if(started){var over=l<=0;c.textContent=over?"Time's up":Clock.text(l);c.classList.toggle('over',over);c.classList.toggle('low',!over&&l<=10000&&t.running)}}
@@ -349,14 +350,13 @@ function renderR1(s){
   var r=s.r1,locked=!!r.choice;
   $('#r1Opts').innerHTML=optButtons(r.mine,locked?r.choice:null,locked,r.votes);
   $('#r1Locked').hidden=!locked;
-  if(locked){$('#r1LockedWhat').textContent=optLine(r.choice);$('#r1LockedBy').textContent='Locked in by '+(r.lockedBy||'your Business Manager')+'.'}
-  $('#r1Lede').textContent=locked?'Your team has committed. Note the decision on your team worksheet.':'Tap the option you recommend, then discuss it with your team.';
+  if(locked){$('#r1LockedWhat').textContent=optLine(r.choice);$('#r1LockedBy').textContent='Locked in by '+(r.lockedBy||'your Business Manager')}
   var lb=$('#lockBtn'),ub=$('#unlockBtn'),note=$('#r1Note');
   lb.hidden=!(r.canLock&&!locked);ub.hidden=!(r.canLock&&locked);
-  if(r.canLock&&!locked){lb.disabled=!r.mine;lb.textContent=r.mine?'Lock in '+r.mine+': '+OPT[r.mine].title+' for the team':'Tap an option to lock in';
-    note.textContent='You are the Business Manager. Hear your team out, then lock in one decision.'}
-  else if(r.canLock)note.textContent='You can change it until the host closes Round 1.';
-  else if(!locked)note.textContent=r.managerName?'Only your Business Manager, '+r.managerName+', can lock in the team decision.':'Your Business Manager locks in the team decision.';
+  if(r.canLock&&!locked){lb.disabled=!r.mine;lb.textContent=r.mine?'Lock in '+r.mine+': '+OPT[r.mine].title:'Tap an option';
+    note.textContent=''}
+  else if(r.canLock)note.textContent='';
+  else if(!locked)note.textContent=(r.managerName||'Your Business Manager')+' locks in for the team.';
   else note.textContent='';
   show('v-r1');
 }
@@ -370,13 +370,13 @@ function renderDone(s){
 function renderR2(s){
   var c=s.card,fl=$('#pFlip'),sig=c?s.team.id+':'+c:'';
   if(c){var S=SCEN[c];
-    $('#pFront').innerHTML='<span class="fteam">Team '+s.team.id+'</span><span class="fname"><span class="bars" data-n="'+S.bars+'"><i></i><i></i><i></i></span>'+esc(S.name)+'</span><span class="fdesc">'+esc(S.desc)+'</span><span class="fx"><span>Expected additional orders</span><b class="num">'+S.range+' per day</b></span>';
+    $('#pFront').innerHTML='<span class="fteam">Team '+s.team.id+'</span><span class="fname"><span class="bars" data-n="'+S.bars+'"><i></i><i></i><i></i></span>'+esc(S.name)+'</span><span class="fx"><span>Extra orders</span><b class="num">'+S.range+' a day</b></span>';
     fl.classList.add('shown');
     if(shownCard!==sig){fl.classList.remove('deal');void fl.offsetWidth;fl.classList.add('deal')}
   }else{fl.classList.remove('shown','deal');$('#pFront').innerHTML=''}
   shownCard=sig;
-  $('#drawBtn').hidden=!(s.isManager&&!c);
-  $('#r2Note').textContent=c?'':(s.isManager?'You are the Business Manager. Draw one card for your team.':(s.managerName?'Your Business Manager, '+s.managerName+', draws the card for your team.':'Your Business Manager draws the card for your team.'));
+  $('#drawBtn').hidden=true;
+  $('#r2Note').textContent=c?'':'The host draws your team\u2019s card.';
   $('#r2InitialWhat').textContent=s.r1.choice?optLine(s.r1.choice):'No decision locked in';
   $('#r2After').hidden=!c;
   show('v-r2');
@@ -384,55 +384,56 @@ function renderR2(s){
 function renderR3(s){
   var r=s.r3,closed=!!(s.closed&&s.closed.r3),locked=!!r.choice;
   $('#r3Kicker').textContent=closed?'Round 3 is closed':'Round 3: final decision';
-  $('#r3Lede').textContent=closed?'Your team’s sheet is locked. Get ready for the pitches.':'One sentence in your own box. Your team sees it live.';
-  $('#r3Team').textContent='Team '+s.team.id;
-  $('#r3Initial').textContent=s.r1.choice?s.r1.choice+'. '+OPT[s.r1.choice].title:'Not recorded';
-  $('#r3Card').innerHTML=s.card?scChip(s.card)+' <span class="fine num">'+SCEN[s.card].range+' per day</span>':'<span class="fine">No card drawn</span>';
+  $('#r3Strip').innerHTML='<span><i>Initial</i>'+(s.r1.choice?esc(optLine(s.r1.choice)):'none')+'</span><span>'+(s.card?scChip(s.card)+'<i class="num">'+SCEN[s.card].range+' a day</i>':'<i>No card</i>')+'</span>';
   if(locked||!r.canLock)r3Pick=null;
-  $('#r3Opts').innerHTML=optButtons(r3Pick,locked?r.choice:null,!r.canLock||locked||closed);
+  var canPick=r.canLock&&!locked&&!closed;
+  $('#r3Opts').hidden=!canPick;if(canPick)$('#r3Opts').innerHTML=optButtons(r3Pick,null,false);
+  $('#r3Locked').hidden=!locked;if(locked)$('#r3LockedWhat').textContent=optLine(r.choice);
   var lb=$('#r3LockBtn'),ub=$('#r3UnlockBtn');
-  lb.hidden=!(r.canLock&&!locked&&!closed);ub.hidden=!(r.canLock&&locked&&!closed);
-  if(!lb.hidden){lb.disabled=!r3Pick;lb.textContent=r3Pick?'Lock in the final decision: '+r3Pick+', '+OPT[r3Pick].title:'Tap an option to lock in'}
-  $('#r3Note').textContent=locked?'Final decision locked in by '+(r.lockedBy||'your Business Manager')+'.':closed?'No final decision was locked in.':r.canLock?'You are the Business Manager. Lock in the final decision when your team agrees.':(s.managerName?'Your Business Manager, '+s.managerName+', locks in the final decision.':'Your Business Manager locks in the final decision.');
+  lb.hidden=!canPick;ub.hidden=!(r.canLock&&locked&&!closed);
+  if(!lb.hidden){lb.disabled=!r3Pick;lb.textContent=r3Pick?'Lock in '+r3Pick+': '+OPT[r3Pick].title:'Pick the final decision'}
+  $('#r3Note').textContent=closed?(locked?'Sheet locked. Get ready to pitch.':'No final decision was locked in.'):locked?'':r.canLock?'':(s.managerName||'Your Business Manager')+' locks in the final decision.';
   // the sheet: rebuilt only when who-can-edit changes, so typing never loses focus
   var sig=s.team.id+'|'+closed+'|'+FIELDS.map(function(f){return r.fields[f[0]].canEdit?1:0}).join('')+'|'+FIELDS.map(function(f){return r.fields[f[0]].owners.join(',')}).join(';');
   var box=$('#r3Fields');
   if(sig!==r3Sig){r3Sig=sig;
-    box.innerHTML=FIELDS.map(function(f){var d=r.fields[f[0]],R=ROLES[f[2]],can=d.canEdit&&!closed;
-      return '<div class="sheetf'+(can?' mine':'')+'"><label for="f-'+f[0]+'">'+esc(f[1])+tag(f[2])+'</label><textarea id="f-'+f[0]+'" data-f="'+f[0]+'" rows="2" maxlength="120"'+(can?'':' readonly')+' placeholder="'+esc(can?'One sentence as '+R.short:'Filled in by '+R.short+(d.owners.length?': '+d.owners.join(', '):''))+'"></textarea></div>'}).join('');
+    var mine='',others='';
+    FIELDS.forEach(function(f){var d=r.fields[f[0]],R=ROLES[f[2]],can=d.canEdit&&!closed;
+      if(can)mine+='<div class="sheetf mine"><label for="f-'+f[0]+'">'+esc(SHORT[f[0]])+'</label><textarea id="f-'+f[0]+'" data-f="'+f[0]+'" rows="2" maxlength="120" placeholder="One sentence"></textarea></div>';
+      else others+='<div class="rof"><span>'+esc(SHORT[f[0]])+' · '+esc(d.owners.length?d.owners.join(', '):R.short)+'</span><p id="f-'+f[0]+'"></p></div>'});
+    box.innerHTML=mine+(others?'<div class="rolist"><h2>'+(mine?'Your teammates':'Your team\u2019s sheet')+'</h2>'+others+'</div>':'');
   }
-  FIELDS.forEach(function(f){var ta=$('#f-'+f[0]),d=r.fields[f[0]];
-    if(document.activeElement===ta&&d.canEdit&&!closed)return;       // do not overwrite what this person is typing
-    if(ta.value!==d.value)ta.value=d.value});
+  FIELDS.forEach(function(f){var el=$('#f-'+f[0]),d=r.fields[f[0]];
+    if(el.tagName!=='TEXTAREA'){if(el.textContent!==d.value)el.textContent=d.value;return}
+    if(document.activeElement===el&&d.canEdit&&!closed)return;       // do not overwrite what this person is typing
+    if(el.value!==d.value)el.value=d.value});
   show('v-r3');
 }
 function renderR4(s){
   var P=s.pitch,cur=P.current,pos=P.lineup.indexOf(s.team.id);
   $('#p4Team').textContent=cur?'Team '+cur:'Getting ready';
   $('#p4Label').textContent=cur?'Now pitching':'Pitching arena';
-  $('#p4You').textContent=!P.lineup.length?'The host is choosing the four teams that will pitch.'
-    :pos<0?'Your team is not pitching this round. Listen and compare the reasoning.'
-    :cur===s.team.id?'Your team is pitching now. One minute, four parts.'
-    :pos>P.idx?'Your team pitches '+ordinal(pos+1)+'. Get your notes ready.':'Your team has pitched. Well done.';
+  $('#p4You').textContent=!P.lineup.length?'The host is choosing the teams.'
+    :pos<0?'Your team is not pitching. Listen and compare.'
+    :cur===s.team.id?'Your team is up now.'
+    :pos>P.idx?'Your team pitches '+ordinal(pos+1)+'.':'Your team has pitched. Well done.';
   var notes=$('#p4Notes');notes.hidden=pos<0;
   if(pos>=0){var r=s.r3;
-    $('#p4Sheet').innerHTML='<div><dt>Final decision</dt><dd'+(r.choice?'>'+esc(optLine(r.choice)):' class="empty">Not locked in')+'</dd></div>'+
-      FIELDS.map(function(f){var v=r.fields[f[0]].value;return '<div><dt>'+esc(f[1])+'</dt><dd'+(v?'>'+esc(v):' class="empty">Not filled in')+'</dd></div>'}).join('');
+    $('#p4Sheet').innerHTML='<div><dt>Final decision</dt><dd'+(r.choice?'>'+esc(optLine(r.choice)):' class="empty">—')+'</dd></div>'+
+      FIELDS.map(function(f){var v=r.fields[f[0]].value;return '<div><dt>'+esc(SHORT[f[0]])+'</dt><dd'+(v?'>'+esc(v):' class="empty">—')+'</dd></div>'}).join('');
   }
   show('v-r4');
 }
 function renderSim(s){
-  var x=s.simX||0,c=calc(x),h='';
-  h+='<div class="panel net '+(c.net>0?'pos':'neg')+'"><span>On the big screen: '+x+' additional '+(x===1?'order':'orders')+' a day</span><b class="v num">'+F.signed(c.net)+'</b><span class="vd">'+(c.net>0?'▲ Daily profit rises compared with today':'▼ Daily profit falls compared with today')+'</span></div>';
-  var S=s.card?SCEN[s.card]:null;
-  h+='<table class="outcomes num"><tr><th>Additional orders per day</th><th>Daily profit change</th></tr>';
+  var x=s.simX||0,h='',S=s.card?SCEN[s.card]:null;
+  if(S){var lo=calc(S.min).net,hi=calc(S.max).net;
+    h+='<div class="panel mycard '+(lo>0?'pos':hi<0?'neg':'mix')+'"><span>Your card: '+esc(S.name)+', '+S.range+' extra orders a day</span><b class="num">'+F.signed(lo).replace(' VND','')+' to '+F.signed(hi)+'</b><span>'+(s.r3.choice?'Final decision '+esc(optLine(s.r3.choice)):s.r1.choice?'Initial decision '+esc(optLine(s.r1.choice)):'a day')+'</span></div>'}
+  h+='<table class="outcomes num"><tr><th>Extra orders a day</th><th>Daily profit change</th></tr>';
   for(var i=0;i<=5;i++){var d=calc(i),mine=S&&i>=S.min&&i<=S.max;
     h+='<tr class="'+(i===x?'cur':'')+(mine?' card':'')+'"><td>'+i+(mine?'<small>your card</small>':'')+'</td><td class="'+(d.net>0?'pos':'neg')+'">'+F.signed(d.net)+'</td></tr>'}
   h+='</table>';
-  if(S){var lo=calc(S.min).net,hi=calc(S.max).net;
-    h+='<div class="panel lockedbox"><span>Team '+s.team.id+' drew '+esc(S.name)+': '+S.range+' additional orders a day</span><b class="num" style="font-size:1.25rem">'+F.signed(lo)+' to '+F.signed(hi)+' a day</b><span>'+(s.r3.choice?'Your final decision was '+esc(optLine(s.r3.choice))+'.':s.r1.choice?'Your initial decision was '+esc(optLine(s.r1.choice))+'.':'')+'</span></div>'}
-  h+='<p class="nextstep">Two additional orders a day is the smallest whole number that raises profit. More transactions do not automatically mean more profit.</p>';
-  h+='<p class="fine">This simulator only measures money under simplified assumptions. It does not put a number on strategic or operational benefits such as convenience, transaction records or customer exposure. No decision here is marked right or wrong.</p>';
+  h+='<p class="nextstep">Break-even: 2 extra orders a day.</p>';
+  h+='<p class="fine">Money only, simplified figures. No decision is marked right or wrong.</p>';
   $('#simBody').innerHTML=h;
   show('v-sim');
 }
@@ -470,20 +471,27 @@ net=window.CafeNet.connect({
     if(st==='retrying'&&tries>=2){c.hidden=false;c.textContent=tries>=4?'Still connecting. The game server may be waking up, which can take up to a minute.':'Connecting to the game…'}
   },
   onMessage:function(m){
-    if(m.type==='joined'){creds={room:m.room,id:m.id,token:m.token,name:m.name};pendingJoin=null;saveCreds();return}
-    if(m.type==='state'){resumeTries=0;clearTimeout(resumeT);resumeT=0;$('#conn').hidden=true;if(creds){creds.name=m.you.name;saveCreds()}render(m);return}
+    if(m.type==='joined'){rememberName(m.name);creds={room:m.room,id:m.id,token:m.token,name:m.name,at:Date.now()};pendingJoin=null;saveCreds();return}
+    if(m.type==='state'){resumeTries=0;clearTimeout(resumeT);resumeT=0;$('#conn').hidden=true;if(creds){creds.name=m.you.name;creds.at=Date.now();saveCreds()}render(m);return}
     if(m.type==='removed'){
       var name=creds&&creds.name;creds=null;saveCreds();
       if(m.reason==='left'){if(name)$('#name').value=name;showJoin('');}
-      else end('You were removed from the game','The host took you off the player list. If that was a mistake, join again.');
+      else{nextRoom=null;end('You were removed from the game','The host took you off the player list. If that was a mistake, join again.');$('#againBtn').textContent='Join again';$('#againBtn').hidden=false}
       return;
     }
-    if(m.type==='closed'){creds=null;saveCreds();end('This game has ended','Thanks for playing The Café Dilemma.');$('#againBtn').hidden=true;return}
+    if(m.type==='closed'){
+      clearTimeout(resumeT);resumeT=0;resumeTries=0;$('#conn').hidden=true;
+      keepName=(creds&&creds.name)||keepName;creds=null;saveCreds();
+      if(m.next){nextRoom=m.next;try{history.replaceState(null,'','?room='+m.next)}catch(e){}rememberName(keepName);end('This game has ended','The host has opened a new game in room '+m.next+'.');$('#againBtn').textContent='Join the new game';$('#againBtn').hidden=false}
+      else{end('This game has ended','Thanks for playing The Café Dilemma.');$('#againBtn').hidden=true}
+      return}
     if(m.type==='error'){
       if(QUIET[m.code])return;
       if(creds&&!pendingJoin){
-        if(m.code==='room_not_found'&&resumeTries<40){   // the server may have restarted: wait for the host to restore the room
-          resumeTries++;$('#conn').hidden=false;$('#conn').textContent='Reconnecting to the game…';
+        if(m.code==='room_not_found'&&resumeTries<20){   // the server may have restarted: wait for the host to restore the room
+          resumeTries++;$('#conn').hidden=false;
+          if(resumeTries<2)$('#conn').textContent='Reconnecting to the game…';
+          else $('#conn').innerHTML='Room '+esc(creds.room)+' is not open right now. Still trying… <button class="linkbtn" type="button" data-fresh>Join a different game</button>';
           clearTimeout(resumeT);resumeT=setTimeout(tryResume,3000);return;
         }
         clearTimeout(resumeT);resumeT=0;$('#conn').hidden=true;
@@ -507,9 +515,14 @@ $('#joinForm').addEventListener('submit',function(e){
   $('#joinBtn').disabled=true;$('#joinBtn').textContent=net.isOpen()?'Joining…':'Connecting…';
   net.send(pendingJoin);
 });
-function leave(){net.send({type:'leave'})}
+function startFresh(){clearTimeout(resumeT);resumeT=0;resumeTries=0;$('#conn').hidden=true;var keep=creds&&creds.name;creds=null;saveCreds();if(keep)$('#name').value=keep;showJoin('')}
+function leave(){if(!last){startFresh();return}net.send({type:'leave'})}
+$('#conn').addEventListener('click',function(e){if(e.target.closest('[data-fresh]'))startFresh()});
 $('#leaveBtn').addEventListener('click',leave);$('#leaveBtn2').addEventListener('click',leave);
-$('#againBtn').addEventListener('click',function(){showJoin('')});
+$('#againBtn').addEventListener('click',function(){
+  if(nextRoom){roomParam=nextRoom;nextRoom=null;try{history.replaceState(null,'','?room='+roomParam)}catch(e){}
+    if(keepName){showJoin('');$('#name').value=keepName;$('#joinForm').requestSubmit();return}}
+  showJoin('')});
 // round 1
 $('#r1Opts').addEventListener('click',function(e){
   var b=e.target.closest('[data-pick]');if(!b||b.disabled||!last||!last.r1)return;

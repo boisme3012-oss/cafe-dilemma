@@ -125,7 +125,24 @@ dialog dl.sheetd{display:grid;gap:.5rem;margin:.6rem 0}dialog dl.sheetd dt{font-
 
 /* round 2: market cards */
 #h-r2{grid-template-rows:auto minmax(0,1fr);gap:.9rem}
-.r2grid{display:grid;grid-template-columns:14rem 18rem minmax(0,1fr);gap:1.8rem;align-items:start}
+.r2new{display:grid;grid-template-columns:13rem minmax(0,1fr);gap:1.6rem;align-items:stretch}
+.dz{display:grid;justify-items:center;align-content:start;gap:.7rem;padding-top:.2rem}
+#h-r2 .deck{width:7.6rem;height:10.4rem;margin-bottom:1.6rem}#h-r2 .cardback b{width:3rem;height:3rem;font-size:1.7rem}
+#h-r2 .drawrow{width:100%}#h-r2 #drawBtn{font-size:1rem;padding:.6rem .6rem}
+.types{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.tcard{border-radius:1.1rem;background:linear-gradient(170deg,#fff,#E4EBFF);color:#0B1638;padding:1.1rem 1.2rem;display:flex;flex-direction:column;gap:.55rem;min-height:23rem;box-shadow:0 .6rem 1.6rem rgba(0,0,0,.35);border:3px solid transparent}
+.tcard.just{border-color:var(--magenta);box-shadow:0 1rem 2.6rem rgba(229,54,143,.45)}
+.tcard h3{font-size:1.6rem;font-weight:800;line-height:1.05;display:flex;align-items:center;justify-content:flex-start;gap:.6rem}.tcard h3 .bars{height:1.5rem}.tcard h3 .bars i{width:.4rem}
+.tcard .cnt{font-size:.8rem;font-weight:700;color:#42538A}
+.tcard .fdesc{font-size:1.02rem;line-height:1.35;color:#2A3A6B}
+.tcard .fx{border-top:2px solid #C9D4F5;padding-top:.5rem}.tcard .fx span{font-size:.82rem;font-weight:650;color:#42538A;display:block}.tcard .fx b{font-size:1.8rem;font-weight:800;line-height:1.1}
+.tcard .tt{margin-top:auto;border-top:2px solid #C9D4F5;padding-top:.5rem;display:grid;gap:.4rem}.tcard .tt>span{font-size:.82rem;font-weight:650;color:#42538A}
+.tcard .chips{display:flex;flex-wrap:wrap;gap:.35rem;min-height:2.1rem;align-items:center}.tcard .chips b{font-size:1rem;font-weight:800;color:#fff;background:#0B1638;padding:.22rem .75rem;border-radius:2rem}.tcard .chips b.just{background:var(--magenta);animation:pop .6s cubic-bezier(.3,1.6,.5,1) both}.tcard .chips i{font-style:normal;color:#6B7AA8;font-size:.95rem}
+@keyframes pop{0%{transform:scale(.3);opacity:0}100%{transform:none;opacity:1}}
+.r2foot{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;min-height:2.6rem}
+.lastdraw{font-size:1.1rem;font-weight:800}.lastdraw:empty{display:none}
+#h-r2 .board{display:flex;flex-wrap:wrap;gap:.35rem}#h-r2 .board li{min-height:2.1rem;padding:.25rem .65rem;font-size:.9rem}#h-r2 .board li .sc{margin-left:.4rem}
+#h-r2 .after{padding:.45rem .9rem;font-size:1rem}
 .deckzone{display:grid;justify-items:center;gap:2.3rem;padding-top:.3rem}
 .deck{position:relative;width:10.5rem;height:14.5rem}
 .cardback{position:absolute;inset:0;border-radius:1rem;border:2px solid rgba(128,177,255,.8);background:repeating-linear-gradient(45deg,#13245A 0 .5rem,#182D6E .5rem 1rem);display:grid;place-items:center;box-shadow:0 .3rem .8rem rgba(0,0,0,.35)}
@@ -363,25 +380,24 @@ dialog dl.sheetd{display:grid;gap:.5rem;margin:.6rem 0}dialog dl.sheetd dt{font-
       <div style="display:flex;align-items:center;gap:1.1rem;min-width:0"><span class="flash">MARKET UPDATE!</span><h2 style="font-size:1.25rem">New customer research has arrived. Will your team reconsider its business decision?</h2></div>
       <div class="acts" style="flex:none"><button class="btn primary" data-go="r3" type="button">Next: Round 3</button></div>
     </div>
-    <div class="r2grid">
-      <div class="deckzone">
+    <div class="r2new">
+      <div class="dz">
         <div class="deck" id="deck" aria-hidden="true"></div>
         <p id="deckCount" class="num" aria-live="polite"></p>
-      </div>
-      <div class="revealzone">
-        <div class="flipwrap"><div class="flip" id="flip"><div class="face back">The latest card is revealed here.</div><div class="face front" id="flipFront" aria-live="polite"></div></div></div>
         <div class="drawrow">
           <button class="btn primary" id="drawBtn" type="button">Draw card for Team 1</button>
           <button class="btn" id="dealBtn" type="button">Deal all remaining cards</button>
         </div>
       </div>
-      <div class="panel assign">
-        <h3><span>Team scenarios</span><button class="btn" id="reviewBtn" type="button" style="padding:.35rem .7rem;font-size:.82rem">Review assignments</button></h3>
-        <ol class="board" id="board"></ol>
-        <p class="after" id="r2After" hidden>Your team has received new market information. Review your initial decision and determine whether you should change your strategy.</p>
-        <p class="fine"><svg class="ic" style="vertical-align:-.25em"><use href="#i-lock"/></svg> Business Managers draw on their phones, or draw for a team here. Each team gets one card and it cannot be redrawn. These forecasts are uncertain estimates, not guaranteed outcomes.</p>
-      </div>
+      <div class="types" id="types"></div>
     </div>
+    <div class="r2foot">
+      <p class="lastdraw" id="lastDraw" aria-live="polite"></p>
+      <ol class="board" id="board"></ol>
+      <p class="after" id="r2After" hidden>Review your initial decision: keep it or change it?</p>
+      <button class="btn" id="reviewBtn" type="button" style="padding:.35rem .7rem;font-size:.82rem;margin-left:auto">Review assignments</button>
+    </div>
+    <p class="fine"><svg class="ic" style="vertical-align:-.25em"><use href="#i-lock"/></svg> Draw for one team at a time, or deal all remaining cards. One card per team, no redraws. Forecasts are estimates, not guarantees.</p>
   </section>
 
   <section class="view" id="h-r3" hidden>
@@ -458,7 +474,7 @@ dialog dl.sheetd{display:grid;gap:.5rem;margin:.6rem 0}dialog dl.sheetd dt{font-
   </section>
 
   <section class="view" id="h-talk" hidden>
-    <div class="thead"><div><p class="kicker">Expert debrief</p><h2>Questions for our guest speaker</h2></div><div class="acts"><button class="btn" data-go="sim" type="button">Back to the simulator</button></div></div>
+    <div class="thead"><div><p class="kicker">Expert debrief</p><h2>Questions for our guest speaker</h2></div><div class="acts"><button class="btn" data-go="sim" type="button">Back to the simulator</button><button class="btn primary" id="nextGameBtn" type="button">Start a new game</button></div></div>
     <ol class="qs">
       <li class="panel">Why would merchants pay e-wallet transaction fees when bank QR transfers are free?</li>
       <li class="panel">How can merchants distinguish genuine additional sales from existing customers switching payment methods?</li>
@@ -607,7 +623,7 @@ function beep(){
 }
 function crossed(key,t,l){var was=lastLeft[key];lastLeft[key]=l;if(was>0&&l<=0&&t.running)beep()}
 function paintTimer(){
-  var t=curTimer(),box=$('#timer');box.hidden=!t;
+  var t=state&&state.stage==='r4'?null:curTimer(),box=$('#timer');box.hidden=!t;
   if(t){var l=Clock.left(t),run=t.running&&l>0;
     $('#tClock').textContent=Clock.text(l);
     box.classList.toggle('low',run&&l<=10000);box.classList.toggle('over',l<=0);
@@ -684,20 +700,18 @@ function renderR2(){
   var left=state.deck.length,h='';
   for(var i=0;i<left;i++)h+='<div class="cardback" style="transform:translate('+((left-1-i)*.16)+'rem,'+((left-1-i)*.2)+'rem) rotate('+((i%3-1)*.8)+'deg)"><b>?</b></div>';
   $('#deck').innerHTML=h;$('#deck').classList.toggle('empty',!left);
-  $('#deckCount').innerHTML=left+' of '+state.deckSize+' cards remaining<span>3 Low, 4 Moderate, 3 High Demand at the start</span>';
-  var ld=teamById(state.lastDraw),fl=$('#flip');
-  if(ld&&ld.card){var S=SCEN[ld.card],sig=ld.id+':'+ld.card;
-    $('#flipFront').innerHTML='<span class="fteam">Team '+ld.id+'</span><span class="fname"><span class="bars" data-n="'+S.bars+'"><i></i><i></i><i></i></span>'+esc(S.name)+'</span><span class="fdesc">'+esc(S.desc)+'</span><span class="fx"><span>Expected additional orders</span><b class="num">'+S.range+' per day</b></span>';
-    fl.classList.add('shown');
-    if(shownDraw!==sig){shownDraw=sig;fl.classList.remove('deal');void fl.offsetWidth;fl.classList.add('deal')}
-  }else{shownDraw='';fl.classList.remove('shown','deal');$('#flipFront').innerHTML=''}
-  var nx=nextDraw(),waiting=active().filter(function(t){return !t.card}).length;
+  $('#deckCount').innerHTML=left+' of '+state.deckSize+' cards left';
+  var ld=teamById(state.lastDraw),T=active(),DECKN={low:3,mod:4,high:3},sig=ld&&ld.card?ld.id+':'+ld.card:'',fresh=sig&&shownDraw!==sig;shownDraw=sig;
+  $('#types').innerHTML=['low','mod','high'].map(function(k){var S=SCEN[k],mine=T.filter(function(t){return t.card===k});
+    return '<article class="tcard'+(ld&&ld.card===k?' just':'')+'"><h3><span class="bars" data-n="'+S.bars+'"><i></i><i></i><i></i></span>'+esc(S.name)+'</h3><span class="cnt">'+DECKN[k]+' of '+state.deckSize+' cards in the deck</span><p class="fdesc">'+esc(S.desc)+'</p><div class="fx"><span>Expected additional orders</span><b class="num">'+S.range+' per day</b></div>'+
+      '<div class="tt"><span>Teams with this card</span><div class="chips">'+(mine.length?mine.map(function(t){return '<b class="'+(t.id===state.lastDraw&&fresh?'just':'')+'">Team '+t.id+'</b>'}).join(''):'<i>None yet</i>')+'</div></div></article>'}).join('');
+  $('#lastDraw').textContent=ld&&ld.card?'Team '+ld.id+' drew '+SCEN[ld.card].name+'.':'';
+  var nx=nextDraw(),waitT=T.filter(function(t){return !t.card}),waiting=waitT.length;
   $('#drawBtn').hidden=!nx;$('#dealBtn').hidden=waiting<2;
   if(nx)$('#drawBtn').textContent='Draw card for Team '+nx.id;
-  $('#board').innerHTML=active().map(function(t){
-    var cls=t.card?(t.id===state.lastDraw?'just':''):('wait'+(nx&&nx.id===t.id?' nextup':''));
-    var inner='<b>Team '+t.id+'</b>'+(t.card?scChip(t.card)+'<span class="num" style="color:var(--ink2);font-size:.85rem">'+SCEN[t.card].range+'</span>':'<span class="sc">'+(nx&&nx.id===t.id?'Next to draw':'Waiting')+'</span>');
-    return '<li class="'+cls+'">'+(t.card?inner:'<button type="button" data-pick="'+t.id+'" title="Draw for Team '+t.id+' next">'+inner+'</button>')+'</li>'}).join('');
+  $('#board').hidden=!waiting;
+  $('#board').innerHTML=waitT.map(function(t){var up=nx&&nx.id===t.id;
+    return '<li class="wait'+(up?' nextup':'')+'"><button type="button" data-pick="'+t.id+'" title="Draw for Team '+t.id+' next"><b>Team '+t.id+'</b><span class="sc">'+(up?'next to draw':'waiting')+'</span></button></li>'}).join('');
   $('#r2After').hidden=!!nx;
   show('h-r2');
 }
@@ -864,6 +878,7 @@ $('#startBtn').addEventListener('click',function(){
   var n=state.players.length,off=state.players.filter(function(p){return !p.connected}).length;
   confirmBox('Start the game with '+n+(n===1?' player?':' players?'),splitText(n,state.teamTarget)+' Teams and roles are drawn at random and appear on every phone.'+(off?' '+off+(off===1?' player is':' players are')+' offline right now and will still get a seat.':''),'Start and assign roles',false,function(){net.send({type:'host:start'})});
 });
+$('#nextGameBtn').addEventListener('click',function(){confirmBox('Start a new game?','This room closes and a new room opens with a new QR code. Phones in this room get a button to join the new game with the same name. Nothing from this game is kept.','Start a new game',false,function(){if(saved)dropped.push(saved.room);state=null;seen={};net.send({type:'host:next'})})});
 $('#closeBtn').addEventListener('click',function(){confirmBox('Close this room?','Everyone is disconnected and the room code stops working. This cannot be undone.','Close room',true,function(){net.send({type:'host:close'})})});
 $('#lobbyBtn').addEventListener('click',function(){confirmBox('Go back to the lobby?','The current teams, roles, decisions and market cards are thrown away. Players stay in the room and wait for a new start.','Back to lobby',true,function(){net.send({type:'host:lobby'})})});
 $('#lateBtn').addEventListener('click',function(){net.send({type:'host:placeLate'})});

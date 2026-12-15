@@ -28,6 +28,7 @@ const WEB_DIR = path.join(__dirname, '..', 'web');
 const CODE_LETTERS = 'ABCDEFGHJKLMNPQRSTUVWXYZ';   // no I or O, they look like 1 and 0
 
 const rooms = new Map();
+const moved = new Map();   // old room code -> { next, at }: phones that come back to a finished room are sent on to the new one
 
 /* ---------- game shape ---------- */
 // After Start the game moves through these stages. The host can jump to any of them.
@@ -408,6 +409,17 @@ const handlers = {
     dropPlayer(room, p, 'host');
     broadcast(room);
   },
+  // A new game: a fresh room with the same content and rules. The old room closes and its phones are offered the new code.
+  'host:next'(ws) {
+    const room = hostRoom(ws); if (!room) return;
+    if (rooms.size >= MAX_ROOMS + 1) return fail(ws, 'server_full', 'The server is hosting too many rooms right now. Try again later.');
+    const nx = makeRoom(newCode(), crypto.randomBytes(24).toString('hex'));
+    moved.set(room.code, { next: nx.code, at: Date.now() });
+    room.players.forEach((p) => p.sockets.forEach((s) => { send(s, { type: 'closed', next: nx.code }); s.player = null; s.room = null; }));
+    room.hosts.forEach((h) => { if (h !== ws) { send(h, { type: 'closed' }); h.role = null; h.room = null; } });
+    rooms.delete(room.code);
+    attachHost(ws, nx);
+  },
   'host:close'(ws) {
     const room = hostRoom(ws); if (!room) return;
     room.players.forEach((p) => p.sockets.forEach((s) => { send(s, { type: 'closed' }); s.player = null; s.room = null; }));
@@ -520,7 +532,11 @@ const handlers = {
   },
   resume(ws, m) {
     const room = rooms.get(cleanCode(m.room));
-    if (!room) return fail(ws, 'room_not_found', 'That game room is no longer open.');
+    if (!room) {
+      const mv = moved.get(cleanCode(m.room));
+      if (mv && rooms.has(mv.next)) return send(ws, { type: 'closed', next: mv.next });
+      return fail(ws, 'room_not_found', 'That game room is no longer open.');
+    }
     const id = typeof m.id === 'string' ? m.id : '';
     if (typeof m.token !== 'string' || !/^[a-f0-9]{8}$/.test(id) || !safeEqual(m.token, tokenFor(room, id))) return fail(ws, 'not_in_room', 'Join the game again.');
     const p = room.players.get(id);
@@ -555,10 +571,7 @@ const handlers = {
   'r2:draw'(ws) {
     const s = seat(ws); if (!s) return;
     if (s.room.stage !== 'r2') return fail(ws, 'wrong_stage', 'Cards are drawn in Round 2.');
-    if (!s.isManager) return fail(ws, 'not_manager', 'Only the Business Manager can draw the card.');
-    if (s.team.card) return fail(ws, 'has_card', 'Your team already has its card.');
-    drawFor(s.room, s.team);
-    broadcast(s.room);
+    return fail(ws, 'host_draws', 'The host draws the cards in this game.');
   },
   // Round 3: each role fills in its part of the Business Decision Sheet; the Business Manager locks the final decision.
   'r3:field'(ws, m) {
@@ -652,6 +665,9 @@ const beat = setInterval(() => {
   rooms.forEach((room, code) => {
     const live = room.hosts.size || Array.from(room.players.values()).some((p) => p.sockets.size);
     if (!live && now - room.touched > ROOM_TTL_MS) rooms.delete(code);
+  });
+  moved.forEach((mv, code) => {
+    if (now - mv.at > ROOM_TTL_MS || !rooms.has(mv.next)) moved.delete(code);
   });
 }, 30000);
 wss.on('close', () => clearInterval(beat));

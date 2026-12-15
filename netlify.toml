@@ -1,3 +1,9 @@
 # Netlify serves the static pages in /web. There is nothing to build.
 [build]
   publish = "web"
+
+# Short address for the organisers' screen: /host opens the host page.
+[[redirects]]
+  from = "/host"
+  to = "/host.html"
+  status = 200
