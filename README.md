@@ -82,7 +82,7 @@ Muốn giữ phòng cũ mà vẫn mở thêm ván khác thì dùng **Create a ne
 
 ## Máy chủ luôn thức
 
-Gói miễn phí của Render ngủ sau 15 phút không dùng. Muốn máy chủ luôn sẵn sàng thì nâng dịch vụ `cafe-dilemma-server` lên gói trả phí trong bảng điều khiển Render (Settings → Instance type). Không cần sửa code.
+Gói miễn phí của Render ngủ sau 15 phút không dùng. Muốn máy chủ luôn sẵn sàng thì đổi compute plan của dịch vụ `cafe-dilemma-server` từ Free sang gói trả phí nhỏ nhất (0.5 CPU / 512 MB, trước đây gọi là Starter) trong bảng điều khiển Render. Gói trả phí chạy liên tục, không ngủ. Không cần sửa code.
 
 ## Cài đặt
 
