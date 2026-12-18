@@ -119,9 +119,11 @@ function dailyOn(week, real) {
   const w = WEEKS[week], extra = real + w.rush;
   return extra * PROFIT - (SWITCHING + extra) * ORDER_VALUE * w.fee;
 }
+// A pilot week runs MoMo exactly like B; the pilot itself costs PILOT_COST once for that week.
+function weekFor(week, choice, real) { return dailyFor(week, choice, real) * DAYS - (choice === 'C' ? PILOT_COST : 0); }
 function dailyFor(week, choice, real) {
   if (choice === 'B') return dailyOn(week, real);
-  if (choice === 'C') return dailyOn(week, real) - PILOT_COST;
+  if (choice === 'C') return dailyOn(week, real);
   return 0;
 }
 // A team that did not lock a decision in a round keeps the previous week's decision; with none at all it stays without MoMo.
@@ -133,9 +135,9 @@ function effective(choices) {
 function result(choices, real) {
   if (!Number.isInteger(real)) return null;
   const eff = effective(choices);
-  const weeks = eff.map((c, i) => { const daily = dailyFor(i, c, real); return { choice: c, daily, total: daily * DAYS }; });
+  const weeks = eff.map((c, i) => { const daily = dailyFor(i, c, real); return { choice: c, daily, total: weekFor(i, c, real) }; });
   return { weeks, total: weeks.reduce((a, w) => a + w.total, 0) };
 }
 
 module.exports = { ROLES, MAX_TEAMS, newDeck, shuffle, autoTeamCount, teamCount, teamSizes, rebalance, assignTeams, addToSmallest, removeFromTeams,
-  ROUNDS, RANGE, WEEKS, PILOT_COST, DAYS, realFor, dailyOn, dailyFor, effective, result };
+  ROUNDS, RANGE, WEEKS, PILOT_COST, DAYS, realFor, dailyOn, dailyFor, weekFor, effective, result };

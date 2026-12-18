@@ -12,7 +12,7 @@
   window.CAFE_OPTIONS = {
     A: { title: 'Reject',      desc: 'Continue accepting cash and bank QR transfers without adding MoMo.' },
     B: { title: 'Accept',      desc: 'Add MoMo as an official payment method.' },
-    C: { title: 'Run a pilot', desc: 'Test MoMo for a week. A pilot costs VND 5,000 a day and shows the real demand next round.' }
+    C: { title: 'Run a pilot', desc: 'Test MoMo for a week. A pilot costs VND 5,000 for the week and shows the real demand next round.' }
   };
 
   // What changes at the start of rounds 2 to 4. Each round is one week at the café.

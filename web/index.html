@@ -284,12 +284,12 @@ function end(title,text){$('#seat').hidden=true;last=null;$('#endTitle').textCon
 function tag(r){var R=ROLES[r];return R?'<span class="roletag"><svg class="ic"><use href="#'+R.icon+'"/></svg>'+esc(R.short)+'</span>':''}
 function scChip(c){var S=SCEN[c];return '<span class="bars" data-n="'+S.bars+'"><i></i><i></i><i></i></span>'+esc(S.name)}
 function ordinal(n){return ['1st','2nd','3rd','4th'][n-1]||n+'th'}
-var HINT={A:'No MoMo this week',B:'MoMo on this week',C:'Pilot: costs VND 5,000 a day, shows your real demand next round'};
+var HINT={A:'No MoMo this week',B:'MoMo on this week',C:'Pilot: costs VND 5,000 for the week, shows your real demand next round'};
 function optLine(c){return c?c+': '+OPT[c].title:''}
 function optButtons(sel,final,disabled,votes,prev,last4){
   return ['A','B','C'].map(function(k){
     var who=(votes||[]).filter(function(v){return v.pick===k}).map(function(v){return '<span class="'+(v.you?'me':'')+'">'+(v.you?'You':esc(v.name))+'</span>'}).join('');
-    var hint=k==='C'&&last4?'Pilot: costs VND 5,000 a day':HINT[k];
+    var hint=k==='C'&&last4?'Pilot: costs VND 5,000 for the week':HINT[k];
     return '<button class="optb'+(final===k?' final':'')+'" type="button" data-pick="'+k+'" aria-pressed="'+((final||sel)===k?'true':'false')+'"'+(disabled?' disabled':'')+'><span class="l">'+k+'</span><span class="t">'+esc(OPT[k].title)+'</span><span class="d">'+esc(hint)+'</span>'+(prev===k?'<span class="prev">last week</span>':'')+'<span class="who">'+who+'</span></button>'}).join('');
 }
 
@@ -324,7 +324,7 @@ function renderRound(s){
   $('#rdTitle').textContent=k==='r1'?'Should Campus Caf\u00e9 accept MoMo?':NEWS[k].phone;
   $('#rdTitle').className=k==='r1'?'':'news';
   $('#rdFee').innerHTML='<b>'+(n<3?'1%':'2%')+'</b> fee on every MoMo order';
-  $('#figMomo').innerHTML=[['Existing orders switching to MoMo','40 per day'],['Potential additional orders','0\u20135 per day'],['MoMo transaction fee',n<3?'1%':'2% (was 1%)'],['Pilot cost','VND 5,000 a day']].map(function(x){return '<dt>'+x[0]+'</dt><dd>'+x[1]+'</dd>'}).join('');
+  $('#figMomo').innerHTML=[['Existing orders switching to MoMo','40 per day'],['Potential additional orders','0\u20135 per day'],['MoMo transaction fee',n<3?'1%':'2% (was 1%)'],['Pilot cost','VND 5,000 a week']].map(function(x){return '<dt>'+x[0]+'</dt><dd>'+x[1]+'</dd>'}).join('');
   // Round 2: the team's market card turns over when the host draws it
   var c=s.card,fl=$('#pFlip'),sig=c?s.team.id+':'+c:'';
   $('#rdCard').hidden=k!=='r2';

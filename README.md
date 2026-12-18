@@ -37,7 +37,7 @@ Cách tính kết quả (chỉ hiện ở Debrief):
 - Mỗi thẻ thị trường có một **nhu cầu thật** nằm trong khoảng của thẻ (Low 0 hoặc 1, Moderate 2 hoặc 3, High 4 hoặc 5 đơn thêm mỗi ngày), server chọn ngẫu nhiên lúc bốc thẻ và giấu tới Debrief.
 - Một ngày có MoMo: `(nhu cầu thật + đơn rush hour) × 20.000 − (40 + nhu cầu thật + đơn rush hour) × 50.000 × phí`.
 - Tuần 1 và 2: phí 1%, rush hour +1 đơn. Tuần 3: phí 2%, rush hour +1 đơn. Tuần 4: phí 2%, hết lợi thế rush hour.
-- A = 0. B = con số trên. C = B trừ 5.000 đồng mỗi ngày, đổi lại đội được biết nhu cầu thật của mình từ round sau. Kết quả tuần = một ngày × 7.
+- A = 0. B = con số trên. Kết quả tuần = một ngày × 7. C = B trừ 5.000 đồng cho cả tuần chạy thử, đổi lại đội được biết nhu cầu thật của mình từ round sau.
 
 Chi tiết:
 
