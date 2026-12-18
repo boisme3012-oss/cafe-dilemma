@@ -12,32 +12,39 @@ Mỗi lần đẩy code lên nhánh `main`, Render và Netlify tự cập nhật
 
 ## Hai giao diện
 
-- **Màn hình ban tổ chức** (`host.html`): tạo phòng, mã QR, chia đội, điều khiển từng round, đồng hồ, simulator. Đây cũng là màn hình chiếu lên projector.
+- **Màn hình ban tổ chức** (`host.html`): tạo phòng, mã QR, chia đội, điều khiển từng round, đồng hồ, bảng kết quả. Đây cũng là màn hình chiếu lên projector.
 - **Điện thoại người chơi** (`index.html`): nhập tên, nhận đội và vai, rồi làm việc của vai mình ở từng round.
 
 ## Luồng chơi
 
-Thanh trên cùng của trang host có sáu bước: **Teams, Round 1, Round 2, Round 3, Round 4, Debrief**. Bấm bước nào cũng được, không phải chờ đồng hồ. Nút ▶ / ⏸ / ↺ cạnh đồng hồ để chạy, dừng, đặt lại.
+Cả ván dài khoảng 25 phút: 4 round, mỗi round là **một tuần** của quán và dài 3 phút, rồi 5 phút pitch và 5 phút debrief. Thanh trên cùng của trang host có bảy bước: **Teams, Round 1, Round 2, Round 3, Round 4, Pitch, Debrief**. Bấm bước nào cũng được, không phải chờ đồng hồ, nên khi demo ngắn chỉ cần bấm qua nhanh. Nút ▶ / ⏸ / ↺ cạnh đồng hồ để chạy, dừng, đặt lại.
 
-| Bước | Màn hình host | Điện thoại |
-|---|---|---|
-| Phòng chờ | Mã QR, danh sách tên, chọn số đội, nút Start | Nhập tên, Join, chờ |
-| Teams | Bảng đội và vai. Xếp người vào trễ. | Số đội, vai của mình, tên đồng đội |
-| Round 1 | Tình huống, đề nghị của MoMo, số liệu và ba lựa chọn trên cùng một màn hình. Đồng hồ 4 phút chạy khi bấm ▶. | Đọc tình huống, chạm A/B/C để đề xuất. Business Manager bấm Lock in để chốt. |
-| Round 2 | Cả ba loại thẻ kèm mô tả, tên đội dưới thẻ mình rút được. Host bốc thẻ cho từng đội. | Thẻ úp, tự lật khi host bốc tới đội mình. Cả đội thấy thẻ và quyết định ban đầu. |
-| Round 3 | Bảng tiến độ từng đội, mở xem phiếu của đội bất kỳ, in phiếu giấy | Phiếu Business Decision Sheet: mỗi vai điền phần của mình, Manager chốt quyết định cuối |
-| Round 4 | Chọn 4 đội pitch, đồng hồ 60 giây (không có đồng hồ cả round), Start / Pause / Reset / Next Team, âm báo hết giờ | Đội đang pitch, đồng hồ, bốn phần của bài pitch. Đội pitch thấy phiếu của mình làm ghi chú. |
-| Debrief | Simulator lợi nhuận (thanh trượt 0 đến 5 đơn, biểu đồ, cách tính), rồi ba câu hỏi cho diễn giả và nút **Start a new game** | Khoảng lời lỗ ứng với thẻ của đội mình, bảng sáu trường hợp, rồi câu takeaway |
+Mỗi round đội trả lời cùng một câu: tuần này **A (không dùng MoMo)**, **B (dùng MoMo)** hay **C (chạy thử)**. Không có phần gõ chữ. Thành viên chạm để đề xuất, chỉ Business Manager chốt. Đội nào không chốt thì giữ quyết định của tuần trước (tuần 1 mặc định là A).
 
-Chi tiết từng round:
+| Bước | Điều mới của tuần | Màn hình host | Điện thoại |
+|---|---|---|---|
+| Phòng chờ | | Mã QR, danh sách tên, chọn số đội, nút Start | Nhập tên, Join, chờ |
+| Teams | | Bảng đội và vai. Xếp người vào trễ. | Số đội, vai của mình, tên đồng đội |
+| Round 1 (tuần 1) | Tình huống và đề nghị của MoMo, phí 1% | Tình huống, số liệu, ba lựa chọn. Đồng hồ 3 phút chạy khi bấm ▶. | Chạm A/B/C, Manager bấm Lock in |
+| Round 2 (tuần 2) | Tin "Rush hour" và thẻ thị trường | Tin, ba loại thẻ, tên đội dưới thẻ của mình. Host bốc thẻ. | Thẻ tự lật khi host bốc tới đội mình, rồi giữ hay đổi quyết định |
+| Round 3 (tuần 3) | Phí tăng từ 1% lên 2% | Tin, bảng các đội với quyết định những tuần trước | Giữ hay đổi |
+| Round 4 (tuần 4) | QR ngân hàng cũng xác nhận ngay | Như Round 3 | Quyết định tuần cuối |
+| Pitch | | Chọn tối đa 4 đội, đồng hồ 60 giây, Start / Pause / Reset / Next Team, âm báo hết giờ | Đội đang pitch, đồng hồ, bốn phần của bài pitch; đội pitch thấy bốn quyết định của mình |
+| Debrief | | Nút **Reveal real demand and results**, bảng kết quả các đội, nút **Start a new game** | Nhu cầu thật, kết quả từng tuần và tổng bốn tuần của đội mình |
 
-- **Round 1.** Ai cũng đề xuất được, cả đội thấy tên nhau dưới từng lựa chọn. Chỉ Business Manager chốt, và đổi lại được cho tới khi host bấm **Close Round 1**. Khi round còn mở, host chỉ thấy đội nào đã chốt (dấu ✓), không thấy chọn gì.
-- **Round 2.** Bộ bài được xáo một lần lúc bấm Start: 3 Low, 4 Moderate, 3 High Demand. Mỗi đội đúng một thẻ, rút không hoàn lại, không rút lại được. Chỉ host bốc: **Draw card for Team N** cho từng đội, hoặc **Deal all remaining cards** để chia hết một lần. Điện thoại không có nút bốc. Đội nào đã có thẻ thì quyết định ban đầu bị khóa. Khi mọi đội có thẻ, đồng hồ thảo luận 4 phút tự chạy.
-- **Round 3.** Vào round thì đồng hồ 4 phút tự chạy. Số đội, quyết định ban đầu và thẻ thị trường tự điền, không sửa được. Phân công trên phiếu: Manager chốt quyết định cuối, viết lý do chính và rủi ro lớn nhất; Finance viết tác động tài chính; Marketing viết lợi ích kinh doanh; Operations viết chỉ số cần theo dõi. Cả đội thấy phiếu cập nhật ngay khi có người gõ. **Close Round 3** thì khóa phiếu và hiện quyết định cuối của các đội.
-- **Round 4.** Bấm tên đội để chọn thứ tự pitch (tối đa 4). Không có bảng xếp hạng, không chọn đội thắng.
-- **Debrief.** Lời lỗ và điểm hòa vốn chỉ xuất hiện ở bước này.
+Cách tính kết quả (chỉ hiện ở Debrief):
 
-Host ghi thay được quyết định cho một đội ở Round 1 (bấm tên đội ở thanh dưới) và Round 3 (bấm dòng của đội), dùng khi đội quyết trên giấy hoặc Business Manager mất mạng. Không quyết định nào bị chấm đúng sai.
+- Mỗi thẻ thị trường có một **nhu cầu thật** nằm trong khoảng của thẻ (Low 0 hoặc 1, Moderate 2 hoặc 3, High 4 hoặc 5 đơn thêm mỗi ngày), server chọn ngẫu nhiên lúc bốc thẻ và giấu tới Debrief.
+- Một ngày có MoMo: `(nhu cầu thật + đơn rush hour) × 20.000 − (40 + nhu cầu thật + đơn rush hour) × 50.000 × phí`.
+- Tuần 1 và 2: phí 1%, rush hour +1 đơn. Tuần 3: phí 2%, rush hour +1 đơn. Tuần 4: phí 2%, hết lợi thế rush hour.
+- A = 0. B = con số trên. C = B trừ 5.000 đồng mỗi ngày, đổi lại đội được biết nhu cầu thật của mình từ round sau. Kết quả tuần = một ngày × 7.
+
+Chi tiết:
+
+- **Khi round còn mở**, host chỉ thấy đội nào đã chốt, không thấy chọn gì. **Close Round** thì hiện quyết định. Host ghi thay được quyết định cho một đội (bấm tên đội hoặc dòng của đội).
+- **Round 2.** Bộ bài được xáo một lần lúc bấm Start: 3 Low, 4 Moderate, 3 High Demand. Mỗi đội đúng một thẻ, không rút lại. Chỉ host bốc: **Draw card for Team N** hoặc **Deal all remaining cards**. Đội chỉ chốt được sau khi có thẻ. Khi mọi đội có thẻ, đồng hồ 3 phút tự chạy. Round 3 và 4 thì đồng hồ tự chạy khi vào round.
+- **Pitch.** Không có bảng xếp hạng, không chọn đội thắng.
+- **Debrief.** Bảng liệt kê các đội theo số đội, không xếp hạng, không chấm đúng sai và không hiện câu hỏi nào. Mọi con số là giả định, không phải biểu phí thật của MoMo.
 
 ## Nhiều phòng
 
@@ -50,7 +57,7 @@ Host ghi thay được quyết định cho một đội ở Round 1 (bấm tên 
 
 ## Chơi ván mới
 
-Ở màn cuối (câu hỏi cho diễn giả) có nút **Start a new game**:
+Ở màn Debrief có nút **Start a new game**:
 
 - Phòng cũ đóng, phòng mới mở với mã và QR mới. Nội dung, số liệu và luật y như cũ; bộ bài được xáo lại khi bấm Start.
 - Điện thoại đang ở phòng cũ hiện nút **Join the new game**, bấm một lần là vào phòng mới với tên cũ. Điện thoại mất mạng lúc đó cũng được chuyển sang khi nối lại.
@@ -114,18 +121,19 @@ Chạy server trên máy thử, một trang host và các điện thoại giả 
 | Phần | Kết quả |
 |---|---|
 | Phòng chờ và chia vai với 40 người (4 trình duyệt và 36 kết nối giả lập): Join, tên trùng, sai mã, chia 10 đội đủ 4 vai, vào trễ, xóa người, Close room | 17/17 đạt |
-| Cả ván chơi với 8 điện thoại (2 đội), từ Round 1 tới Debrief | 24/24 đạt |
-| Round 1: tình huống và lựa chọn chung một màn hình; đồng hồ khớp giữa host và điện thoại; chỉ Manager chốt được; host ghi thay | Đạt |
-| Round 2: Manager rút thẻ trên điện thoại; rút lần hai bị từ chối; host rút thay; đồng hồ tự chạy khi đủ thẻ; quyết định ban đầu bị khóa sau khi có thẻ | Đạt |
-| Bộ bài luôn đúng 3 Low, 4 Moderate, 3 High; với 10 đội chia hết 10 thẻ, không trùng | Đạt |
-| Round 3: ba ô tự điền không sửa được; mỗi vai chỉ sửa được phần của mình; đồng đội thấy ngay; sau khi đóng round thì khóa | Đạt |
-| Round 4: thứ tự pitch, đồng hồ 60 giây khớp trên host và điện thoại, Pause, Next Team | Đạt |
-| Debrief: sáu kết quả khớp bảng (−20.000 / −500 / +19.000 / +38.500 / +58.000 / +77.500), điện thoại hiện theo host | Đạt |
-| Round 1 tới Round 4 không lộ số liệu lời lỗ hay điểm hòa vốn; không có bảng xếp hạng hay chấm đúng sai | Đạt |
-| Tải lại trang và tắt/bật lại server giữa ván: giữ nguyên bước, thẻ, phiếu, thứ tự pitch | Đạt |
-| Mọi màn hình host vừa khung 1280 × 720, không phải cuộn | Đạt |
-| Nhiều phòng: tạo phòng mới khi phòng cũ đang chơi, hai phòng chạy song song ở hai tab, tạo liền 7 phòng, đóng một phòng không ảnh hưởng phòng khác | 7/7 đạt |
+| Cả ván chơi với 8 điện thoại (2 đội), từ Round 1 tới Debrief, rồi Start a new game, rồi phòng 10 đội | 22/22 đạt |
+| Mỗi round: đồng hồ 3 phút khớp giữa host và điện thoại; chỉ Manager chốt được; host không thấy đáp án khi round còn mở; host ghi thay | Đạt |
+| Round 2: chỉ host bốc thẻ; đội chỉ chốt sau khi có thẻ; nhu cầu thật nằm trong khoảng của thẻ và không lộ ra; đội đã chạy thử thấy nhu cầu thật của mình | Đạt |
+| Đội không chốt thì giữ quyết định tuần trước | Đạt |
+| Round 3 và 4: tin mới hiện trên cả hai màn hình, phí đổi thành 2%, đồng hồ tự chạy | Đạt |
+| Pitch: thứ tự pitch, đồng hồ 60 giây khớp, bốn quyết định của đội làm ghi chú | Đạt |
+| Trước Debrief không lộ kết quả hay cách tính | Đạt |
+| Debrief: kết quả ẩn tới khi host bấm Reveal; số trên host và điện thoại khớp với cách tính ở trên; không xếp hạng, không câu hỏi | Đạt |
+| Tải lại trang và tắt/bật lại server giữa ván: giữ nguyên bước, thẻ, quyết định, kết quả | Đạt |
+| Mọi màn hình host vừa khung 1280 × 720 với 2 đội và 10 đội | Đạt |
+| Nhiều phòng: tạo phòng mới khi phòng cũ đang chơi, hai phòng song song, tạo liền 7 phòng, đóng một phòng không ảnh hưởng phòng khác | 7/7 đạt |
+| Điện thoại còn nhớ phòng cũ đã đóng: không kẹt ở "Reconnecting" | 8/8 đạt |
 
-Chưa kiểm tra được từ đây: 40 điện thoại thật qua Wi-Fi trường hoặc 4G, quét QR bằng camera thật, âm báo hết giờ, in phiếu từ trình duyệt, và Safari trên iPhone. Nên chạy thử một lần với 5 đến 10 máy thật trước hôm workshop.
+Chưa kiểm tra được từ đây: 40 điện thoại thật qua Wi-Fi trường hoặc 4G, quét QR bằng camera thật, âm báo hết giờ, và Safari trên iPhone. Nên chạy thử một lần với 5 đến 10 máy thật trước hôm workshop.
 
 Chạy lại kiểm tra luật chia vai và bộ bài: `cd server && npm test`.

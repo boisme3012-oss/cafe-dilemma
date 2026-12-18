@@ -96,4 +96,46 @@ function removeFromTeams(teams, id) {
   return null;
 }
 
-module.exports = { ROLES, MAX_TEAMS, newDeck, shuffle, autoTeamCount, teamCount, teamSizes, rebalance, assignTeams, addToSmallest, removeFromTeams };
+/* ---------- the four-week result ----------
+ * Each round is one week at Campus Café. A = no MoMo that week, B = MoMo on, C = MoMo on as a pilot.
+ * All figures are hypothetical.
+ */
+const ROUNDS = ['r1', 'r2', 'r3', 'r4'];
+const RANGE = { low: [0, 1], mod: [2, 3], high: [4, 5] };
+const PROFIT = 20000, ORDER_VALUE = 50000, SWITCHING = 40, PILOT_COST = 5000, DAYS = 7;
+const WEEKS = [
+  { fee: 0.01, rush: 1 },   // week 1
+  { fee: 0.01, rush: 1 },   // week 2: the team learns about the rush-hour benefit and its market card
+  { fee: 0.02, rush: 1 },   // week 3: the launch fee ends
+  { fee: 0.02, rush: 0 },   // week 4: bank QR confirms instantly too, so the rush-hour benefit is gone
+];
+// The real number of extra orders a day behind a market card, picked when the card is drawn.
+function realFor(card) {
+  const r = RANGE[card]; if (!r) return null;
+  return crypto.randomInt(r[0], r[1] + 1);
+}
+// Daily change in profit for one week (0-based index) with MoMo on.
+function dailyOn(week, real) {
+  const w = WEEKS[week], extra = real + w.rush;
+  return extra * PROFIT - (SWITCHING + extra) * ORDER_VALUE * w.fee;
+}
+function dailyFor(week, choice, real) {
+  if (choice === 'B') return dailyOn(week, real);
+  if (choice === 'C') return dailyOn(week, real) - PILOT_COST;
+  return 0;
+}
+// A team that did not lock a decision in a round keeps the previous week's decision; with none at all it stays without MoMo.
+function effective(choices) {
+  const out = []; let prev = 'A';
+  choices.forEach((c) => { prev = c === 'A' || c === 'B' || c === 'C' ? c : prev; out.push(prev); });
+  return out;
+}
+function result(choices, real) {
+  if (!Number.isInteger(real)) return null;
+  const eff = effective(choices);
+  const weeks = eff.map((c, i) => { const daily = dailyFor(i, c, real); return { choice: c, daily, total: daily * DAYS }; });
+  return { weeks, total: weeks.reduce((a, w) => a + w.total, 0) };
+}
+
+module.exports = { ROLES, MAX_TEAMS, newDeck, shuffle, autoTeamCount, teamCount, teamSizes, rebalance, assignTeams, addToSmallest, removeFromTeams,
+  ROUNDS, RANGE, WEEKS, PILOT_COST, DAYS, realFor, dailyOn, dailyFor, effective, result };

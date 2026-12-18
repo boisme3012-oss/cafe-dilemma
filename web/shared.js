@@ -12,7 +12,14 @@
   window.CAFE_OPTIONS = {
     A: { title: 'Reject',      desc: 'Continue accepting cash and bank QR transfers without adding MoMo.' },
     B: { title: 'Accept',      desc: 'Add MoMo as an official payment method.' },
-    C: { title: 'Run a pilot', desc: 'Test MoMo for seven days before making a permanent decision.' }
+    C: { title: 'Run a pilot', desc: 'Test MoMo for a week. A pilot costs VND 5,000 a day and shows the real demand next round.' }
+  };
+
+  // What changes at the start of rounds 2 to 4. Each round is one week at the café.
+  window.CAFE_NEWS = {
+    r2: { flash: 'MARKET UPDATE!', short: 'rush hour and market card', host: 'Morning rush: with bank QR, staff check each transfer before handing over the drink. MoMo confirms every payment instantly, so the queue moves faster.', phone: 'Rush hour: MoMo payments confirm instantly, so the morning queue moves faster than with bank QR.' },
+    r3: { flash: 'FEE UPDATE', short: 'fee rises to 2%', host: 'Update from MoMo: the 1% fee was a launch rate. From this week the fee is 2% on every order paid through MoMo.', phone: 'The 1% fee was a launch rate. From this week MoMo charges 2% on every MoMo order.' },
+    r4: { flash: 'BANK QR CATCHES UP', short: 'bank QR is instant too', host: 'A bank now gives cafés a free QR stand that confirms payments instantly. MoMo no longer has a rush-hour advantage.', phone: 'A bank now gives cafés a free QR stand that confirms payments instantly. MoMo\u2019s rush-hour edge is gone.' }
   };
 
   // Case data shown in the briefing and during the rounds. No break-even or profit answers here.

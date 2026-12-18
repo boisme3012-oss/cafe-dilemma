@@ -66,9 +66,14 @@ html{font-size:17px}
 details.figs summary{font-weight:700;cursor:pointer}details.figs[open] summary{margin-bottom:.6rem}
 .figs .bg{font-size:.95rem;color:var(--ink2);margin-bottom:.7rem}.figs .bg strong{color:#fff}.figs .perks{display:grid;gap:.2rem;font-size:.95rem;margin-bottom:.7rem}.figs .perks li::before{content:"✓";color:var(--magenta-hi);font-weight:800;margin-right:.5rem}.figs .assume{margin-top:0}
 p.story{display:block}
+#v-round h1{font-size:1.45rem;line-height:1.15}#v-round h1.news{font-size:1.2rem;line-height:1.3;font-weight:700}
+.ask{font-weight:700;font-size:1rem}
+.strip>span.pilot{border-style:solid;border-color:var(--magenta);background:rgba(229,54,143,.14)}
+.optb .prev{justify-self:start;font-size:.72rem;font-weight:700;padding:.05rem .5rem;border-radius:2rem;border:1px solid var(--line);color:var(--ink2);margin-top:.2rem}
+table.wk{width:100%;border-collapse:collapse;font-size:.95rem}table.wk th{font-size:.78rem;font-weight:650;color:var(--ink3);text-align:left;padding:.3rem .5rem}table.wk td{padding:.5rem;border-top:1px solid var(--line)}table.wk td:last-child,table.wk th:last-child{text-align:right;font-weight:700}table.wk td small{display:block;color:var(--ink3);font-size:.75rem}table.wk .pos{color:var(--green)}table.wk .neg{color:var(--red)}table.wk tfoot td{font-weight:800;font-size:1.05rem}
 .feechip{justify-self:start;display:flex;align-items:baseline;gap:.5rem;padding:.35rem .85rem;border-radius:2rem;border:1px solid rgba(229,54,143,.6);background:rgba(229,54,143,.14);font-weight:650;font-size:.98rem}.feechip b{font-size:1.25rem;font-weight:800;color:var(--magenta-hi)}
 .opts.cmp .optb{padding:.55rem .85rem;gap:0 .8rem}.opts.cmp .optb .l{width:2.4rem;height:2.4rem;font-size:1.4rem;grid-row:span 3}.opts.cmp .optb .t{font-size:1.15rem}.opts.cmp .optb .d{font-size:.88rem}.opts.cmp .optb .who:empty{display:none}
-#v-r2 h1,#v-r3 h1,#v-sim h1,#v-talk h1{font-size:1.6rem}#v-r2 .cardwrap{height:13rem}
+#v-r2 h1,#v-r3 h1,#v-sim h1,#v-talk h1{font-size:1.6rem}#v-round .cardwrap{height:10.5rem}#v-round .face.front{padding:.8rem 1rem;gap:.25rem}
 .strip{display:flex;flex-wrap:wrap;gap:.4rem}.strip>span{display:inline-flex;align-items:center;gap:.4rem;padding:.3rem .7rem;border-radius:2rem;border:1px dashed var(--line);background:rgba(6,13,36,.5);font-size:.9rem;font-weight:700}.strip>span>i{font-style:normal;font-weight:600;color:var(--ink2)}
 .rolist{display:grid;gap:0;border:1px solid var(--line);border-radius:.8rem;overflow:hidden;background:rgba(6,13,36,.4)}.rolist h2{font-size:.8rem;font-weight:650;color:var(--ink3);padding:.45rem .8rem .2rem}
 .rof{display:grid;gap:.05rem;padding:.4rem .8rem;border-top:1px solid var(--line)}.rolist h2+.rof{border-top:0}.rof span{font-size:.78rem;font-weight:650;color:var(--ink3)}.rof p{font-size:.95rem;line-height:1.3;overflow-wrap:anywhere}.rof p:empty::before{content:"—";color:var(--ink3)}
@@ -186,75 +191,39 @@ p.story{display:block}
     <p class="nextstep">Find your teammates and sit together. Round 1 begins when the host is ready.</p>
   </section>
 
-  <section class="view" id="v-r1" hidden>
-    <p class="kicker">Round 1: initial decision</p>
-    <h1>Should Campus Café accept MoMo?</h1>
-    <p class="feechip"><b>1%</b> fee on every MoMo order</p>
-    <div class="panel lockedbox" id="r1Locked" hidden><span>Team decision</span><b id="r1LockedWhat"></b><span id="r1LockedBy"></span></div>
-    <div class="opts cmp" id="r1Opts"></div>
+  <section class="view" id="v-round" hidden>
+    <p class="kicker" id="rdKicker"></p>
+    <p class="flash" id="rdFlash" hidden></p>
+    <h1 id="rdTitle"></h1>
+    <p class="feechip" id="rdFee"></p>
+    <div class="cardwrap" id="rdCard" hidden><div class="flip" id="pFlip"><div class="face back"><b>?</b></div><div class="face front" id="pFront" aria-live="polite"></div></div></div>
+    <p class="strip" id="rdStrip" hidden></p>
+    <p class="ask" id="rdAsk" hidden></p>
+    <div class="panel lockedbox" id="rdLocked" hidden><span id="rdLockedLabel"></span><b id="rdLockedWhat"></b><span id="rdLockedBy"></span></div>
+    <div class="opts cmp" id="rdOpts"></div>
     <button class="btn primary big" id="lockBtn" type="button" hidden></button>
-    <button class="btn big" id="unlockBtn" type="button" hidden>Change the team decision</button>
-    <p class="mgrnote" id="r1Note"></p>
-    <details class="panel figs" id="r1Case"><summary>Case data</summary>
-      <p class="bg"><strong>Campus Café</strong> is a coffee shop near a university with a stable customer base. It accepts cash and bank QR transfers, both with no transaction fee in this simulation.</p>
-      <h2>MoMo Partnership Offer</h2>
-      <ul class="perks"><li>Payment convenience</li><li>Transaction management</li><li>Customer exposure</li><li>Potential marketing opportunities</li></ul>
+    <button class="btn big" id="unlockBtn" type="button" hidden>Change the decision</button>
+    <p class="mgrnote" id="rdNote"></p>
+    <details class="panel figs" id="rdCase"><summary>Case data</summary>
+      <p class="bg"><strong>Campus Café</strong> is a coffee shop near a university. It accepts cash and bank QR transfers, both with no fee in this simulation. Each round is one week at the café.</p>
       <h2>Campus Café today</h2><dl class="num" data-figs="today"></dl>
-      <h2>If MoMo is accepted</h2><dl class="num" data-figs="momo"></dl>
-      <h2>Assumptions</h2><ul class="assume" data-figs="assume"></ul>
+      <h2>With MoMo</h2><dl class="num" id="figMomo"></dl>
     </details>
     <p class="fine">Hypothetical figures, not MoMo's actual pricing.</p>
   </section>
 
-  <section class="view" id="v-done" hidden>
-    <p class="kicker">Round 1 is closed</p>
-    <h1>Your team's initial decision</h1>
-    <div class="panel lockedbox"><span id="dTeam"></span><b id="dWhat"></b><span id="dDesc"></span></div>
-    <p class="nextstep">Stay on this page. New market information is on its way.</p>
-  </section>
-
-  <section class="view" id="v-r2" hidden>
-    <p class="flash">MARKET UPDATE!</p>
-    <h1>New customer research</h1>
-    <div class="cardwrap"><div class="flip" id="pFlip"><div class="face back"><b>?</b></div><div class="face front" id="pFront" aria-live="polite"></div></div></div>
-    <button class="btn primary big" id="drawBtn" type="button" hidden>Draw your team's card</button>
-    <p class="mgrnote" id="r2Note"></p>
-    <div class="panel lockedbox" id="r2Initial"><span>Initial decision</span><b id="r2InitialWhat"></b></div>
-    <p class="nextstep" id="r2After" hidden>Keep your decision or change it? Discuss with your team.</p>
-  </section>
-
-  <section class="view" id="v-r3" hidden>
-    <p class="kicker" id="r3Kicker">Round 3: final decision</p>
-    <h1>Business Decision Sheet</h1>
-    <p class="strip" id="r3Strip"></p>
-    <div class="panel lockedbox" id="r3Locked" hidden><span>Final decision</span><b id="r3LockedWhat"></b></div>
-    <div class="opts cmp" id="r3Opts"></div>
-    <button class="btn primary big" id="r3LockBtn" type="button" hidden></button>
-    <button class="btn big" id="r3UnlockBtn" type="button" hidden>Change the final decision</button>
-    <p class="mgrnote" id="r3Note"></p>
-    <div id="r3Fields" style="display:grid;gap:.8rem"></div>
-    <details class="panel figs"><summary>Case data</summary><h2>Campus Café today</h2><dl class="num" data-figs="today"></dl><h2>If MoMo is accepted</h2><dl class="num" data-figs="momo"></dl></details>
-  </section>
-
-  <section class="view" id="v-r4" hidden>
-    <p class="kicker">Round 4: pitching arena</p>
+  <section class="view" id="v-pitch" hidden>
+    <p class="kicker">Pitching arena</p>
     <div class="panel pitchnow"><span id="p4Label">Now pitching</span><b class="num" id="p4Team"></b><span class="pc num" id="p4Clock"></span></div>
     <p class="nextstep" id="p4You"></p>
     <ol class="pitchlist" id="p4List"></ol>
-    <div class="panel notes" id="p4Notes" hidden><h2>Your speaking notes</h2><dl id="p4Sheet"></dl></div>
+    <div class="panel notes" id="p4Notes" hidden><h2>Your team's four weeks</h2><dl id="p4Sheet"></dl></div>
   </section>
 
-  <section class="view" id="v-sim" hidden>
-    <p class="kicker">Expert debrief</p>
-    <h1>What the numbers say</h1>
-    <div id="simBody" style="display:grid;gap:1rem"></div>
-  </section>
-
-  <section class="view" id="v-talk" hidden>
-    <p class="kicker">Expert debrief</p>
-    <h1>Over to our guest speaker</h1>
-    <div class="panel takeaway"><h2>Final learning takeaway</h2><blockquote>An e-wallet creates sustainable business value when the benefits it delivers to customers and merchants justify the costs involved.</blockquote></div>
-    <p class="fine">The three discussion questions are on the big screen.</p>
+  <section class="view" id="v-debrief" hidden>
+    <p class="kicker">Debrief</p>
+    <h1>Four weeks at Campus Café</h1>
+    <div id="dbBody" style="display:grid;gap:1rem"></div>
   </section>
 
   <section class="view" id="v-late" hidden>
@@ -279,10 +248,10 @@ p.story{display:block}
 var $=function(s){return document.querySelector(s)};
 var KEY='cafe-player-v1', ROLES=window.CAFE_ROLES, OPT=window.CAFE_OPTIONS, FIG=window.CAFE_FIGURES, SCEN=window.CAFE_SCEN, FIELDS=window.CAFE_FIELDS, PITCH=window.CAFE_PITCH,
     Clock=window.CafeClock, calc=window.cafeCalc, F=window.cafeFmt, esc=window.cafeEsc;
-var VIEWS=['v-join','v-wait','v-role','v-r1','v-done','v-r2','v-r3','v-r4','v-sim','v-talk','v-late','v-end'];
-var QUIET={not_manager:1,round_closed:1,wrong_stage:1,has_card:1,not_your_field:1};
+var VIEWS=['v-join','v-wait','v-role','v-round','v-pitch','v-debrief','v-late','v-end'];
+var QUIET={not_manager:1,round_closed:1,wrong_stage:1,has_card:1,no_card:1};
 var roomParam=(new URLSearchParams(location.search).get('room')||'').toUpperCase().replace(/[^A-Z]/g,'').slice(0,4);
-var nextRoom=null, keepName='', creds=null, pendingJoin=null, resumeTries=0, resumeT=0, lastView='', shownRole='', shownCard='', r3Pick=null, r3Sig='', fieldT={}, last=null, net;
+var nextRoom=null, keepName='', creds=null, pendingJoin=null, resumeTries=0, resumeT=0, lastView='', shownRole='', shownCard='', last=null, net;
 
 try{creds=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
 if(creds&&(!creds.room||!creds.id||!creds.token))creds=null;
@@ -293,9 +262,10 @@ function saveCreds(){try{creds?localStorage.setItem(KEY,JSON.stringify(creds)):l
 
 // static case data
 document.querySelectorAll('[data-figs]').forEach(function(el){var k=el.getAttribute('data-figs');
-  el.innerHTML=k==='assume'?FIG.assume.map(function(a){return '<li>'+esc(a)+'</li>'}).join(''):FIG[k].map(function(r){return '<dt>'+esc(r[0])+'</dt><dd>'+esc(r[1])+'</dd>'}).join('')});
+  el.innerHTML=FIG[k].map(function(r){return '<dt>'+esc(r[0])+'</dt><dd>'+esc(r[1])+'</dd>'}).join('')});
 var PSHORT=['Final decision','Reasoning from data','Benefits and risks','One metric'];
 $('#p4List').innerHTML=PITCH.map(function(p,i){return '<li><b>'+p[0]+'s</b><span>'+PSHORT[i]+'</span></li>'}).join('');
+var NEWS=window.CAFE_NEWS, ROUNDS=['r1','r2','r3','r4'];
 
 function show(id){
   VIEWS.forEach(function(v){$('#'+v).hidden=v!==id});
@@ -314,21 +284,22 @@ function end(title,text){$('#seat').hidden=true;last=null;$('#endTitle').textCon
 function tag(r){var R=ROLES[r];return R?'<span class="roletag"><svg class="ic"><use href="#'+R.icon+'"/></svg>'+esc(R.short)+'</span>':''}
 function scChip(c){var S=SCEN[c];return '<span class="bars" data-n="'+S.bars+'"><i></i><i></i><i></i></span>'+esc(S.name)}
 function ordinal(n){return ['1st','2nd','3rd','4th'][n-1]||n+'th'}
-var HINT={A:'Cash and bank QR only',B:'Add MoMo as a payment method',C:'Test MoMo for 7 days'}, SHORT={reason:'Main reason',impact:'Financial impact',benefit:'Key benefit',risk:'Biggest risk',metric:'Metric to track'};
+var HINT={A:'No MoMo this week',B:'MoMo on this week',C:'Pilot: costs VND 5,000 a day, shows your real demand next round'};
 function optLine(c){return c?c+': '+OPT[c].title:''}
-function optButtons(sel,final,disabled,votes){
+function optButtons(sel,final,disabled,votes,prev,last4){
   return ['A','B','C'].map(function(k){
     var who=(votes||[]).filter(function(v){return v.pick===k}).map(function(v){return '<span class="'+(v.you?'me':'')+'">'+(v.you?'You':esc(v.name))+'</span>'}).join('');
-    return '<button class="optb'+(final===k?' final':'')+'" type="button" data-pick="'+k+'" aria-pressed="'+((final||sel)===k?'true':'false')+'"'+(disabled?' disabled':'')+'><span class="l">'+k+'</span><span class="t">'+esc(OPT[k].title)+'</span><span class="d">'+esc(HINT[k])+'</span><span class="who">'+who+'</span></button>'}).join('');
+    var hint=k==='C'&&last4?'Pilot: costs VND 5,000 a day':HINT[k];
+    return '<button class="optb'+(final===k?' final':'')+'" type="button" data-pick="'+k+'" aria-pressed="'+((final||sel)===k?'true':'false')+'"'+(disabled?' disabled':'')+'><span class="l">'+k+'</span><span class="t">'+esc(OPT[k].title)+'</span><span class="d">'+esc(hint)+'</span>'+(prev===k?'<span class="prev">last week</span>':'')+'<span class="who">'+who+'</span></button>'}).join('');
 }
 
 function paintClock(){
   var c=$('#seatClock');
-  if(!last||!last.timer||$('#seat').hidden||last.stage==='r4'){c.hidden=true}
+  if(!last||!last.timer||$('#seat').hidden){c.hidden=true}
   else{var t=last.timer,l=Clock.left(t),started=t.running||l<t.dur;
     c.hidden=!started;
     if(started){var over=l<=0;c.textContent=over?"Time's up":Clock.text(l);c.classList.toggle('over',over);c.classList.toggle('low',!over&&l<=10000&&t.running)}}
-  if(last&&last.stage==='r4'&&last.pitchTimer){
+  if(last&&last.stage==='pitch'&&last.pitchTimer){
     var pt=last.pitchTimer,pl=Clock.left(pt),pc=$('#p4Clock'),done=pl<=0;
     pc.textContent=done?"Time's up":String(Math.ceil(pl/1000));pc.classList.toggle('over',done);pc.classList.toggle('low',!done&&pl<=10000);
     var el=(pt.dur-pl)/1000,act=done?4:(pl===pt.dur&&!pt.running)?-1:el<10?0:el<30?1:el<45?2:3;
@@ -346,70 +317,44 @@ function renderRole(s){
   var v=$('#v-role');if(shownRole!==sig&&lastView!=='v-role'){v.classList.remove('reveal');void v.offsetWidth;v.classList.add('reveal')}
   shownRole=sig;show('v-role');
 }
-function renderR1(s){
-  var r=s.r1,locked=!!r.choice;
-  $('#r1Opts').innerHTML=optButtons(r.mine,locked?r.choice:null,locked,r.votes);
-  $('#r1Locked').hidden=!locked;
-  if(locked){$('#r1LockedWhat').textContent=optLine(r.choice);$('#r1LockedBy').textContent='Locked in by '+(r.lockedBy||'your Business Manager')}
-  var lb=$('#lockBtn'),ub=$('#unlockBtn'),note=$('#r1Note');
-  lb.hidden=!(r.canLock&&!locked);ub.hidden=!(r.canLock&&locked);
-  if(r.canLock&&!locked){lb.disabled=!r.mine;lb.textContent=r.mine?'Lock in '+r.mine+': '+OPT[r.mine].title:'Tap an option';
-    note.textContent=''}
-  else if(r.canLock)note.textContent='';
-  else if(!locked)note.textContent=(r.managerName||'Your Business Manager')+' locks in for the team.';
-  else note.textContent='';
-  show('v-r1');
-}
-function renderDone(s){
-  var c=s.r1.choice;
-  $('#dTeam').textContent='Team '+s.team.id;
-  $('#dWhat').textContent=c?optLine(c):'No decision locked in';
-  $('#dDesc').textContent=c?OPT[c].desc:'Your team did not lock in a decision before the round closed.';
-  show('v-done');
-}
-function renderR2(s){
+function renderRound(s){
+  var k=s.stage,n=+k.charAt(1),r=s.rounds[k],closed=!!(s.closed&&s.closed[k]),locked=!!r.choice,needCard=k!=='r1'&&!s.card,prev=n>1?s.path[n-2]:null,i;
+  $('#rdKicker').textContent=(closed?'Round '+n+' is closed':'Round '+n+' of 4')+' \u00b7 Week '+n;
+  $('#rdFlash').hidden=k==='r1';if(k!=='r1')$('#rdFlash').textContent=NEWS[k].flash;
+  $('#rdTitle').textContent=k==='r1'?'Should Campus Caf\u00e9 accept MoMo?':NEWS[k].phone;
+  $('#rdTitle').className=k==='r1'?'':'news';
+  $('#rdFee').innerHTML='<b>'+(n<3?'1%':'2%')+'</b> fee on every MoMo order';
+  $('#figMomo').innerHTML=[['Existing orders switching to MoMo','40 per day'],['Potential additional orders','0\u20135 per day'],['MoMo transaction fee',n<3?'1%':'2% (was 1%)'],['Pilot cost','VND 5,000 a day']].map(function(x){return '<dt>'+x[0]+'</dt><dd>'+x[1]+'</dd>'}).join('');
+  // Round 2: the team's market card turns over when the host draws it
   var c=s.card,fl=$('#pFlip'),sig=c?s.team.id+':'+c:'';
-  if(c){var S=SCEN[c];
-    $('#pFront').innerHTML='<span class="fteam">Team '+s.team.id+'</span><span class="fname"><span class="bars" data-n="'+S.bars+'"><i></i><i></i><i></i></span>'+esc(S.name)+'</span><span class="fx"><span>Extra orders</span><b class="num">'+S.range+' a day</b></span>';
-    fl.classList.add('shown');
-    if(shownCard!==sig){fl.classList.remove('deal');void fl.offsetWidth;fl.classList.add('deal')}
-  }else{fl.classList.remove('shown','deal');$('#pFront').innerHTML=''}
-  shownCard=sig;
-  $('#drawBtn').hidden=true;
-  $('#r2Note').textContent=c?'':'The host draws your team\u2019s card.';
-  $('#r2InitialWhat').textContent=s.r1.choice?optLine(s.r1.choice):'No decision locked in';
-  $('#r2After').hidden=!c;
-  show('v-r2');
-}
-function renderR3(s){
-  var r=s.r3,closed=!!(s.closed&&s.closed.r3),locked=!!r.choice;
-  $('#r3Kicker').textContent=closed?'Round 3 is closed':'Round 3: final decision';
-  $('#r3Strip').innerHTML='<span><i>Initial</i>'+(s.r1.choice?esc(optLine(s.r1.choice)):'none')+'</span><span>'+(s.card?scChip(s.card)+'<i class="num">'+SCEN[s.card].range+' a day</i>':'<i>No card</i>')+'</span>';
-  if(locked||!r.canLock)r3Pick=null;
-  var canPick=r.canLock&&!locked&&!closed;
-  $('#r3Opts').hidden=!canPick;if(canPick)$('#r3Opts').innerHTML=optButtons(r3Pick,null,false);
-  $('#r3Locked').hidden=!locked;if(locked)$('#r3LockedWhat').textContent=optLine(r.choice);
-  var lb=$('#r3LockBtn'),ub=$('#r3UnlockBtn');
-  lb.hidden=!canPick;ub.hidden=!(r.canLock&&locked&&!closed);
-  if(!lb.hidden){lb.disabled=!r3Pick;lb.textContent=r3Pick?'Lock in '+r3Pick+': '+OPT[r3Pick].title:'Pick the final decision'}
-  $('#r3Note').textContent=closed?(locked?'Sheet locked. Get ready to pitch.':'No final decision was locked in.'):locked?'':r.canLock?'':(s.managerName||'Your Business Manager')+' locks in the final decision.';
-  // the sheet: rebuilt only when who-can-edit changes, so typing never loses focus
-  var sig=s.team.id+'|'+closed+'|'+FIELDS.map(function(f){return r.fields[f[0]].canEdit?1:0}).join('')+'|'+FIELDS.map(function(f){return r.fields[f[0]].owners.join(',')}).join(';');
-  var box=$('#r3Fields');
-  if(sig!==r3Sig){r3Sig=sig;
-    var mine='',others='';
-    FIELDS.forEach(function(f){var d=r.fields[f[0]],R=ROLES[f[2]],can=d.canEdit&&!closed;
-      if(can)mine+='<div class="sheetf mine"><label for="f-'+f[0]+'">'+esc(SHORT[f[0]])+'</label><textarea id="f-'+f[0]+'" data-f="'+f[0]+'" rows="2" maxlength="120" placeholder="One sentence"></textarea></div>';
-      else others+='<div class="rof"><span>'+esc(SHORT[f[0]])+' · '+esc(d.owners.length?d.owners.join(', '):R.short)+'</span><p id="f-'+f[0]+'"></p></div>'});
-    box.innerHTML=mine+(others?'<div class="rolist"><h2>'+(mine?'Your teammates':'Your team\u2019s sheet')+'</h2>'+others+'</div>':'');
+  $('#rdCard').hidden=k!=='r2';
+  if(k==='r2'){
+    if(c){var S=SCEN[c];
+      $('#pFront').innerHTML='<span class="fteam">Team '+s.team.id+'</span><span class="fname"><span class="bars" data-n="'+S.bars+'"><i></i><i></i><i></i></span>'+esc(S.name)+'</span><span class="fx"><span>Extra orders</span><b class="num">'+S.range+' a day</b></span>';
+      fl.classList.add('shown');
+      if(shownCard!==sig){fl.classList.remove('deal');void fl.offsetWidth;fl.classList.add('deal')}
+    }else{fl.classList.remove('shown','deal');$('#pFront').innerHTML=''}
+    shownCard=sig;
   }
-  FIELDS.forEach(function(f){var el=$('#f-'+f[0]),d=r.fields[f[0]];
-    if(el.tagName!=='TEXTAREA'){if(el.textContent!==d.value)el.textContent=d.value;return}
-    if(document.activeElement===el&&d.canEdit&&!closed)return;       // do not overwrite what this person is typing
-    if(el.value!==d.value)el.value=d.value});
-  show('v-r3');
+  var st='';
+  for(i=0;i<n-1;i++)st+='<span><i>Week '+(i+1)+'</i>'+esc(optLine(s.path[i]))+'</span>';
+  if(c&&k!=='r2')st+='<span>'+scChip(c)+'<i class="num">'+SCEN[c].range+' a day</i></span>';
+  if(s.pilot)st+='<span class="pilot"><i>Pilot result</i>'+s.pilot.real+' extra orders a day</span>';
+  $('#rdStrip').innerHTML=st;$('#rdStrip').hidden=!st;
+  var open=!closed&&!needCard,ask=$('#rdAsk');
+  ask.hidden=!(open&&!locked&&n>1);if(!ask.hidden)ask.textContent=(n===4?'Final week. ':'')+'Keep '+prev+' or change?';
+  $('#rdOpts').hidden=needCard||(closed&&!locked);
+  if(!$('#rdOpts').hidden)$('#rdOpts').innerHTML=optButtons(r.mine,locked?r.choice:null,locked||closed,r.votes,prev,n===4);
+  $('#rdLocked').hidden=!locked&&!closed;
+  if(locked){$('#rdLockedLabel').textContent='Week '+n+' decision';$('#rdLockedWhat').textContent=optLine(r.choice);$('#rdLockedBy').textContent='Locked in by '+(r.lockedBy||'your Business Manager')}
+  else if(closed){$('#rdLockedLabel').textContent='No decision locked in';$('#rdLockedWhat').textContent=optLine(s.path[n-1]);$('#rdLockedBy').textContent=n>1?'Your team keeps last week\u2019s decision':'No MoMo this week'}
+  var lb=$('#lockBtn'),ub=$('#unlockBtn'),note=$('#rdNote');
+  lb.hidden=!(s.isManager&&open&&!locked);ub.hidden=!(s.isManager&&locked&&!closed);
+  if(!lb.hidden){lb.disabled=!r.mine;lb.textContent=r.mine?'Lock in '+r.mine+': '+OPT[r.mine].title:'Tap an option'}
+  note.textContent=needCard?'The host draws your team\u2019s card.':closed?'Stay on this page.':(!s.isManager&&!locked)?(s.managerName||'Your Business Manager')+' locks in for the team.':'';
+  show('v-round');
 }
-function renderR4(s){
+function renderPitch(s){
   var P=s.pitch,cur=P.current,pos=P.lineup.indexOf(s.team.id);
   $('#p4Team').textContent=cur?'Team '+cur:'Getting ready';
   $('#p4Label').textContent=cur?'Now pitching':'Pitching arena';
@@ -418,29 +363,31 @@ function renderR4(s){
     :cur===s.team.id?'Your team is up now.'
     :pos>P.idx?'Your team pitches '+ordinal(pos+1)+'.':'Your team has pitched. Well done.';
   var notes=$('#p4Notes');notes.hidden=pos<0;
-  if(pos>=0){var r=s.r3;
-    $('#p4Sheet').innerHTML='<div><dt>Final decision</dt><dd'+(r.choice?'>'+esc(optLine(r.choice)):' class="empty">—')+'</dd></div>'+
-      FIELDS.map(function(f){var v=r.fields[f[0]].value;return '<div><dt>'+esc(SHORT[f[0]])+'</dt><dd'+(v?'>'+esc(v):' class="empty">—')+'</dd></div>'}).join('');
+  if(pos>=0){
+    $('#p4Sheet').innerHTML='<div><dt>Market card</dt><dd'+(s.card?'>'+esc(SCEN[s.card].name)+', '+SCEN[s.card].range+' extra orders a day':' class="empty">\u2014')+'</dd></div>'+
+      ROUNDS.map(function(k,i){return '<div><dt>Week '+(i+1)+(NEWS[k]?' \u00b7 '+esc(NEWS[k].short):'')+'</dt><dd>'+esc(optLine(s.path[i]))+'</dd></div>'}).join('');
   }
-  show('v-r4');
+  show('v-pitch');
 }
-function renderSim(s){
-  var x=s.simX||0,h='',S=s.card?SCEN[s.card]:null;
-  if(S){var lo=calc(S.min).net,hi=calc(S.max).net;
-    h+='<div class="panel mycard '+(lo>0?'pos':hi<0?'neg':'mix')+'"><span>Your card: '+esc(S.name)+', '+S.range+' extra orders a day</span><b class="num">'+F.signed(lo).replace(' VND','')+' to '+F.signed(hi)+'</b><span>'+(s.r3.choice?'Final decision '+esc(optLine(s.r3.choice)):s.r1.choice?'Initial decision '+esc(optLine(s.r1.choice)):'a day')+'</span></div>'}
-  h+='<table class="outcomes num"><tr><th>Extra orders a day</th><th>Daily profit change</th></tr>';
-  for(var i=0;i<=5;i++){var d=calc(i),mine=S&&i>=S.min&&i<=S.max;
-    h+='<tr class="'+(i===x?'cur':'')+(mine?' card':'')+'"><td>'+i+(mine?'<small>your card</small>':'')+'</td><td class="'+(d.net>0?'pos':'neg')+'">'+F.signed(d.net)+'</td></tr>'}
-  h+='</table>';
-  h+='<p class="nextstep">Break-even: 2 extra orders a day.</p>';
-  h+='<p class="fine">Money only, simplified figures. No decision is marked right or wrong.</p>';
-  $('#simBody').innerHTML=h;
-  show('v-sim');
+function renderDebrief(s){
+  var h='',R=s.result,S=s.card?SCEN[s.card]:null;
+  if(!S)h+='<div class="panel mycard mix"><span>Team '+s.team.id+'</span><b>No market card</b><span>Your team has no result this game.</span></div>';
+  else if(!s.revealed||!R)h+='<div class="panel mycard mix"><span>Team '+s.team.id+' \u00b7 '+esc(S.name)+'</span><b>'+s.path.join(' \u2192 ')+'</b><span>Your result appears when the host reveals it.</span></div>';
+  else{
+    h+='<div class="panel mycard '+(R.total>0?'pos':R.total<0?'neg':'mix')+'"><span>Real demand: '+s.real+' extra orders a day ('+esc(S.name)+')</span><b class="num">'+F.signed(R.total)+'</b><span>profit change over four weeks</span></div>';
+    h+='<table class="wk num"><thead><tr><th>Week</th><th>Decision</th><th>Week result</th></tr></thead><tbody>';
+    R.weeks.forEach(function(w,i){var k=ROUNDS[i];
+      h+='<tr><td>'+(i+1)+(NEWS[k]?'<small>'+esc(NEWS[k].short)+'</small>':'')+'</td><td>'+esc(optLine(w.choice))+'</td><td class="'+(w.total>0?'pos':w.total<0?'neg':'')+'">'+(w.total?F.signed(w.total):'0')+'</td></tr>'});
+    h+='</tbody><tfoot><tr><td colspan="2">Four weeks</td><td class="'+(R.total>0?'pos':R.total<0?'neg':'')+'">'+(R.total?F.signed(R.total):'0')+'</td></tr></tfoot></table>';
+  }
+  h+='<p class="fine">Hypothetical figures. No ranking: compare your decisions with your own card.</p>';
+  $('#dbBody').innerHTML=h;
+  show('v-debrief');
 }
 function render(s){
   last=s;Clock.sync(s.now);setRoomChip(s.room);
   if(s.phase==='lobby'){
-    $('#seat').hidden=true;shownCard='';r3Sig='';r3Pick=null;
+    $('#seat').hidden=true;shownCard='';
     $('#wName').textContent=s.you.name;$('#wCount').textContent=s.count;$('#wLabel').textContent=s.count===1?'player has joined':'players have joined';
     shownRole='';show('v-wait');return;
   }
@@ -448,12 +395,9 @@ function render(s){
   var stage=s.stage||'roles';
   $('#seat').hidden=stage==='roles';
   $('#seatTeam').textContent='Team '+s.team.id;$('#seatRoles').innerHTML=s.you.roles.map(tag).join('');
-  if(stage==='r1'){if(s.closed&&s.closed.r1)renderDone(s);else renderR1(s)}
-  else if(stage==='r2')renderR2(s);
-  else if(stage==='r3')renderR3(s);
-  else if(stage==='r4')renderR4(s);
-  else if(stage==='sim')renderSim(s);
-  else if(stage==='talk')show('v-talk');
+  if(ROUNDS.indexOf(stage)>=0)renderRound(s);
+  else if(stage==='pitch')renderPitch(s);
+  else if(stage==='debrief')renderDebrief(s);
   else renderRole(s);
   paintClock();
 }
@@ -523,26 +467,13 @@ $('#againBtn').addEventListener('click',function(){
   if(nextRoom){roomParam=nextRoom;nextRoom=null;try{history.replaceState(null,'','?room='+roomParam)}catch(e){}
     if(keepName){showJoin('');$('#name').value=keepName;$('#joinForm').requestSubmit();return}}
   showJoin('')});
-// round 1
-$('#r1Opts').addEventListener('click',function(e){
-  var b=e.target.closest('[data-pick]');if(!b||b.disabled||!last||!last.r1)return;
-  var k=b.dataset.pick;net.send({type:'r1:vote',pick:last.r1.mine===k?null:k});
+// the four decision rounds
+$('#rdOpts').addEventListener('click',function(e){
+  var b=e.target.closest('[data-pick]');if(!b||b.disabled||!last||!last.rounds||!last.rounds[last.stage])return;
+  var k=b.dataset.pick;net.send({type:'vote',pick:last.rounds[last.stage].mine===k?null:k});
 });
-$('#lockBtn').addEventListener('click',function(){if(last&&last.r1&&last.r1.mine)net.send({type:'r1:lock',choice:last.r1.mine})});
-$('#unlockBtn').addEventListener('click',function(){net.send({type:'r1:lock',choice:null})});
-// round 2
-$('#drawBtn').addEventListener('click',function(){net.send({type:'r2:draw'})});
-// round 3
-$('#r3Opts').addEventListener('click',function(e){
-  var b=e.target.closest('[data-pick]');if(!b||b.disabled||!last||!last.r3||!last.r3.canLock)return;
-  r3Pick=r3Pick===b.dataset.pick?null:b.dataset.pick;renderR3(last);
-});
-$('#r3LockBtn').addEventListener('click',function(){if(r3Pick)net.send({type:'r3:lock',choice:r3Pick})});
-$('#r3UnlockBtn').addEventListener('click',function(){r3Pick=null;net.send({type:'r3:lock',choice:null})});
-function sendField(ta){clearTimeout(fieldT[ta.dataset.f]);net.send({type:'r3:field',field:ta.dataset.f,value:ta.value})}
-$('#r3Fields').addEventListener('input',function(e){var ta=e.target;if(!ta.dataset||!ta.dataset.f||ta.readOnly)return;
-  clearTimeout(fieldT[ta.dataset.f]);fieldT[ta.dataset.f]=setTimeout(function(){sendField(ta)},350)});
-$('#r3Fields').addEventListener('focusout',function(e){var ta=e.target;if(ta.dataset&&ta.dataset.f&&!ta.readOnly)sendField(ta)});
+$('#lockBtn').addEventListener('click',function(){var r=last&&last.rounds&&last.rounds[last.stage];if(r&&r.mine)net.send({type:'lock',choice:r.mine})});
+$('#unlockBtn').addEventListener('click',function(){net.send({type:'lock',choice:null})});
 setInterval(paintClock,250);
 
 if(creds){setRoomChip(creds.room);$('#wName').textContent=creds.name||'';$('#wLabel').textContent='Reconnecting…';$('#wCount').textContent='';show('v-wait')}

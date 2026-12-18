@@ -139,6 +139,16 @@ dialog dl.sheetd{display:grid;gap:.5rem;margin:.6rem 0}dialog dl.sheetd dt{font-
 .tcard .tt{margin-top:auto;border-top:2px solid #C9D4F5;padding-top:.5rem;display:grid;gap:.4rem}.tcard .tt>span{font-size:.82rem;font-weight:650;color:#42538A}
 .tcard .chips{display:flex;flex-wrap:wrap;gap:.35rem;min-height:2.1rem;align-items:center}.tcard .chips b{font-size:1rem;font-weight:800;color:#fff;background:#0B1638;padding:.22rem .75rem;border-radius:2rem}.tcard .chips b.just{background:var(--magenta);animation:pop .6s cubic-bezier(.3,1.6,.5,1) both}.tcard .chips i{font-style:normal;color:#6B7AA8;font-size:.95rem}
 @keyframes pop{0%{transform:scale(.3);opacity:0}100%{transform:none;opacity:1}}
+.newsgrid{display:grid;grid-template-columns:minmax(0,25rem) minmax(0,1fr);gap:1.4rem;align-items:start}
+.newsbox{padding:1.4rem 1.5rem;display:grid;gap:1.1rem;justify-items:start}.newstext{font-size:1.5rem;font-weight:700;line-height:1.3;color:#fff}
+.change{display:flex;flex-wrap:wrap;align-items:baseline;gap:.4rem .8rem;border-top:1px solid var(--line);padding-top:1rem;width:100%}.change span{flex-basis:100%;font-size:.9rem;font-weight:650;color:var(--ink2)}.change b{font-size:1.5rem;font-weight:800;color:var(--ink2)}.change i{font-style:normal;color:var(--ink3);font-size:1.3rem}.change b.now{color:var(--magenta-hi);font-size:1.9rem}
+.wkc{display:inline-grid;place-items:center;width:1.7rem;height:1.7rem;border-radius:.45rem;background:rgba(111,160,255,.18);border:1px solid var(--line);font-weight:800;color:#fff;margin-right:.3rem}
+#nwTable tr[data-rec-team]{cursor:pointer}
+.dbt{padding:.3rem .9rem}.dbt td{padding:.27rem .6rem;font-size:.95rem}.dbt th{padding:.3rem .6rem}.dbt .wkc{width:1.45rem;height:1.45rem;font-size:.9rem}#dbTable:has(tr:nth-child(8)) td{padding-top:.1rem;padding-bottom:.1rem}#h-debrief:has(#dbTable tr:nth-child(8)){gap:.45rem}#h-debrief:has(#dbTable tr:nth-child(8)) .dbrules .panel{padding:.4rem .9rem}#h-debrief:has(#dbTable tr:nth-child(8)) .dbrules p{font-size:.8rem;line-height:1.3}.dbt .pos{color:var(--green);font-weight:700}.dbt .neg{color:var(--red);font-weight:700}.dbt td.tot{font-size:1.1rem;font-weight:800;text-align:right}.dbt th:last-child{text-align:right}
+.dbwait{font-size:1.15rem;font-weight:650;color:var(--ink2);padding:.4rem .2rem}
+.dbrules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}.dbrules .panel{padding:.6rem .9rem}.dbrules h3{font-size:.9rem;margin-bottom:.2rem}.dbrules p{font-size:.85rem;line-height:1.35;color:var(--ink2)}
+#h-r2 .tcard{min-height:20.5rem}
+#h-r1 .tstrip{padding:.4rem 1rem;gap:.35rem .8rem}#h-r1 .tchip{padding:.22rem .55rem;font-size:.82rem}#h-r1 .tstrip p b{font-size:1.25rem}
 .r2foot{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;min-height:2.6rem}
 .lastdraw{font-size:1.1rem;font-weight:800}.lastdraw:empty{display:none}
 #h-r2 .board{display:flex;flex-wrap:wrap;gap:.35rem}#h-r2 .board li{min-height:2.1rem;padding:.25rem .65rem;font-size:.9rem}#h-r2 .board li .sc{margin-left:.4rem}
@@ -179,13 +189,15 @@ dialog dl.sheetd{display:grid;gap:.5rem;margin:.6rem 0}dialog dl.sheetd dt{font-
 .r3table table{width:100%;border-collapse:collapse}
 .r3table th{font-size:.8rem;color:var(--ink2);font-weight:650;text-align:left;padding:.35rem .7rem}
 .r3table td{padding:.42rem .7rem;border-top:1px solid var(--line);font-size:1rem;white-space:nowrap}
-.r3table tr[data-sheet]{cursor:pointer}.r3table tr[data-sheet]:hover td{background:rgba(46,123,255,.14)}
+.r3table tr[data-rec-team]{cursor:pointer}.r3table tr[data-rec-team]:hover td{background:rgba(46,123,255,.14)}
 .r3table .fin{font-weight:800}.r3table .muted{color:var(--ink3)}.r3table .okk{color:var(--blue-hi);font-weight:700;display:inline-flex;align-items:center;gap:.3rem}
 .whofills{padding:.9rem 1.1rem;display:grid;gap:.55rem}.whofills h3{font-size:1.05rem;font-weight:700}
 .whofills li{display:grid;grid-template-columns:auto 1fr;gap:.6rem;align-items:start;font-size:.95rem;color:var(--ink2);line-height:1.3}.whofills ul{display:grid;gap:.45rem}
 
 /* round 4: pitching arena */
-#h-r4{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:start;gap:1rem 2rem}
+#h-pitch{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:start;gap:1rem 2rem}
+#h-news{grid-template-rows:auto minmax(0,1fr) auto;gap:.9rem;align-content:start}
+#h-debrief{align-content:start;gap:.7rem}
 .arena{display:grid;justify-items:center;gap:.8rem}
 .arena-head{width:100%;display:flex;justify-content:space-between;align-items:flex-end;gap:1rem}
 .nowteam{font-size:1.05rem;color:var(--ink2);font-weight:600;text-align:right}.nowteam b{display:block;font-size:2.7rem;font-weight:800;color:#fff;line-height:1}
@@ -244,7 +256,7 @@ dialog dl.sheetd{display:grid;gap:.5rem;margin:.6rem 0}dialog dl.sheetd dt{font-
 .takeaway{padding:1.3rem 1.5rem;border-color:var(--blue);background:linear-gradient(165deg,rgba(46,123,255,.3),rgba(16,29,71,.85))}
 .takeaway h3{font-size:.95rem;color:var(--blue-hi);font-weight:650;margin-bottom:.5rem}.takeaway blockquote{margin:0;font-size:1.55rem;font-weight:700;line-height:1.25;text-wrap:balance}
 .topics{display:grid;gap:.7rem;margin-top:.8rem}.topic{padding:.9rem 1.1rem}.topic h3{font-size:1.15rem;font-weight:750}.topic h3 span{color:var(--blue-hi)}.topic p{color:var(--ink2);font-size:1rem;margin-top:.2rem}
-@media (max-width:1000px){.steps-nav{order:5;flex-basis:100%;margin:0;flex-wrap:wrap}.case,.r1grid,.r2grid,.r3grid,#h-r4,#h-sim,#h-talk,.notes{grid-template-columns:1fr}.options,.pitchbar{grid-template-columns:1fr}.board{grid-template-columns:1fr}}
+@media (max-width:1000px){.steps-nav{order:5;flex-basis:100%;margin:0;flex-wrap:wrap}.case,.r1grid,.r2grid,.r3grid,.newsgrid,.dbrules,#h-pitch,.notes{grid-template-columns:1fr}.options,.pitchbar{grid-template-columns:1fr}.board{grid-template-columns:1fr}}
 @media (max-width:1000px){body{height:auto;overflow:auto}#h-lobby{grid-template-columns:1fr}.tgrid{grid-template-columns:repeat(2,minmax(0,1fr))}main{padding:1rem}.bar{flex-wrap:wrap;padding:.6rem 1rem}}
 @media (max-width:520px){.tgrid{grid-template-columns:1fr}}
 #printRoot{display:none}
@@ -348,13 +360,13 @@ dialog dl.sheetd{display:grid;gap:.5rem;margin:.6rem 0}dialog dl.sheetd dt{font-
   <section class="view" id="h-r1" hidden>
     <div class="thead">
       <div><p class="kicker" id="r1Kicker">Round 1</p><h2 id="r1Title">Should Campus Café accept MoMo?</h2></div>
-      <div class="acts"><button class="btn" id="reopenR1" type="button" hidden>Reopen Round 1</button><button class="btn primary" id="closeR1" type="button">Close Round 1</button><button class="btn primary" id="r1Next" data-go="r2" type="button" hidden>Next: Round 2</button></div>
+      <div class="acts"><button class="btn" id="reopenR1" data-reopen="r1" type="button" hidden>Reopen Round 1</button><button class="btn primary" id="closeR1" data-close="r1" type="button">Close Round 1</button><button class="btn primary" id="r1Next" data-go="r2" type="button" hidden>Next: Round 2</button></div>
     </div>
     <div class="case">
       <div class="story">
         <p><strong>Campus Café</strong> is a coffee shop near a university with a stable customer base. It currently accepts cash and bank QR transfers, both with no transaction fee in this simulation.</p>
         <p>One day, MoMo proposes a partnership. In exchange, the café pays a <strong>transaction fee of 1%</strong> on every order paid through MoMo.</p>
-        <p class="mission">Your mission is to decide whether the potential benefits justify the additional costs.</p>
+        <p class="mission">Each round is one week at the café. Decide week by week whether MoMo is worth it.</p>
       </div>
       <aside class="panel offer">
         <h3>MoMo Partnership Offer</h3>
@@ -367,8 +379,8 @@ dialog dl.sheetd{display:grid;gap:.5rem;margin:.6rem 0}dialog dl.sheetd dt{font-
       <div class="options" id="r1Cards"></div>
       <div class="side">
         <div class="panel figbox"><h3>Key figures</h3><dl class="num" id="r1Figs"></dl></div>
-        <div class="panel stepsbox"><h3>Discuss with your team</h3>
-          <ol><li>Discuss the proposal according to your management role.</li><li>Consider potential benefits, costs and risks.</li><li>Select one initial decision.</li><li>Record your decision on the team worksheet.</li></ol>
+        <div class="panel stepsbox"><h3>How a round works</h3>
+          <ol><li>Discuss in your management roles.</li><li>Everyone taps the option they recommend.</li><li>The Business Manager locks in for the team.</li><li>Next week you can keep it or change it.</li></ol>
         </div>
       </div>
     </div>
@@ -377,8 +389,8 @@ dialog dl.sheetd{display:grid;gap:.5rem;margin:.6rem 0}dialog dl.sheetd dt{font-
 
   <section class="view" id="h-r2" hidden>
     <div class="thead" style="flex-wrap:nowrap;align-items:center">
-      <div style="display:flex;align-items:center;gap:1.1rem;min-width:0"><span class="flash">MARKET UPDATE!</span><h2 style="font-size:1.25rem">New customer research has arrived. Will your team reconsider its business decision?</h2></div>
-      <div class="acts" style="flex:none"><button class="btn primary" data-go="r3" type="button">Next: Round 3</button></div>
+      <div style="display:flex;align-items:center;gap:1.1rem;min-width:0"><span class="flash">MARKET UPDATE!</span><h2 style="font-size:1.12rem;line-height:1.3" id="r2News"></h2></div>
+      <div class="acts" style="flex:none"><button class="btn" id="reopenR2" data-reopen="r2" type="button" hidden>Reopen Round 2</button><button class="btn primary" id="closeR2" data-close="r2" type="button">Close Round 2</button><button class="btn primary" id="r2Next" data-go="r3" type="button" hidden>Next: Round 3</button></div>
     </div>
     <div class="r2new">
       <div class="dz">
@@ -394,36 +406,28 @@ dialog dl.sheetd{display:grid;gap:.5rem;margin:.6rem 0}dialog dl.sheetd dt{font-
     <div class="r2foot">
       <p class="lastdraw" id="lastDraw" aria-live="polite"></p>
       <ol class="board" id="board"></ol>
-      <p class="after" id="r2After" hidden>Review your initial decision: keep it or change it?</p>
-      <button class="btn" id="reviewBtn" type="button" style="padding:.35rem .7rem;font-size:.82rem;margin-left:auto">Review assignments</button>
+      <p class="after" id="r2After" hidden>Week 2: keep your decision or change it?</p>
+      <div class="tchips" id="r2Chips"></div>
+      <span class="fine" id="r2Count" style="margin-left:auto"></span>
     </div>
     <p class="fine"><svg class="ic" style="vertical-align:-.25em"><use href="#i-lock"/></svg> Draw for one team at a time, or deal all remaining cards. One card per team, no redraws. Forecasts are estimates, not guarantees.</p>
   </section>
 
-  <section class="view" id="h-r3" hidden>
+  <section class="view" id="h-news" hidden>
     <div class="thead">
-      <div><p class="kicker" id="r3Kicker">Round 3</p><h2 id="r3Title">Final decision</h2></div>
-      <div class="acts"><button class="btn" id="printBtn" type="button"><svg class="ic"><use href="#i-print"/></svg>Print blank worksheet</button><button class="btn" id="reopenR3" type="button" hidden>Reopen Round 3</button><button class="btn primary" id="closeR3" type="button">Close Round 3</button><button class="btn primary" id="r3Next" data-go="r4" type="button" hidden>Next: Round 4</button></div>
+      <div><p class="kicker" id="nwKicker"></p><h2 id="nwTitle"></h2></div>
+      <div class="acts"><button class="btn" id="nwReopen" type="button" hidden></button><button class="btn primary" id="nwClose" type="button"></button><button class="btn primary" id="nwNext" type="button" hidden></button></div>
     </div>
-    <div class="r3grid">
-      <div class="panel r3table"><table id="r3Table"></table></div>
-      <div class="side">
-        <div class="panel whofills"><h3>Business Decision Sheet: who fills in what</h3>
-          <ul>
-            <li><span class="roletag"><svg class="ic"><use href="#i-manager"/></svg>Manager</span><span>Final decision A, B or C, the main reason for it, and the biggest risk.</span></li>
-            <li><span class="roletag"><svg class="ic"><use href="#i-finance"/></svg>Finance</span><span>Expected financial impact.</span></li>
-            <li><span class="roletag"><svg class="ic"><use href="#i-marketing"/></svg>Marketing</span><span>Key business benefit.</span></li>
-            <li><span class="roletag"><svg class="ic"><use href="#i-ops"/></svg>Operations</span><span>One performance metric to track.</span></li>
-          </ul>
-        </div>
-        <p class="fine" id="r3Hint"></p>
-      </div>
+    <div class="newsgrid">
+      <div class="panel newsbox"><span class="flash" id="nwFlash"></span><p class="newstext" id="nwText"></p><div class="change" id="nwChange"></div></div>
+      <div class="panel r3table"><table id="nwTable"></table></div>
     </div>
+    <p class="fine" id="nwHint"></p>
   </section>
 
-  <section class="view" id="h-r4" hidden>
+  <section class="view" id="h-pitch" hidden>
     <div class="arena">
-      <div class="arena-head"><div><p class="kicker">Round 4</p><h2>Pitching arena</h2></div><p class="nowteam">Now pitching<b class="num" id="pitchTeam">Team –</b></p></div>
+      <div class="arena-head"><div><p class="kicker">After week 4</p><h2>Pitching arena</h2></div><p class="nowteam">Now pitching<b class="num" id="pitchTeam">Team –</b></p></div>
       <div class="ring" id="ring"><svg viewBox="0 0 220 220" aria-hidden="true"><circle class="trk" cx="110" cy="110" r="100"/><circle class="prg" id="ringPrg" cx="110" cy="110" r="100" stroke-dasharray="628.32" stroke-dashoffset="0"/></svg><output class="num" id="pitchClock" aria-label="Pitch timer, seconds left">60</output></div>
       <div class="pctl">
         <button class="btn primary" id="pStart" type="button"><svg class="ic"><use href="#i-play"/></svg>Start</button>
@@ -435,91 +439,30 @@ dialog dl.sheetd{display:grid;gap:.5rem;margin:.6rem 0}dialog dl.sheetd dt{font-
       <ol class="pitchbar" id="pitchBar" aria-label="One-minute pitch structure"></ol>
     </div>
     <div class="panel lineup">
-      <h3 style="display:flex;justify-content:space-between;align-items:center">Presenting teams<button class="btn primary" data-go="sim" type="button" style="padding:.35rem .8rem;font-size:.85rem">Next: Debrief</button></h3>
+      <h3 style="display:flex;justify-content:space-between;align-items:center">Presenting teams<button class="btn primary" data-go="debrief" type="button" style="padding:.35rem .8rem;font-size:.85rem">Next: Debrief</button></h3>
       <ol class="slots" id="slots"></ol>
-      <div><p class="fine" style="margin-bottom:.4rem">Choose the four teams in pitching order.</p><div class="tchips" id="pitchChips"></div></div>
-      <p class="fine">A pitch is judged on the quality of its reasoning, not only on its projected profit. There is no leaderboard.</p>
+      <div><p class="fine" style="margin-bottom:.4rem">Choose up to four teams in pitching order. Each team shows its four weekly decisions.</p><div class="tchips" id="pitchChips"></div></div>
+      <p class="fine">A pitch is judged on the quality of its reasoning, not only on its result. There is no leaderboard.</p>
     </div>
   </section>
 
-  <section class="view" id="h-sim" hidden>
+  <section class="view" id="h-debrief" hidden>
     <div class="thead">
-      <div><p class="kicker">Expert debrief</p><h2>Business profit simulator</h2></div>
-      <div class="acts"><p class="be"><b class="num">2</b>extra orders a day is the smallest whole number that raises profit.</p><button class="btn primary" data-go="talk" type="button">Next: Guest speaker</button></div>
+      <div><p class="kicker">Debrief</p><h2>Four weeks at Campus Café</h2></div>
+      <div class="acts"><button class="btn" id="hideBtn" type="button" hidden>Hide results</button><button class="btn primary" id="revealBtn" type="button">Reveal real demand and results</button><button class="btn" id="nextGameBtn" type="button">Start a new game</button></div>
     </div>
-    <div class="simL">
-      <div class="panel slider">
-        <label for="simX">Additional orders per day <b class="num" id="simXv">0</b></label>
-        <input type="range" id="simX" min="0" max="5" step="1" value="0">
-        <div class="ticks num" aria-hidden="true"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div>
-      </div>
-      <div class="panel net neg" id="simNet" aria-live="polite">
-        <div><p class="lab">Net change in daily profit</p><p class="verdict" id="simVerdict"></p></div>
-        <p class="val num" id="simNetV"></p>
-      </div>
-      <div class="tile wide num"><span>Total daily profit with MoMo</span><b id="simTotal"></b><span class="cmp" id="simCmp"></span></div>
+    <div class="panel r3table dbt"><table id="dbTable"></table></div>
+    <p class="dbwait" id="dbWait">Each market card gave a range. Reveal to see every team's real demand and what its four weekly decisions earned.</p>
+    <div class="dbrules" id="dbRules" hidden>
+      <div class="panel"><h3>A day with MoMo on</h3><p>Extra orders × VND 20,000 profit, minus the fee on every MoMo order (40 switching orders + the extra ones).</p></div>
+      <div class="panel"><h3>What changed each week</h3><p class="num">Weeks 1–2: fee 1% (VND 500 an order). Weeks 3–4: fee 2% (VND 1,000). Weeks 1–3: faster checkout adds 1 order a day. Week 4: no longer.</p></div>
+      <div class="panel"><h3>The three options</h3><p class="num">A: no MoMo that week, no change. B: MoMo on. C: a pilot, same as B minus VND 5,000 a day.</p></div>
     </div>
-    <div class="simR">
-      <div class="panel chart" id="chartBox">
-        <h3>Daily profit change for each outcome<small>VND per day versus today. Green ▲ rises, red ▼ falls. Select a bar to load it.</small></h3>
-        <svg id="chart" viewBox="0 0 640 258" role="group" aria-label="Bar chart of daily profit change for zero to five additional orders"></svg>
-        <div class="tip" id="tip" hidden></div>
-      </div>
-      <dl class="panel math num" id="simMath" aria-label="Calculation steps"></dl>
-    </div>
-    <div class="notes">
-      <p><b>More transactions do not automatically mean more profit.</b> With no extra orders, 40 existing orders still move to MoMo and each one now carries a 500 VND fee.</p>
-      <p><b>This simulator only measures money</b> under simplified assumptions. It does not put a number on strategic or operational benefits such as convenience, transaction records or customer exposure.</p>
-    </div>
-  </section>
-
-  <section class="view" id="h-talk" hidden>
-    <div class="thead"><div><p class="kicker">Expert debrief</p><h2>Questions for our guest speaker</h2></div><div class="acts"><button class="btn" data-go="sim" type="button">Back to the simulator</button><button class="btn primary" id="nextGameBtn" type="button">Start a new game</button></div></div>
-    <ol class="qs">
-      <li class="panel">Why would merchants pay e-wallet transaction fees when bank QR transfers are free?</li>
-      <li class="panel">How can merchants distinguish genuine additional sales from existing customers switching payment methods?</li>
-      <li class="panel">What metrics should a real business monitor before continuing an e-wallet partnership?</li>
-    </ol>
-    <div>
-      <div class="panel takeaway"><h3>Final learning takeaway</h3><blockquote>An e-wallet creates sustainable business value when the benefits it delivers to customers and merchants justify the costs involved.</blockquote></div>
-      <div class="topics">
-        <div class="panel topic"><h3><span>Topic 1</span> How E-wallets Work</h3><p>Value creation for consumers, merchants and payment intermediaries.</p></div>
-        <div class="panel topic"><h3><span>Topic 2</span> How E-wallets Make Money</h3><p>Revenue, transaction fees, costs and sustainable profitability.</p></div>
-      </div>
-    </div>
+    <p class="fine">Teams are listed by number, not ranked: compare each team's decisions with its own card. All figures are hypothetical, not MoMo's actual pricing.</p>
   </section>
 </main>
 
 <dialog id="dlg" aria-labelledby="dlgTitle"><div id="dlgBody"></div></dialog>
-
-<div id="printRoot" class="ws">
-  <h1>The Café Dilemma: Business Decision Worksheet</h1>
-  <p class="sub">Should Your Café Accept MoMo? RMIT FinTech Club workshop, Inside the E-wallet.</p>
-  <table><tr><th style="width:22%">Team number</th><td style="width:12%"></td><th style="width:22%">Business Manager</th><td></td></tr>
-  <tr><th>Finance Representative</th><td colspan="1"></td><th>Marketing Representative</th><td></td></tr>
-  <tr><th>Operations Representative</th><td colspan="3"></td></tr></table>
-  <div class="cols">
-    <div><h2>Campus Café today</h2>
-      <table><tr><td>Existing daily orders</td><td>100</td></tr><tr><td>Average order value</td><td>VND 50,000</td></tr><tr><td>Profit per order before MoMo fees</td><td>VND 20,000</td></tr><tr><td>Existing daily revenue</td><td>VND 5,000,000</td></tr><tr><td>Existing daily profit</td><td>VND 2,000,000</td></tr></table></div>
-    <div><h2>If MoMo is accepted</h2>
-      <table><tr><td>Existing orders switching to MoMo</td><td>40 per day</td></tr><tr><td>Potential additional orders</td><td>0–5 per day</td></tr><tr><td>MoMo transaction fee</td><td>1% of each MoMo order</td></tr></table>
-      <p style="font-size:8.5pt;margin:4pt 0 0;color:#444">One order is one cup of coffee. All additional orders are paid through MoMo. Existing demand is unchanged. No implementation costs.</p></div>
-  </div>
-  <h2>Round 1: Initial decision</h2>
-  <div class="choice"><span><span class="box"></span>A. Reject: keep cash and bank QR only</span><span><span class="box"></span>B. Accept: add MoMo</span><span><span class="box"></span>C. Run a pilot for seven days</span></div>
-  <h2>Round 2: Market card your team received</h2>
-  <div class="choice"><span><span class="box"></span>Low Demand (0–1 additional orders per day)</span><span><span class="box"></span>Moderate Demand (2–3)</span><span><span class="box"></span>High Demand (4–5)</span></div>
-  <p style="font-size:8.5pt;margin:2pt 0 0;color:#444">The card is assigned by the host's random draw. Forecasts are uncertain estimates, not guaranteed outcomes.</p>
-  <h2>Round 3: Final decision</h2>
-  <div class="choice"><span><span class="box"></span>A. Reject</span><span><span class="box"></span>B. Accept</span><span><span class="box"></span>C. Run a pilot</span></div>
-  <p class="q">Main reason for the decision</p><div class="line"></div><div class="line"></div>
-  <p class="q">Expected financial impact</p><div class="line"></div><div class="line"></div>
-  <div class="cols"><div><p class="q">Key business benefit</p><div class="line"></div><div class="line"></div></div><div><p class="q">Biggest risk</p><div class="line"></div><div class="line"></div></div></div>
-  <p class="q">One performance metric to track</p><div class="line"></div>
-  <h2>Round 4: One-minute pitch</h2>
-  <table><tr><th>10 seconds</th><th>20 seconds</th><th>15 seconds</th><th>15 seconds</th></tr><tr><td>Announce your final decision.</td><td>Explain your reasoning using the available data.</td><td>Explain potential benefits and risks.</td><td>Identify one metric to track.</td></tr></table>
-  <p class="foot">All figures and the commercial offer are hypothetical and for education only. They are not MoMo's actual pricing. This workshop is not sponsored or endorsed by MoMo.</p>
-</div>
 
 <script src="config.js"></script>
 <script src="vendor/qrcode.js"></script>
@@ -531,8 +474,9 @@ var $=function(s){return document.querySelector(s)};
 var KEY='cafe-host-rooms-v2', OLDKEY='cafe-host-v1', PINKEY='cafe-host-pin', SOUNDKEY='cafe-host-sound';
 var ROLES=window.CAFE_ROLES, OPT=window.CAFE_OPTIONS, FIG=window.CAFE_FIGURES, SCEN=window.CAFE_SCEN, FIELDS=window.CAFE_FIELDS, PITCH=window.CAFE_PITCH,
     Clock=window.CafeClock, calc=window.cafeCalc, F=window.cafeFmt, esc=window.cafeEsc, Net=window.CafeNet;
-var VIEWS=['h-setup','h-lobby','h-teams','h-r1','h-r2','h-r3','h-r4','h-sim','h-talk'];
-var STEPS=[['roles','Teams'],['r1','Round 1'],['r2','Round 2'],['r3','Round 3'],['r4','Round 4'],['sim','Debrief']];
+var VIEWS=['h-setup','h-lobby','h-teams','h-r1','h-r2','h-news','h-pitch','h-debrief'];
+var STEPS=[['roles','Teams'],['r1','Round 1'],['r2','Round 2'],['r3','Round 3'],['r4','Round 4'],['pitch','Pitch'],['debrief','Debrief']];
+var ROUNDS=['r1','r2','r3','r4'], NEWS=window.CAFE_NEWS;
 var saved=null, state=null, pinRequired=false, restoring=false, lastQr='', seen={}, net, failCount=0;
 var lastLeft={}, actx=null, sound=true, shownDraw='', pickTeam=null;
 try{sound=localStorage.getItem(SOUNDKEY)!=='off'}catch(e){}
@@ -563,7 +507,7 @@ function setUrl(code){try{history.replaceState(null,'',code?'?room='+code:locati
 function leaveRoom(){if(saved)dropped.push(saved.room);saved=null;state=null;seen={};setUrl(null);store()}
 function roomSummary(snap){
   if(!snap)return 'Not opened yet';
-  var n=(snap.players||[]).length,where=snap.phase==='lobby'?'in the lobby':({roles:'teams assigned',r1:'Round 1',r2:'Round 2',r3:'Round 3',r4:'Round 4',sim:'debrief',talk:'debrief'})[snap.stage]||'in play';
+  var n=(snap.players||[]).length,where=snap.phase==='lobby'?'in the lobby':({roles:'teams assigned',r1:'Round 1',r2:'Round 2',r3:'Round 3',r4:'Round 4',pitch:'pitching',debrief:'debrief'})[snap.stage]||'in play';
   return n+(n===1?' player, ':' players, ')+where;
 }
 function roomRows(){
@@ -611,7 +555,7 @@ function joinUrl(){
 function qrSvg(text){var q=qrcode(0,'M');q.addData(text);q.make();return q.createSvgTag({cellSize:8,margin:2,scalable:true})}
 
 /* ---------- countdowns and sound ---------- */
-function stageKey(){if(!state||state.phase!=='started')return null;var s=state.stage;return s==='sim'||s==='talk'?'debrief':(s==='r1'||s==='r2'||s==='r3'||s==='r4')?s:null}
+function stageKey(){if(!state||state.phase!=='started')return null;var s=state.stage;return s==='debrief'||ROUNDS.indexOf(s)>=0?s:null}
 function curTimer(){var k=stageKey();return k&&state.timers?state.timers[k]:null}
 function audio(){try{var C=window.AudioContext||window.webkitAudioContext;if(C){actx=actx||new C();if(actx.state==='suspended')actx.resume()}}catch(e){}}
 function beep(){
@@ -623,7 +567,7 @@ function beep(){
 }
 function crossed(key,t,l){var was=lastLeft[key];lastLeft[key]=l;if(was>0&&l<=0&&t.running)beep()}
 function paintTimer(){
-  var t=state&&state.stage==='r4'?null:curTimer(),box=$('#timer');box.hidden=!t;
+  var t=curTimer(),box=$('#timer');box.hidden=!t;
   if(t){var l=Clock.left(t),run=t.running&&l>0;
     $('#tClock').textContent=Clock.text(l);
     box.classList.toggle('low',run&&l<=10000);box.classList.toggle('over',l<=0);
@@ -631,7 +575,7 @@ function paintTimer(){
     $('#tToggle').setAttribute('aria-label',run?'Pause timer':'Start timer');
     crossed(stageKey(),t,l);
   }
-  if(state&&state.phase==='started'&&state.stage==='r4'&&state.timers){
+  if(state&&state.phase==='started'&&state.stage==='pitch'&&state.timers){
     var p=state.timers.pitch,pl=Clock.left(p),ring=$('#ring'),over=pl<=0;
     $('#pitchClock').textContent=over?"Time's up":String(Math.ceil(pl/1000));
     $('#ringPrg').setAttribute('stroke-dashoffset',String(628.32*(1-pl/p.dur)));
@@ -646,7 +590,7 @@ function paintTimer(){
 /* ---------- rendering ---------- */
 function renderSteps(){
   var nav=$('#stepsNav'),on=state&&state.phase==='started';nav.hidden=!on;document.body.classList.toggle('playing',!!on);if(!on)return;
-  var st=state.stage==='talk'?'sim':state.stage,cur=0;STEPS.forEach(function(x,i){if(x[0]===st)cur=i});
+  var st=state.stage,cur=0;STEPS.forEach(function(x,i){if(x[0]===st)cur=i});
   var late=state.players.filter(function(p){return p.late}).length;
   nav.innerHTML=STEPS.map(function(x,i){
     return '<button type="button" class="'+(i<cur?'done':i===cur?'now':'')+'" data-go="'+x[0]+'"'+(i===cur?' aria-current="step"':'')+'><b>'+(i<cur?'✓':i+1)+'</b>'+x[1]+(i===0&&late?' <small>+'+late+' late</small>':'')+'</button>'}).join('');
@@ -678,26 +622,34 @@ function renderTeams(){
       :'<p class="none">No members</p>')+'</li>'}).join('');
   show('h-teams');
 }
+function rnum(k){return +k.charAt(1)}
+function choiceOf(t,k){return t.rounds&&t.rounds[k]?t.rounds[k].choice:null}
+function lockedIn(k){return active().filter(function(t){return choiceOf(t,k)}).length}
+function chips(k){var done=closedR(k),n=rnum(k);
+  return active().map(function(t){var c=choiceOf(t,k);
+    return '<button type="button" class="tchip'+(c?' ok':'')+'" data-rec-team="'+t.id+'" data-round="'+k+'">Team '+t.id+(done?' <b>'+(c||t.path[n-1])+'</b>':c?' <svg class="ic"><use href="#i-check"/></svg>':'')+'</button>'}).join('')}
+function countText(k){var T=active(),n=lockedIn(k),done=closedR(k);
+  if(!done)return '<b class="num">'+n+'</b> of '+T.length+' teams have locked in';
+  return n===T.length?'All <b class="num">'+T.length+'</b> teams decided':'<b class="num">'+(T.length-n)+'</b> '+(k==='r1'?'without a decision':'kept last week\u2019s decision');}
 function renderR1(){
-  var done=closedR('r1'),T=active(),decided=T.filter(function(t){return t.r1.choice}),anyCard=T.some(function(t){return t.card});
-  $('#r1Kicker').textContent=done?'Round 1 is closed':'Round 1';
-  $('#r1Title').textContent=done?'Initial decisions':'Should Campus Café accept MoMo?';
-  $('#closeR1').hidden=done;$('#reopenR1').hidden=!done||anyCard;$('#r1Next').hidden=!done;
+  var done=closedR('r1'),T=active();
+  $('#r1Kicker').textContent=(done?'Round 1 is closed':'Round 1 of 4')+' \u00b7 Week 1';
+  $('#r1Title').textContent=done?'Week 1 decisions':'Should Campus Caf\u00e9 accept MoMo?';
+  $('#closeR1').hidden=done;$('#reopenR1').hidden=!done;$('#r1Next').hidden=!done;
   $('#r1Cards').innerHTML=['A','B','C'].map(function(k){
-    var who=T.filter(function(t){return t.r1.choice===k});
+    var who=T.filter(function(t){return choiceOf(t,'r1')===k});
     return '<div class="opt"><div class="ohead"><span class="letter">'+k+'</span><span><span class="oname">OPTION '+k+'</span><span class="otitle">'+esc(OPT[k].title.toUpperCase())+'</span></span></div><span class="odesc">'+esc(OPT[k].desc)+'</span>'+
       (done?'<span class="who"><span class="tally" style="background:none;padding:0"><b class="num">'+who.length+'</b> '+(who.length===1?'team':'teams')+'</span>'+who.map(function(t){return '<span>Team '+t.id+'</span>'}).join('')+'</span>':'')+'</div>'}).join('');
-  $('#r1Count').innerHTML=done
-    ?(decided.length===T.length?'All <b class="num">'+T.length+'</b> teams decided':'<b class="num">'+(T.length-decided.length)+'</b> without a decision')
-    :'<b class="num">'+decided.length+'</b> of '+T.length+' teams have locked in';
-  $('#r1Chips').innerHTML=T.map(function(t){var c=t.r1.choice;
-    return '<button type="button" class="tchip'+(c?' ok':'')+'" data-rec-team="'+t.id+'">Team '+t.id+(c?(done?' <b>'+c+'</b>':' <svg class="ic"><use href="#i-check"/></svg>'):'')+'</button>'}).join('');
+  $('#r1Count').innerHTML=countText('r1');
+  $('#r1Chips').innerHTML=chips('r1');
   $('#r1Hint').textContent=done?'Select a team to correct its recorded decision.':'Decisions stay hidden until you close the round. Select a team to record one for it.';
   show('h-r1');
 }
 function nextDraw(){var T=active().filter(function(t){return !t.card});if(!T.length)return null;var p=T.filter(function(t){return t.id===pickTeam})[0];return p||T[0]}
 function renderR2(){
-  var left=state.deck.length,h='';
+  var left=state.deck.length,h='',done=closedR('r2');
+  $('#r2News').textContent=NEWS.r2.host;
+  $('#closeR2').hidden=done;$('#reopenR2').hidden=!done;$('#r2Next').hidden=!done;
   for(var i=0;i<left;i++)h+='<div class="cardback" style="transform:translate('+((left-1-i)*.16)+'rem,'+((left-1-i)*.2)+'rem) rotate('+((i%3-1)*.8)+'deg)"><b>?</b></div>';
   $('#deck').innerHTML=h;$('#deck').classList.toggle('empty',!left);
   $('#deckCount').innerHTML=left+' of '+state.deckSize+' cards left';
@@ -705,71 +657,64 @@ function renderR2(){
   $('#types').innerHTML=['low','mod','high'].map(function(k){var S=SCEN[k],mine=T.filter(function(t){return t.card===k});
     return '<article class="tcard'+(ld&&ld.card===k?' just':'')+'"><h3><span class="bars" data-n="'+S.bars+'"><i></i><i></i><i></i></span>'+esc(S.name)+'</h3><span class="cnt">'+DECKN[k]+' of '+state.deckSize+' cards in the deck</span><p class="fdesc">'+esc(S.desc)+'</p><div class="fx"><span>Expected additional orders</span><b class="num">'+S.range+' per day</b></div>'+
       '<div class="tt"><span>Teams with this card</span><div class="chips">'+(mine.length?mine.map(function(t){return '<b class="'+(t.id===state.lastDraw&&fresh?'just':'')+'">Team '+t.id+'</b>'}).join(''):'<i>None yet</i>')+'</div></div></article>'}).join('');
-  $('#lastDraw').textContent=ld&&ld.card?'Team '+ld.id+' drew '+SCEN[ld.card].name+'.':'';
   var nx=nextDraw(),waitT=T.filter(function(t){return !t.card}),waiting=waitT.length;
+  $('#lastDraw').textContent=nx&&ld&&ld.card?'Team '+ld.id+' drew '+SCEN[ld.card].name+'.':'';
   $('#drawBtn').hidden=!nx;$('#dealBtn').hidden=waiting<2;
   if(nx)$('#drawBtn').textContent='Draw card for Team '+nx.id;
   $('#board').hidden=!waiting;
   $('#board').innerHTML=waitT.map(function(t){var up=nx&&nx.id===t.id;
     return '<li class="wait'+(up?' nextup':'')+'"><button type="button" data-pick="'+t.id+'" title="Draw for Team '+t.id+' next"><b>Team '+t.id+'</b><span class="sc">'+(up?'next to draw':'waiting')+'</span></button></li>'}).join('');
-  $('#r2After').hidden=!!nx;
+  $('#r2After').hidden=!!nx||done;
+  $('#r2Chips').hidden=!!nx;$('#r2Chips').innerHTML=chips('r2');
+  $('#r2Count').innerHTML=nx?'':countText('r2');
   show('h-r2');
 }
-function sheetCount(t){return FIELDS.filter(function(f){return t.r3.fields[f[0]]}).length}
-function renderR3(){
-  var done=closedR('r3'),T=active(),locked=T.filter(function(t){return t.r3.choice}).length;
-  $('#r3Kicker').textContent=done?'Round 3 is closed':'Round 3: '+locked+' of '+T.length+' teams have locked in';
-  $('#r3Title').textContent=done?'Final decisions':'Final decision';
-  $('#closeR3').hidden=done;$('#reopenR3').hidden=!done;$('#r3Next').hidden=!done;
-  $('#r3Table').innerHTML='<tr><th>Team</th><th>Market card</th><th>Initial decision</th><th>Final decision</th><th>Sheet</th></tr>'+T.map(function(t){
-    var fin=done?(t.r3.choice?'<span class="fin">'+esc(optShort(t.r3.choice))+'</span>':'<span class="muted">No decision</span>')
-               :(t.r3.choice?'<span class="okk"><svg class="ic"><use href="#i-check"/></svg>Locked in</span>':'<span class="muted">Deciding…</span>');
-    return '<tr data-sheet="'+t.id+'" tabindex="0"><td><b>Team '+t.id+'</b></td><td>'+(t.card?scChip(t.card)+' <span class="muted num">'+SCEN[t.card].range+'</span>':'<span class="muted">No card</span>')+'</td><td>'+(t.r1.choice?esc(optShort(t.r1.choice)):'<span class="muted">Not recorded</span>')+'</td><td>'+fin+'</td><td class="num">'+sheetCount(t)+' of 5 answers</td></tr>'}).join('');
-  $('#r3Hint').textContent=done?'Select a team to open its sheet or correct its recorded decision. No decision is marked right or wrong.':'Final decisions stay hidden until you close the round. Select a team to open its sheet or record a decision for it.';
-  show('h-r3');
+function renderNews(){
+  var k=state.stage,n=rnum(k),done=closedR(k),T=active(),N=NEWS[k],i;
+  $('#nwKicker').textContent=(done?'Round '+n+' is closed':'Round '+n+' of 4: '+lockedIn(k)+' of '+T.length+' teams have locked in')+' \u00b7 Week '+n;
+  $('#nwTitle').textContent=done?'Week '+n+' decisions':n===4?'Final week: keep your decision or change it?':'Keep your decision or change it?';
+  $('#nwFlash').textContent=N.flash;$('#nwText').textContent=N.host;
+  $('#nwChange').innerHTML=k==='r3'?'<span>MoMo fee on every MoMo order</span><b class="num">1%</b><i>to</i><b class="num now">2%</b>'
+    :'<span>Instant payment at rush hour</span><b>MoMo only</b><i>to</i><b class="now">MoMo and bank QR</b>';
+  var c=$('#nwClose'),r=$('#nwReopen'),x=$('#nwNext');
+  c.hidden=done;c.textContent='Close Round '+n;c.dataset.close=k;
+  r.hidden=!done;r.textContent='Reopen Round '+n;r.dataset.reopen=k;
+  x.hidden=!done;x.textContent=n===3?'Next: Round 4':'Next: Pitch';x.dataset.go=n===3?'r4':'pitch';
+  var h='<tr><th>Team</th><th>Market card</th>';for(i=1;i<=n;i++)h+='<th>Week '+i+'</th>';h+='</tr>';
+  T.forEach(function(t){var ch=choiceOf(t,k);
+    h+='<tr data-rec-team="'+t.id+'" data-round="'+k+'" tabindex="0"><td><b>Team '+t.id+'</b></td><td>'+(t.card?scChip(t.card)+' <span class="muted num">'+SCEN[t.card].range+'</span>':'<span class="muted">No card</span>')+'</td>';
+    for(i=0;i<n-1;i++)h+='<td><b class="wkc">'+t.path[i]+'</b></td>';
+    h+='<td>'+(done?(ch?'<b class="wkc">'+ch+'</b><span class="fin">'+esc(OPT[ch].title)+'</span>':'<b class="wkc">'+t.path[n-1]+'</b><span class="muted">kept</span>')
+              :(ch?'<span class="okk"><svg class="ic"><use href="#i-check"/></svg>Locked in</span>':'<span class="muted">Deciding\u2026</span>'))+'</td></tr>'});
+  $('#nwTable').innerHTML=h;
+  $('#nwHint').textContent=done?'Select a team to correct its recorded decision. No decision is marked right or wrong.':'This week\u2019s decisions stay hidden until you close the round. Select a team to record a decision for it.';
+  show('h-news');
 }
-function renderR4(){
+function renderPitch(){
   var L=state.pitch.lineup,idx=state.pitch.idx,cur=L[idx];
-  $('#pitchTeam').textContent=cur?'Team '+cur:'Team –';
+  $('#pitchTeam').textContent=cur?'Team '+cur:'Team \u2013';
   var h='';
   for(var i=0;i<4;i++){var id=L[i],t=id?teamById(id):null;
-    if(t)h+='<li class="'+(i===idx?'cur':i<idx?'done':'')+'"><span class="ord">'+(i+1)+'</span><span><b>Team '+id+'</b><small>'+(t.card?esc(SCEN[t.card].name):'No card')+'. Initial '+(t.r1.choice||'–')+', final '+(t.r3.choice||'–')+'.</small></span><span class="st">'+(i===idx?'Now pitching':i<idx?'Done':'Up next')+'</span></li>';
+    if(t)h+='<li class="'+(i===idx?'cur':i<idx?'done':'')+'"><span class="ord">'+(i+1)+'</span><span><b>Team '+id+'</b><small>'+(t.card?esc(SCEN[t.card].name):'No card')+'. Weeks: '+t.path.join(' \u2192 ')+'</small></span><span class="st">'+(i===idx?'Now pitching':i<idx?'Done':'Up next')+'</span></li>';
     else h+='<li class="vacant"><span class="ord">'+(i+1)+'</span><span>Not selected yet</span><span></span></li>'}
   $('#slots').innerHTML=h;
-  $('#pitchChips').innerHTML=active().map(function(t){var p=L.indexOf(t.id);return '<button type="button" class="tchip'+(p>=0?' sel':'')+'" data-pitch-team="'+t.id+'" aria-pressed="'+(p>=0?'true':'false')+'">Team '+t.id+(p>=0?' <b>#'+(p+1)+'</b>':'')+'</button>'}).join('');
+  $('#pitchChips').innerHTML=active().map(function(t){var p=L.indexOf(t.id);return '<button type="button" class="tchip'+(p>=0?' sel':'')+'" data-pitch-team="'+t.id+'" aria-pressed="'+(p>=0?'true':'false')+'" title="'+t.path.join(' \u2192 ')+'">Team '+t.id+' <small class="num">'+t.path.join('')+'</small>'+(p>=0?' <b>#'+(p+1)+'</b>':'')+'</button>'}).join('');
   $('#pNext').disabled=!(idx<L.length-1);
   $('#pSound').setAttribute('aria-pressed',sound?'true':'false');$('#pSound span').textContent=sound?'Sound on':'Sound off';
-  show('h-r4');
+  show('h-pitch');
 }
-function barPath(x,w,y0,y1){var h=Math.abs(y1-y0),r=Math.min(5,h),s=y1<y0?1:-1;
-  return 'M'+x+' '+y0+'V'+(y1+s*r)+'Q'+x+' '+y1+' '+(x+r)+' '+y1+'H'+(x+w-r)+'Q'+(x+w)+' '+y1+' '+(x+w)+' '+(y1+s*r)+'V'+y0+'Z'}
-function renderSim(){
-  var x=state.simX||0,c=calc(x);
-  $('#simX').value=x;$('#simXv').textContent=x;
-  var netB=$('#simNet');netB.classList.toggle('pos',c.net>0);netB.classList.toggle('neg',c.net<0);
-  $('#simNetV').textContent=F.signed(c.net);
-  $('#simVerdict').textContent=c.net>0?'▲ Profit rises compared with today':'▼ Profit falls compared with today';
-  $('#simTotal').textContent=F.vnd(c.total);
-  var cmp=$('#simCmp'),ap=Math.abs(c.pct);cmp.className='cmp '+(c.net>0?'pos':'neg');
-  cmp.textContent=(c.net>0?'▲ +':'▼ −')+ap.toFixed(ap===Math.round(ap)?0:ap<0.1?3:2)+'% vs today';
-  $('#simMath').innerHTML=
-    '<dt>Extra profit before fees: '+x+' × 20,000</dt><dd>'+F.n(c.gross)+' VND</dd>'+
-    '<dt>MoMo fees: (40 + '+x+') orders × 500 VND (1% of 50,000)</dt><dd>'+F.n(c.fees)+' VND</dd>'+
-    '<dt class="tot">Net change: '+F.n(c.gross)+' − '+F.n(c.fees)+' &nbsp;(same as 19,500 × '+x+' − 20,000)</dt><dd class="tot">'+F.signed(c.net)+'</dd>';
-  var L=58,R=630,T=22,B=206,lo=-38000,hi=90000,y=function(v){return T+(hi-v)/(hi-lo)*(B-T)},band=(R-L)/6,w=44,h='';
-  [-20000,0,20000,40000,60000,80000].forEach(function(v){h+='<line class="'+(v===0?'zero':'grid')+'" x1="'+L+'" x2="'+R+'" y1="'+y(v)+'" y2="'+y(v)+'"/><text x="'+(L-8)+'" y="'+(y(v)+4.5)+'" text-anchor="end">'+(v>0?'+':v<0?'−':'')+Math.abs(v/1000)+(v?'K':'')+'</text>'});
-  h+='<text x="'+R+'" y="'+(y(0)+17)+'" text-anchor="end">0 = today\'s profit</text>';
-  for(var i=0;i<=5;i++){var d=calc(i),cx=L+band*(i+.5),y0=y(0),y1=y(d.net);if(Math.abs(y1-y0)<3)y1=y0+(d.net<0?3:-3);
-    h+='<g class="col'+(i===x?' sel':'')+'" data-x="'+i+'" tabindex="0" role="button" aria-label="'+i+' additional orders: '+F.signed(d.net)+'">'+
-      '<rect class="hit" x="'+(cx-band/2+3)+'" y="'+(T-14)+'" width="'+(band-6)+'" height="'+(B-T+42)+'" rx="8"/>'+
-      '<path class="bar" d="'+barPath(cx-w/2,w,y0,y1)+'" fill="'+(d.net>0?'var(--green)':'var(--red)')+'"/>'+
-      '<text class="v" x="'+cx+'" y="'+(d.net>0?y1-8:y1+18)+'" text-anchor="middle">'+(d.net>0?'+':'−')+F.n(d.net)+'</text>'+
-      '<text class="xl" x="'+cx+'" y="'+(B+20)+'" text-anchor="middle" style="font-size:15px">'+i+'</text></g>'}
-  var bx=L+band*2.5;
-  h+='<text class="callout" x="'+(bx-8)+'" y="'+(y(62000))+'" text-anchor="end">First whole number</text><text class="callout" x="'+(bx-8)+'" y="'+(y(62000)+17)+'" text-anchor="end">that raises profit: 2 orders</text><path class="lead" fill="none" d="M'+bx+' '+(y(62000)-10)+'V'+(y(19000)-26)+'"/><path fill="#fff" d="M'+(bx-5)+' '+(y(19000)-28)+'h10l-5 7z"/>';
-  h+='<text x="'+((L+R)/2)+'" y="'+(B+42)+'" text-anchor="middle">Additional orders per day</text>';
-  $('#chart').innerHTML=h;
-  show('h-sim');
+function amt(v){return v?(v>0?'+':'\u2212')+F.n(v):'0'}
+function renderDebrief(){
+  var T=active(),rev=!!state.revealed;
+  var h='<tr><th>Team</th><th>Market card</th><th>Real demand</th><th>Week 1</th><th>Week 2</th><th>Week 3</th><th>Week 4</th><th>Four weeks, VND</th></tr>';
+  T.forEach(function(t){var R=t.result;
+    h+='<tr><td><b>Team '+t.id+'</b></td><td>'+(t.card?scChip(t.card)+' <span class="muted num">'+SCEN[t.card].range+'</span>':'<span class="muted">No card</span>')+'</td>'+
+      '<td class="num">'+(rev&&R?'<b>'+t.real+'</b> extra a day':'<span class="muted">?</span>')+'</td>'+
+      t.path.map(function(c,i){var w=R&&R.weeks[i];return '<td class="num"><b class="wkc">'+c+'</b>'+(rev&&w?'<span class="'+(w.total>0?'pos':w.total<0?'neg':'muted')+'">'+amt(w.total)+'</span>':'')+'</td>'}).join('')+
+      '<td class="num tot '+(rev&&R?(R.total>0?'pos':R.total<0?'neg':''):'')+'">'+(rev&&R?amt(R.total):'<span class="muted">\u2014</span>')+'</td></tr>'});
+  $('#dbTable').innerHTML=h;
+  $('#revealBtn').hidden=rev;$('#hideBtn').hidden=!rev;$('#dbRules').hidden=!rev;$('#dbWait').hidden=rev;
+  show('h-debrief');
 }
 function render(){
   renderSteps();
@@ -785,10 +730,9 @@ function render(){
   if(state.phase==='lobby')renderLobby();
   else if(state.stage==='r1')renderR1();
   else if(state.stage==='r2')renderR2();
-  else if(state.stage==='r3')renderR3();
-  else if(state.stage==='r4')renderR4();
-  else if(state.stage==='sim')renderSim();
-  else if(state.stage==='talk')show('h-talk');
+  else if(state.stage==='r3'||state.stage==='r4')renderNews();
+  else if(state.stage==='pitch')renderPitch();
+  else if(state.stage==='debrief')renderDebrief();
   else renderTeams();
   paintTimer();
 }
@@ -797,22 +741,15 @@ function render(){
 var dlg=$('#dlg'),pendingOk=null;
 function openDlg(html){$('#dlgBody').innerHTML=html;if(!dlg.open)dlg.showModal()}
 function confirmBox(title,body,ok,danger,fn){pendingOk=fn;openDlg('<h2 id="dlgTitle">'+esc(title)+'</h2><p>'+esc(body)+'</p><div class="acts"><button class="btn" data-dlg="cancel" type="button">Cancel</button><button class="btn '+(danger?'danger':'primary')+'" data-dlg="ok" type="button">'+esc(ok)+'</button></div>')}
-function recRow(attr,id,cur){return '<div class="recrow">'+['A','B','C'].map(function(k){return '<button class="btn" type="button" '+attr+'="'+k+'" data-team="'+id+'" aria-pressed="'+(cur===k?'true':'false')+'"><b>'+k+'</b>'+esc(OPT[k].title)+'</button>'}).join('')+'</div>'}
-function sheetDlg(id){
-  var t=teamById(id);if(!t)return;
-  openDlg('<h2 id="dlgTitle">Team '+id+': Business Decision Sheet</h2><dl class="sheetd">'+
-    '<div><dt>Initial decision</dt><dd'+(t.r1.choice?'>'+esc(optShort(t.r1.choice)):' class="empty">Not recorded')+'</dd></div>'+
-    '<div><dt>Assigned market scenario</dt><dd'+(t.card?'>'+esc(SCEN[t.card].name)+', '+SCEN[t.card].range+' additional orders per day':' class="empty">No card drawn')+'</dd></div>'+
-    '<div><dt>Final decision</dt><dd'+(t.r3.choice?'>'+esc(optShort(t.r3.choice)):' class="empty">Not locked in')+'</dd></div>'+
-    FIELDS.map(function(f){var v=t.r3.fields[f[0]];return '<div><dt>'+esc(f[1])+'</dt><dd'+(v?'>'+esc(v):' class="empty">Not filled in')+'</dd></div>'}).join('')+
-    '</dl><p>Record the final decision for this team:</p>'+recRow('data-rec3',id,t.r3.choice)+
-    '<div class="acts">'+(t.r3.choice?'<button class="btn danger" type="button" data-rec3="none" data-team="'+id+'">Clear the decision</button>':'')+'<button class="btn primary" data-dlg="cancel" type="button">Close</button></div>');
+function recDlg(id,k){
+  var t=teamById(id);if(!t)return;var cur=choiceOf(t,k),n=rnum(k);
+  openDlg('<h2 id="dlgTitle">Team '+id+': week '+n+' decision</h2><p>Use this when a team\u2019s Business Manager is offline. '+(n>1?'With no decision, the team keeps last week\u2019s ('+t.path[n-2]+').':'')+'</p><div class="recrow">'+
+    ['A','B','C'].map(function(c){return '<button class="btn" type="button" data-rec="'+c+'" data-team="'+id+'" data-round="'+k+'" aria-pressed="'+(cur===c?'true':'false')+'"><b>'+c+'</b>'+esc(OPT[c].title)+'</button>'}).join('')+'</div>'+
+    '<div class="acts">'+(cur?'<button class="btn danger" type="button" data-rec="none" data-team="'+id+'" data-round="'+k+'">Clear the decision</button>':'')+'<button class="btn" data-dlg="cancel" type="button">Cancel</button></div>');
 }
 dlg.addEventListener('click',function(e){
   var r=e.target.closest('[data-rec]');
-  if(r){dlg.close();net.send({type:'host:r1',team:+r.dataset.team,choice:r.dataset.rec==='none'?null:r.dataset.rec});return}
-  var r3=e.target.closest('[data-rec3]');
-  if(r3){dlg.close();net.send({type:'host:r3',team:+r3.dataset.team,choice:r3.dataset.rec3==='none'?null:r3.dataset.rec3});return}
+  if(r){dlg.close();net.send({type:'host:decide',round:r.dataset.round,team:+r.dataset.team,choice:r.dataset.rec==='none'?null:r.dataset.rec});return}
   var b=e.target.closest('[data-dlg]');if(!b)return;dlg.close();var f=pendingOk;pendingOk=null;if(b.dataset.dlg==='ok'&&f)f()});
 dlg.addEventListener('close',function(){pendingOk=null});
 
@@ -880,12 +817,12 @@ $('#startBtn').addEventListener('click',function(){
 });
 $('#nextGameBtn').addEventListener('click',function(){confirmBox('Start a new game?','This room closes and a new room opens with a new QR code. Phones in this room get a button to join the new game with the same name. Nothing from this game is kept.','Start a new game',false,function(){if(saved)dropped.push(saved.room);state=null;seen={};net.send({type:'host:next'})})});
 $('#closeBtn').addEventListener('click',function(){confirmBox('Close this room?','Everyone is disconnected and the room code stops working. This cannot be undone.','Close room',true,function(){net.send({type:'host:close'})})});
-$('#lobbyBtn').addEventListener('click',function(){confirmBox('Go back to the lobby?','The current teams, roles, decisions and market cards are thrown away. Players stay in the room and wait for a new start.','Back to lobby',true,function(){net.send({type:'host:lobby'})})});
+$('#lobbyBtn').addEventListener('click',function(){confirmBox('Go back to the lobby?','The current teams, roles, weekly decisions and market cards are thrown away. Players stay in the room and wait for a new start.','Back to lobby',true,function(){net.send({type:'host:lobby'})})});
 $('#lateBtn').addEventListener('click',function(){net.send({type:'host:placeLate'})});
 $('#qrBtn').addEventListener('click',function(){var url=joinUrl();openDlg('<h2 id="dlgTitle">Scan to join</h2><div class="qrbox" style="margin:0 auto">'+qrSvg(url)+'</div><p style="text-align:center;margin-top:.8rem;font-weight:700;color:#fff">'+esc($('#joinUrl').textContent)+'<br>Room code '+esc(state.room)+'</p><p>People who join now wait until you add them to a team.</p><div class="acts"><button class="btn primary" data-dlg="cancel" type="button">Close</button></div>')});
 document.addEventListener('click',function(e){
   var g=e.target.closest('[data-go]');
-  if(g&&state&&state.phase==='started'){audio();if(g.dataset.go!==state.stage&&!(g.dataset.go==='sim'&&state.stage==='talk'&&g.closest('#stepsNav')))net.send({type:'host:stage',stage:g.dataset.go});return}
+  if(g&&state&&state.phase==='started'){audio();if(g.dataset.go!==state.stage)net.send({type:'host:stage',stage:g.dataset.go});return}
   var b=e.target.closest('[data-remove]');if(!b||!state)return;
   var id=b.dataset.remove,p=state.players.filter(function(q){return q.id===id})[0];if(!p)return;
   if(state.phase==='lobby'){net.send({type:'host:remove',id:id});return}
@@ -895,32 +832,24 @@ document.addEventListener('click',function(e){
 /* ---------- actions: rounds ---------- */
 $('#tToggle').addEventListener('click',function(){var t=curTimer();if(!t)return;audio();net.send({type:'host:timer',action:t.running&&Clock.left(t)>0?'pause':'start'})});
 $('#tReset').addEventListener('click',function(){net.send({type:'host:timer',action:'reset'})});
-function closeRound(k,label,next){
-  var miss=active().filter(function(t){return !t[k].choice});
+function closeRound(k){
+  var n=rnum(k),label='Round '+n,miss=active().filter(function(t){return !choiceOf(t,k)});
   var go=function(){net.send({type:'host:round',round:k,closed:true})};
   if(!miss.length){go();return}
-  confirmBox('Close '+label+' now?',(miss.length===1?'Team '+miss[0].id+' has':miss.length+' teams have')+' not locked in a decision yet: '+miss.map(function(t){return 'Team '+t.id}).join(', ')+'. You can still record a decision for them afterwards, or reopen the round.','Close '+label,false,go);
+  confirmBox('Close '+label+' now?',(miss.length===1?'Team '+miss[0].id+' has':miss.length+' teams have')+' not locked in a decision yet: '+miss.map(function(t){return 'Team '+t.id}).join(', ')+'. '+(n>1?'They keep last week\u2019s decision. ':'They count as no MoMo this week. ')+'You can still record a decision for them afterwards, or reopen the round.','Close '+label,false,go);
 }
-$('#closeR1').addEventListener('click',function(){closeRound('r1','Round 1')});
-$('#reopenR1').addEventListener('click',function(){net.send({type:'host:round',round:'r1',closed:false})});
-$('#closeR3').addEventListener('click',function(){closeRound('r3','Round 3')});
-$('#reopenR3').addEventListener('click',function(){net.send({type:'host:round',round:'r3',closed:false})});
-$('#r1Chips').addEventListener('click',function(e){
-  var b=e.target.closest('[data-rec-team]');if(!b)return;var id=+b.dataset.recTeam,t=teamById(id);if(!t)return;
-  var cur=t.r1.choice;
-  openDlg('<h2 id="dlgTitle">Record the decision of Team '+id+'</h2><p>Use this when a team decided on paper or its Business Manager is offline.</p>'+recRow('data-rec',id,cur)+'<div class="acts">'+(cur?'<button class="btn danger" type="button" data-rec="none" data-team="'+id+'">Clear the decision</button>':'')+'<button class="btn" data-dlg="cancel" type="button">Cancel</button></div>');
+document.addEventListener('click',function(e){
+  var c=e.target.closest('[data-close]');if(c&&state){closeRound(c.dataset.close);return}
+  var o=e.target.closest('[data-reopen]');if(o&&state){net.send({type:'host:round',round:o.dataset.reopen,closed:false});return}
+  if(dlg.contains(e.target))return;
+  var r=e.target.closest('[data-rec-team]');if(r&&state)recDlg(+r.dataset.recTeam,r.dataset.round);
 });
+$('#nwTable').addEventListener('keydown',function(e){var r=e.target.closest('[data-rec-team]');if(r&&(e.key==='Enter'||e.key===' ')){e.preventDefault();recDlg(+r.dataset.recTeam,r.dataset.round)}});
 $('#drawBtn').addEventListener('click',function(){var n=nextDraw();if(n){pickTeam=null;net.send({type:'host:draw',team:n.id})}});
 $('#dealBtn').addEventListener('click',function(){pickTeam=null;net.send({type:'host:draw',all:true})});
 $('#board').addEventListener('click',function(e){var b=e.target.closest('[data-pick]');if(b){pickTeam=+b.dataset.pick;renderR2()}});
-$('#reviewBtn').addEventListener('click',function(){
-  var cnt={low:0,mod:0,high:0};active().forEach(function(t){if(t.card)cnt[t.card]++});
-  openDlg('<h2 id="dlgTitle">Assigned scenarios</h2><p>Cards drawn so far: '+cnt.low+' Low, '+cnt.mod+' Moderate, '+cnt.high+' High Demand. '+state.deck.length+' of '+state.deckSize+' cards remain in the deck.</p><div style="overflow-x:auto"><table><tr><th>Team</th><th>Initial decision</th><th>Market scenario</th><th>Additional orders</th></tr>'+
-    active().map(function(t){return '<tr><td><b>Team '+t.id+'</b></td><td>'+(t.r1.choice?esc(optShort(t.r1.choice)):'Not recorded')+'</td><td>'+(t.card?esc(SCEN[t.card].name):'Not drawn')+'</td><td class="num">'+(t.card?SCEN[t.card].range+' per day':'')+'</td></tr>'}).join('')+'</table></div><div class="acts"><button class="btn primary" data-dlg="cancel" type="button">Close</button></div>');
-});
-$('#r3Table').addEventListener('click',function(e){var r=e.target.closest('[data-sheet]');if(r)sheetDlg(+r.dataset.sheet)});
-$('#r3Table').addEventListener('keydown',function(e){var r=e.target.closest('[data-sheet]');if(r&&(e.key==='Enter'||e.key===' ')){e.preventDefault();sheetDlg(+r.dataset.sheet)}});
-$('#printBtn').addEventListener('click',function(){window.print()});
+$('#revealBtn').addEventListener('click',function(){net.send({type:'host:reveal',on:true})});
+$('#hideBtn').addEventListener('click',function(){net.send({type:'host:reveal',on:false})});
 $('#pitchChips').addEventListener('click',function(e){
   var b=e.target.closest('[data-pitch-team]');if(!b)return;var id=+b.dataset.pitchTeam,L=state.pitch.lineup.slice(),p=L.indexOf(id);
   if(p>=0)L.splice(p,1);else if(L.length>=4){openDlg('<h2 id="dlgTitle">Four teams are already selected</h2><p>Remove one first.</p><div class="acts"><button class="btn primary" data-dlg="cancel" type="button">Close</button></div>');return}else L.push(id);
@@ -930,19 +859,7 @@ $('#pStart').addEventListener('click',function(){audio();net.send({type:'host:pi
 $('#pPause').addEventListener('click',function(){net.send({type:'host:pitch',action:'pause'})});
 $('#pReset').addEventListener('click',function(){net.send({type:'host:pitch',action:'reset'})});
 $('#pNext').addEventListener('click',function(){net.send({type:'host:pitch',action:'next'})});
-$('#pSound').addEventListener('click',function(){sound=!sound;try{localStorage.setItem(SOUNDKEY,sound?'on':'off')}catch(e){}if(sound)beep();renderR4()});
-function setX(x){if(!state)return;state.simX=x;renderSim();net.send({type:'host:sim',x:x})}
-$('#simX').addEventListener('input',function(){setX(+this.value)});
-var tip=$('#tip'),chartBox=$('#chartBox');
-function showTip(g){var d=calc(+g.dataset.x),b=g.querySelector('.bar').getBoundingClientRect(),r=chartBox.getBoundingClientRect();
-  tip.innerHTML='<b>'+d.x+' additional order'+(d.x===1?'':'s')+' per day</b>Extra profit before fees: '+F.n(d.gross)+' VND<br>MoMo fees on '+d.momo+' orders: '+F.n(d.fees)+' VND<br>Net change: '+F.signed(d.net);
-  tip.hidden=false;tip.style.left=Math.max(110,Math.min(r.width-110,b.left+b.width/2-r.left))+'px';tip.style.top=(Math.min(b.top,b.bottom-10)-r.top-30)+'px'}
-$('#chart').addEventListener('click',function(e){var g=e.target.closest('.col');if(g)setX(+g.dataset.x)});
-$('#chart').addEventListener('pointerover',function(e){var g=e.target.closest('.col');if(g)showTip(g)});
-$('#chart').addEventListener('pointerleave',function(){tip.hidden=true});
-$('#chart').addEventListener('focusin',function(e){var g=e.target.closest('.col');if(g)showTip(g)});
-$('#chart').addEventListener('focusout',function(){tip.hidden=true});
-$('#chart').addEventListener('keydown',function(e){var g=e.target.closest('.col');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();setX(+g.dataset.x)}});
+$('#pSound').addEventListener('click',function(){sound=!sound;try{localStorage.setItem(SOUNDKEY,sound?'on':'off')}catch(e){}if(sound)beep();renderPitch()});
 $('#fullBtn').addEventListener('click',function(){
   var d=document,el=d.documentElement;
   try{if(d.fullscreenElement||d.webkitFullscreenElement)(d.exitFullscreen||d.webkitExitFullscreen).call(d);else{var r=(el.requestFullscreen||el.webkitRequestFullscreen).call(el);if(r&&r.catch)r.catch(function(){})}}catch(err){}
