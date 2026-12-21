@@ -672,7 +672,10 @@ function renderNews(){
   var k=state.stage,n=rnum(k),done=closedR(k),T=active(),N=NEWS[k],i;
   $('#nwKicker').textContent=(done?'Round '+n+' is closed':'Round '+n+' of 4: '+lockedIn(k)+' of '+T.length+' teams have locked in')+' \u00b7 Week '+n;
   $('#nwTitle').textContent=done?'Week '+n+' decisions':n===4?'Final week: keep your decision or change it?':'Keep your decision or change it?';
-  $('#nwFlash').textContent=N.flash;$('#nwText').textContent=N.host;
+  // Round 3: teams decide first; the fee news appears only once the round is closed
+  var quiet=k==='r3'&&!done;
+  $('#nwFlash').hidden=quiet;$('#nwChange').hidden=quiet;
+  $('#nwFlash').textContent=N.flash;$('#nwText').textContent=quiet?'Week 3. Every team has its market card and its week 2 result. Teams decide now; this week\u2019s news comes when you close the round.':N.host;
   $('#nwChange').innerHTML=k==='r3'?'<span>MoMo fee on every MoMo order</span><b class="num">1%</b><i>to</i><b class="num now">2%</b>'
     :'<span>Instant payment at rush hour</span><b>MoMo only</b><i>to</i><b class="now">MoMo and bank QR</b>';
   var c=$('#nwClose'),r=$('#nwReopen'),x=$('#nwNext');

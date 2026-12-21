@@ -296,7 +296,7 @@ function wkCls(v){return v>0?'pos':v<0?'neg':''}
 function wkNum(v){return v?F.signed(v):'No change'}
 function wkWhy(s,i,v){var c=s.path[i];if(c==='A')return 'No MoMo this week: profit as usual.';
   var p='Week profit VND '+F.n(BASE_WEEK+v)+' (usual: '+F.n(BASE_WEEK)+').';
-  return i===0?'Launch week: 40 orders switched to MoMo, no new customers yet. '+p:i===1?'New customers start to come, as your card says. '+p:p}
+  return i===0?'Launch week: 40 orders switched to MoMo, no new customers yet. '+p:i===1?'New customers start to come, as your card says. '+p:i===2?'MoMo raised its fee to 2% this week. '+p:p}
 function optButtons(sel,final,disabled,votes,prev,last4,first){
   return ['A','B','C'].map(function(k){
     var who=(votes||[]).filter(function(v){return v.pick===k}).map(function(v){return '<span class="'+(v.you?'me':'')+'">'+(v.you?'You':esc(v.name))+'</span>'}).join('');
@@ -331,11 +331,13 @@ function renderRole(s){
 function renderRound(s){
   var k=s.stage,n=+k.charAt(1),r=s.rounds[k],closed=!!(s.closed&&s.closed[k]),locked=!!r.choice,needCard=k!=='r1'&&!s.card,prev=n>1?s.path[n-2]:null,i;
   $('#rdKicker').textContent=(closed?'Round '+n+' is closed':'Round '+n+' of 4')+' \u00b7 Week '+n;
-  $('#rdFlash').hidden=k==='r1';if(k!=='r1')$('#rdFlash').textContent=NEWS[k].flash;
-  $('#rdTitle').textContent=k==='r1'?'Should Campus Caf\u00e9 accept MoMo?':NEWS[k].phone;
-  $('#rdTitle').className=k==='r1'?'':'news';
-  $('#rdFee').innerHTML='<b>'+(n<3?'1%':'2%')+'</b> fee on every MoMo order';
-  $('#figMomo').innerHTML=[['Existing orders switching to MoMo','40 per day'],['Potential additional orders','0\u20135 per day'],['MoMo transaction fee',n<3?'1%':'2% (was 1%)'],['Pilot cost','VND 5,000 a week']].map(function(x){return '<dt>'+x[0]+'</dt><dd>'+x[1]+'</dd>'}).join('');
+  // Round 3: teams decide first; the fee news comes only when the host closes the round
+  var quiet=k==='r1'||(k==='r3'&&!closed),fee2=n>3||(k==='r3'&&closed);
+  $('#rdFlash').hidden=quiet;if(!quiet)$('#rdFlash').textContent=NEWS[k].flash;
+  $('#rdTitle').textContent=k==='r1'?'Should Campus Caf\u00e9 accept MoMo?':quiet?'Week 3: keep your decision or change it?':NEWS[k].phone;
+  $('#rdTitle').className=quiet?'':'news';
+  $('#rdFee').innerHTML='<b>'+(fee2?'2%':'1%')+'</b> fee on every MoMo order';
+  $('#figMomo').innerHTML=[['Existing orders switching to MoMo','40 per day'],['Potential additional orders','0\u20135 per day'],['MoMo transaction fee',fee2?'2% (was 1%)':'1%'],['Pilot cost','VND 5,000 a week']].map(function(x){return '<dt>'+x[0]+'</dt><dd>'+x[1]+'</dd>'}).join('');
   // Round 2: the team's market card turns over when the host draws it
   var c=s.card,fl=$('#pFlip'),sig=c?s.team.id+':'+c:'';
   $('#rdCard').hidden=k!=='r2';

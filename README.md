@@ -27,7 +27,7 @@ Cả ván dài khoảng 25 phút: 4 round, mỗi round là **một tuần** củ
 | Teams | | Bảng đội và vai. Xếp người vào trễ. | Số đội, vai của mình, tên đồng đội |
 | Round 1 (tuần 1) | Tình huống và đề nghị của MoMo, phí 1% | Tình huống, số liệu, ba lựa chọn. Đồng hồ 3 phút chạy khi bấm ▶. | Chạm A/B/C, Manager bấm Lock in |
 | Round 2 (tuần 2) | Tin "Rush hour" và thẻ thị trường | Tin, ba loại thẻ, tên đội dưới thẻ của mình. Host bốc thẻ. | Thẻ tự lật khi host bốc tới đội mình, kèm kết quả tuần 2 theo quyết định ở Round 1. Không chọn lại. |
-| Round 3 (tuần 3) | Phí tăng từ 1% lên 2% | Tin, bảng các đội với quyết định những tuần trước | Giữ hay đổi |
+| Round 3 (tuần 3) | Đội chọn trước; khi host đóng round mới báo phí tăng từ 1% lên 2%, và tuần 3 tính theo 2% | Tin, bảng các đội với quyết định những tuần trước | Giữ hay đổi |
 | Round 4 (tuần 4) | QR ngân hàng cũng xác nhận ngay | Như Round 3 | Quyết định tuần cuối |
 | Pitch | | Chọn tối đa 4 đội, đồng hồ 60 giây, Start / Pause / Reset / Next Team, âm báo hết giờ | Đội đang pitch, đồng hồ, bốn phần của bài pitch; đội pitch thấy bốn quyết định của mình |
 | Debrief | | Nút **Reveal real demand and results**, bảng kết quả các đội, nút **Start a new game** | Nhu cầu thật, kết quả từng tuần và tổng bốn tuần của đội mình |
