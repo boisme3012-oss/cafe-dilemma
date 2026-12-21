@@ -19,14 +19,14 @@ Mỗi lần đẩy code lên nhánh `main`, Render và Netlify tự cập nhật
 
 Cả ván dài khoảng 25 phút: 4 round, mỗi round là **một tuần** của quán và dài 3 phút, rồi 5 phút pitch và 5 phút debrief. Thanh trên cùng của trang host có bảy bước: **Teams, Round 1, Round 2, Round 3, Round 4, Pitch, Debrief**. Bấm bước nào cũng được, không phải chờ đồng hồ, nên khi demo ngắn chỉ cần bấm qua nhanh. Nút ▶ / ⏸ / ↺ cạnh đồng hồ để chạy, dừng, đặt lại.
 
-Mỗi round đội trả lời cùng một câu: tuần này **A (không dùng MoMo)**, **B (dùng MoMo)** hay **C (chạy thử)**. Không có phần gõ chữ. Thành viên chạm để đề xuất, chỉ Business Manager chốt. Đội nào không chốt thì giữ quyết định của tuần trước (tuần 1 mặc định là A).
+Đội quyết định ba lần, ở Round 1, 3 và 4: **A (không dùng MoMo)**, **B (dùng MoMo)** hay **C (chạy thử)**. Quyết định ở Round 1 áp dụng cho cả tuần 1 và tuần 2; Round 2 chỉ để nhận thẻ thị trường và xem kết quả tuần 2, không chọn lại. Không có phần gõ chữ. Thành viên chạm để đề xuất, chỉ Business Manager chốt. Đội nào không chốt thì giữ quyết định của tuần trước (Round 1 mặc định là A).
 
 | Bước | Điều mới của tuần | Màn hình host | Điện thoại |
 |---|---|---|---|
 | Phòng chờ | | Mã QR, danh sách tên, chọn số đội, nút Start | Nhập tên, Join, chờ |
 | Teams | | Bảng đội và vai. Xếp người vào trễ. | Số đội, vai của mình, tên đồng đội |
 | Round 1 (tuần 1) | Tình huống và đề nghị của MoMo, phí 1% | Tình huống, số liệu, ba lựa chọn. Đồng hồ 3 phút chạy khi bấm ▶. | Chạm A/B/C, Manager bấm Lock in |
-| Round 2 (tuần 2) | Tin "Rush hour" và thẻ thị trường | Tin, ba loại thẻ, tên đội dưới thẻ của mình. Host bốc thẻ. | Thẻ tự lật khi host bốc tới đội mình, rồi giữ hay đổi quyết định |
+| Round 2 (tuần 2) | Tin "Rush hour" và thẻ thị trường | Tin, ba loại thẻ, tên đội dưới thẻ của mình. Host bốc thẻ. | Thẻ tự lật khi host bốc tới đội mình, kèm kết quả tuần 2 theo quyết định ở Round 1. Không chọn lại. |
 | Round 3 (tuần 3) | Phí tăng từ 1% lên 2% | Tin, bảng các đội với quyết định những tuần trước | Giữ hay đổi |
 | Round 4 (tuần 4) | QR ngân hàng cũng xác nhận ngay | Như Round 3 | Quyết định tuần cuối |
 | Pitch | | Chọn tối đa 4 đội, đồng hồ 60 giây, Start / Pause / Reset / Next Team, âm báo hết giờ | Đội đang pitch, đồng hồ, bốn phần của bài pitch; đội pitch thấy bốn quyết định của mình |
@@ -42,7 +42,7 @@ Cách tính kết quả (công thức chỉ hiện ở Debrief; kết quả từ
 Chi tiết:
 
 - **Khi round còn mở**, host chỉ thấy đội nào đã chốt, không thấy chọn gì. **Close Round** thì hiện quyết định. Host ghi thay được quyết định cho một đội (bấm tên đội hoặc dòng của đội).
-- **Round 2.** Bộ bài được xáo một lần lúc bấm Start: 3 Low, 4 Moderate, 3 High Demand. Mỗi đội đúng một thẻ, không rút lại. Chỉ host bốc: **Draw card for Team N** hoặc **Deal all remaining cards**. Đội chỉ chốt được sau khi có thẻ. Khi mọi đội có thẻ, đồng hồ 3 phút tự chạy. Round 3 và 4 thì đồng hồ tự chạy khi vào round.
+- **Round 2.** Bộ bài được xáo một lần lúc bấm Start: 3 Low, 4 Moderate, 3 High Demand. Mỗi đội đúng một thẻ, không rút lại. Chỉ host bốc: **Draw card for Team N** hoặc **Deal all remaining cards**. Round này không có quyết định. Khi mọi đội có thẻ, đồng hồ 3 phút tự chạy. Round 3 và 4 thì đồng hồ tự chạy khi vào round.
 - **Pitch.** Không có bảng xếp hạng, không chọn đội thắng.
 - **Debrief.** Bảng liệt kê các đội theo số đội, không xếp hạng, không chấm đúng sai và không hiện câu hỏi nào. Mọi con số là giả định, không phải biểu phí thật của MoMo.
 

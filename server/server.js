@@ -35,6 +35,8 @@ const moved = new Map();   // old room code -> { next, at }: phones that come ba
 // r1 to r4 are the four decision rounds: each one is a week at the café.
 const STAGES = ['roles', 'r1', 'r2', 'r3', 'r4', 'pitch', 'debrief'];
 const ROUNDS = game.ROUNDS;
+// Round 2 only deals the market cards: week 2 runs on the Round 1 decision.
+const DECIDE = ['r1', 'r3', 'r4'];
 const TIMER_SEC = { r1: 180, r2: 180, r3: 180, r4: 180, pitch: 60, debrief: 300 };
 const CHOICES = ['A', 'B', 'C'];
 const CARDS = ['low', 'mod', 'high'];
@@ -77,7 +79,7 @@ function resetGame(room) {
   room.pitch = { lineup: [], idx: 0 };
   room.revealed = false;
 }
-function choicesOf(team) { return ROUNDS.map((k) => (team.rounds && team.rounds[k] ? team.rounds[k].choice : null)); }
+function choicesOf(team) { return ROUNDS.map((k) => (DECIDE.includes(k) && team.rounds && team.rounds[k] ? team.rounds[k].choice : null)); }
 function resultOf(team) { return game.result(choicesOf(team), team.real); }
 function teamOf(room, p) { return room.teams.find((t) => t.id === p.team) || null; }
 function managerOf(team) { return team.members.find((m) => m.roles.includes('manager')) || null; }
@@ -213,7 +215,8 @@ function playerView(room, p) {
   const at = STAGES.indexOf(room.stage), done = ROUNDS.filter((k) => STAGES.indexOf(k) < at);
   if (team.card && done.some((k, i) => view.path[i] === 'C')) view.pilot = { real: team.real };
   // Once a week is closed the team sees what that week earned. Week 1 needs no card: it is the same for every team.
-  view.weekly = ROUNDS.map((k, i) => (room.closed[k] ? game.weekFor(i, view.path[i], team.real) : null));
+  // Week 2 has no decision of its own: it runs on the Round 1 decision, and its result shows as soon as the team has its card.
+  view.weekly = ROUNDS.map((k, i) => ((k === 'r2' ? !!team.card && room.closed.r1 : room.closed[k]) ? game.weekFor(i, view.path[i], team.real) : null));
   if (room.revealed && (room.stage === 'debrief')) { view.real = team.real; view.result = resultOf(team); }
   return view;
 }
@@ -456,7 +459,7 @@ const handlers = {
   },
   // Record (or clear) a team's decision for a round, e.g. for an offline Business Manager.
   'host:decide'(ws, m) {
-    const room = startedRoom(ws); if (!room || !ROUNDS.includes(m.round)) return;
+    const room = startedRoom(ws); if (!room || !DECIDE.includes(m.round)) return;
     const team = room.teams.find((t) => t.id === m.team); if (!team) return;
     if (m.choice !== null && !CHOICES.includes(m.choice)) return;
     ensureRound(room);
@@ -545,7 +548,7 @@ const handlers = {
   // In each of the four rounds every member can recommend an option; only the Business Manager locks in the team decision.
   vote(ws, m) {
     const s = seat(ws); if (!s) return;
-    const k = s.room.stage; if (!ROUNDS.includes(k) || s.room.closed[k] || s.team.rounds[k].choice) return;
+    const k = s.room.stage; if (!DECIDE.includes(k) || s.room.closed[k] || s.team.rounds[k].choice) return;
     if (k !== 'r1' && !s.team.card) return;
     const votes = s.team.rounds[k].votes;
     if (m.pick === null) delete votes[s.p.id]; else if (CHOICES.includes(m.pick)) votes[s.p.id] = m.pick; else return;
@@ -554,7 +557,8 @@ const handlers = {
   lock(ws, m) {
     const s = seat(ws); if (!s) return;
     const k = s.room.stage;
-    if (!ROUNDS.includes(k) || s.room.closed[k]) return fail(ws, 'round_closed', 'This round is closed.');
+    if (k === 'r2') return fail(ws, 'no_decision', 'Round 2 has no decision. Your Round 1 decision runs for week 2.');
+    if (!DECIDE.includes(k) || s.room.closed[k]) return fail(ws, 'round_closed', 'This round is closed.');
     if (!s.isManager) return fail(ws, 'not_manager', 'Only the Business Manager can lock in the team decision.');
     if (k !== 'r1' && !s.team.card) return fail(ws, 'no_card', 'Wait for the host to draw your team\u2019s card.');
     const r = s.team.rounds[k];
