@@ -30,14 +30,14 @@ Cả ván dài khoảng 25 phút: 4 round, mỗi round là **một tuần** củ
 | Round 3 (tuần 3) | Đội chọn trước; khi host đóng round mới báo phí tăng từ 1% lên 2%, và tuần 3 tính theo 2% | Tin, bảng các đội với quyết định những tuần trước | Giữ hay đổi |
 | Round 4 (tuần 4) | QR ngân hàng cũng xác nhận ngay | Như Round 3 | Quyết định tuần cuối |
 | Pitch | | Bấm ô trống để thêm đội (tối đa 4), bấm vào một đội để đưa đội đó lên pitch và hiện tóm tắt bốn tuần của đội; đồng hồ 60 giây, Start / Pause / Reset / Next Team, âm báo hết giờ | Đội đang pitch, đồng hồ, bốn phần của bài pitch; đội pitch thấy bốn quyết định của mình |
-| Debrief | | Nút **Reveal real demand and results**, bảng kết quả các đội, nút **Start a new game** | Nhu cầu thật, kết quả từng tuần và tổng bốn tuần của đội mình |
+| Debrief | | Nút **Reveal results**, bảng kết quả các đội, nút **Start a new game** | Nhu cầu thật, kết quả từng tuần và tổng bốn tuần của đội mình |
 
 Cách tính kết quả (công thức chỉ hiện ở Debrief; kết quả từng tuần của đội hiện trên điện thoại của đội ngay khi host đóng round đó):
 
 - Mỗi thẻ thị trường ghi rõ một con số đơn thêm mỗi ngày khi quán dùng MoMo: Low +1, Moderate +2, High +4. Không còn khoảng và không còn con số bị giấu.
-- Một ngày có MoMo: `(nhu cầu thật + đơn rush hour) × 20.000 − (40 + nhu cầu thật + đơn rush hour) × 50.000 × phí`.
+- Một ngày có MoMo: `(số trên thẻ + đơn rush hour) × 20.000 − (40 + số trên thẻ + đơn rush hour) × 50.000 × phí`.
 - Tuần 1 là tuần ra mắt: chỉ có 40 đơn cũ chuyển sang MoMo, chưa có đơn mới, nên B = −140.000 đồng và C = −145.000 đồng cho mọi đội. Tuần 2: phí 1%, có đơn theo thẻ và rush hour +1 đơn. Tuần 3: phí 2%, rush hour +1 đơn. Tuần 4: phí 2%, hết lợi thế rush hour.
-- A = 0. B = con số trên. Kết quả tuần = một ngày × 7. C = B trừ 5.000 đồng cho cả tuần chạy thử, đổi lại đội được biết nhu cầu thật của mình từ round sau.
+- A = 0. B = con số trên. Kết quả tuần = một ngày × 7. C là chạy thử: như B rồi trừ 5.000 đồng cho mỗi tuần chạy thử.
 
 Chi tiết:
 
@@ -123,11 +123,11 @@ Chạy server trên máy thử, một trang host và các điện thoại giả 
 | Phòng chờ và chia vai với 40 người (4 trình duyệt và 36 kết nối giả lập): Join, tên trùng, sai mã, chia 10 đội đủ 4 vai, vào trễ, xóa người, Close room | 17/17 đạt |
 | Cả ván chơi với 8 điện thoại (2 đội), từ Round 1 tới Debrief, rồi Start a new game, rồi phòng 10 đội | 24/24 đạt |
 | Mỗi round: đồng hồ 3 phút khớp giữa host và điện thoại; chỉ Manager chốt được; host không thấy đáp án khi round còn mở; host ghi thay | Đạt |
-| Round 2: chỉ host bốc thẻ; đội chỉ chốt sau khi có thẻ; nhu cầu thật nằm trong khoảng của thẻ và không lộ ra; đội đã chạy thử thấy nhu cầu thật của mình | Đạt |
+| Round 2: chỉ host bốc thẻ; không có quyết định; mỗi thẻ ghi một con số (Low +1, Moderate +2, High +4) và kết quả tuần 2 hiện ngay khi thẻ lật | Đạt |
 | Đội không chốt thì giữ quyết định tuần trước | Đạt |
 | Round 3 và 4: tin mới hiện trên cả hai màn hình, phí đổi thành 2%, đồng hồ tự chạy | Đạt |
 | Pitch: thứ tự pitch, đồng hồ 60 giây khớp; điện thoại của mọi đội có bảng tóm tắt bốn tuần (tình huống, lựa chọn, kết quả); màn hình host hiện tình huống và lựa chọn từng tuần của đội đang pitch, không hiện kết quả | Đạt |
-| Đóng round nào thì đội thấy kết quả tuần đó trên điện thoại; trước Debrief không lộ công thức, điểm hòa vốn và nhu cầu thật; màn hình host không hiện kết quả | Đạt |
+| Đóng round nào thì đội thấy kết quả tuần đó trên điện thoại; trước Debrief không lộ công thức và điểm hòa vốn; màn hình host không hiện kết quả | Đạt |
 | Debrief: kết quả ẩn tới khi host bấm Reveal; số trên host và điện thoại khớp với cách tính ở trên; không xếp hạng, không câu hỏi | Đạt |
 | Tải lại trang và tắt/bật lại server giữa ván: giữ nguyên bước, thẻ, quyết định, kết quả | Đạt |
 | Mọi màn hình host vừa khung 1280 × 720 với 2 đội và 10 đội | Đạt |
