@@ -456,7 +456,7 @@ dialog dl.sheetd{display:grid;gap:.5rem;margin:.6rem 0}dialog dl.sheetd dt{font-
     <div class="dbrules" id="dbRules" hidden>
       <div class="panel"><h3>A day with MoMo on</h3><p>Extra orders × VND 20,000 profit, minus the fee on every MoMo order (40 switching orders + the extra ones).</p></div>
       <div class="panel"><h3>What changed each week</h3><p class="num">Week 1: launch week, no new orders yet. Weeks 2–3: faster checkout adds 1 order a day. Week 4: no longer. Fee 1% in weeks 1–2 (VND 500 an order), 2% in weeks 3–4.</p></div>
-      <div class="panel"><h3>The three options</h3><p class="num">A: no MoMo that week, no change. B: MoMo on. C: a pilot at half scale, half of B minus VND 5,000 for that week. Only as a first step into MoMo.</p></div>
+      <div class="panel"><h3>The three options</h3><p class="num">A: no MoMo that week, no change. B: MoMo on. C: a pilot, same as B minus VND 5,000 for that week.</p></div>
     </div>
     <p class="fine">Teams are listed by number, not ranked: compare each team's decisions with its own card. All figures are hypothetical, not MoMo's actual pricing.</p>
   </section>
@@ -745,8 +745,8 @@ function openDlg(html){$('#dlgBody').innerHTML=html;if(!dlg.open)dlg.showModal()
 function confirmBox(title,body,ok,danger,fn){pendingOk=fn;openDlg('<h2 id="dlgTitle">'+esc(title)+'</h2><p>'+esc(body)+'</p><div class="acts"><button class="btn" data-dlg="cancel" type="button">Cancel</button><button class="btn '+(danger?'danger':'primary')+'" data-dlg="ok" type="button">'+esc(ok)+'</button></div>')}
 function recDlg(id,k){
   var t=teamById(id);if(!t)return;var cur=choiceOf(t,k),n=rnum(k);
-  openDlg('<h2 id="dlgTitle">Team '+id+': week '+n+' decision</h2><p>Use this when a team\u2019s Business Manager is offline. '+(n>1?(t.path[n-2]==='C'?'With no decision, the team\u2019s pilot ends and it has no MoMo.':'With no decision, the team keeps last week\u2019s ('+t.path[n-2]+').'):'')+'</p><div class="recrow">'+
-    ((t.opts&&t.opts[k])||['A','B','C']).map(function(c){return '<button class="btn" type="button" data-rec="'+c+'" data-team="'+id+'" data-round="'+k+'" aria-pressed="'+(cur===c?'true':'false')+'"><b>'+c+'</b>'+esc(OPT[c].title)+'</button>'}).join('')+'</div>'+
+  openDlg('<h2 id="dlgTitle">Team '+id+': week '+n+' decision</h2><p>Use this when a team\u2019s Business Manager is offline. '+(n>1?'With no decision, the team keeps last week\u2019s ('+t.path[n-2]+').':'')+'</p><div class="recrow">'+
+    ['A','B','C'].map(function(c){return '<button class="btn" type="button" data-rec="'+c+'" data-team="'+id+'" data-round="'+k+'" aria-pressed="'+(cur===c?'true':'false')+'"><b>'+c+'</b>'+esc(OPT[c].title)+'</button>'}).join('')+'</div>'+
     '<div class="acts">'+(cur?'<button class="btn danger" type="button" data-rec="none" data-team="'+id+'" data-round="'+k+'">Clear the decision</button>':'')+'<button class="btn" data-dlg="cancel" type="button">Cancel</button></div>');
 }
 dlg.addEventListener('click',function(e){

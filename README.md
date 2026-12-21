@@ -37,7 +37,7 @@ Cách tính kết quả (công thức chỉ hiện ở Debrief; kết quả từ
 - Mỗi thẻ thị trường có một **nhu cầu thật** nằm trong khoảng của thẻ (Low 0 hoặc 1, Moderate 2 hoặc 3, High 4 hoặc 5 đơn thêm mỗi ngày), server chọn ngẫu nhiên lúc bốc thẻ. Màn hình host giấu con số này tới Debrief.
 - Một ngày có MoMo: `(nhu cầu thật + đơn rush hour) × 20.000 − (40 + nhu cầu thật + đơn rush hour) × 50.000 × phí`.
 - Tuần 1 là tuần ra mắt: chỉ có 40 đơn cũ chuyển sang MoMo, chưa có đơn mới, nên B = −140.000 đồng và C = −145.000 đồng cho mọi đội. Tuần 2: phí 1%, có đơn theo thẻ và rush hour +1 đơn. Tuần 3: phí 2%, rush hour +1 đơn. Tuần 4: phí 2%, hết lợi thế rush hour.
-- A = 0. B = con số trên. Kết quả tuần = một ngày × 7. C là chạy thử ở quy mô một nửa: bằng một nửa kết quả của B rồi trừ 5.000 đồng cho mỗi tuần chạy thử, và đội được biết nhu cầu thật của mình ở round sau. C chỉ là bước đầu vào MoMo: chọn được ở Round 1, hoặc ở Round 3 nếu đội đã chọn A ở Round 1; Round 4 chỉ còn A hoặc B. Chạy thử hết hạn mà đội không chốt gì thì quán quay về không dùng MoMo.
+- A = 0. B = con số trên. Kết quả tuần = một ngày × 7. C = B trừ 5.000 đồng cho cả tuần chạy thử, đổi lại đội được biết nhu cầu thật của mình từ round sau.
 
 Chi tiết:
 
@@ -121,7 +121,7 @@ Chạy server trên máy thử, một trang host và các điện thoại giả 
 | Phần | Kết quả |
 |---|---|
 | Phòng chờ và chia vai với 40 người (4 trình duyệt và 36 kết nối giả lập): Join, tên trùng, sai mã, chia 10 đội đủ 4 vai, vào trễ, xóa người, Close room | 17/17 đạt |
-| Cả ván chơi với 8 điện thoại (2 đội), từ Round 1 tới Debrief, rồi Start a new game, rồi phòng 10 đội | 26/26 đạt |
+| Cả ván chơi với 8 điện thoại (2 đội), từ Round 1 tới Debrief, rồi Start a new game, rồi phòng 10 đội | 24/24 đạt |
 | Mỗi round: đồng hồ 3 phút khớp giữa host và điện thoại; chỉ Manager chốt được; host không thấy đáp án khi round còn mở; host ghi thay | Đạt |
 | Round 2: chỉ host bốc thẻ; đội chỉ chốt sau khi có thẻ; nhu cầu thật nằm trong khoảng của thẻ và không lộ ra; đội đã chạy thử thấy nhu cầu thật của mình | Đạt |
 | Đội không chốt thì giữ quyết định tuần trước | Đạt |

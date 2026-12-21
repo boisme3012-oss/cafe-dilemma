@@ -70,26 +70,22 @@ for (let n = 1; n <= 80; n++) {
     assert.strictEqual(g.dailyFor(w, 'A', r), 0);
     assert.strictEqual(Math.round(g.dailyFor(w, 'B', r)), on[w][r]);
     assert.strictEqual(Math.round(g.weekFor(w, 'B', r)), on[w][r] * 7);
-    assert.strictEqual(Math.round(g.weekFor(w, 'C', r)), on[w][r] * 7 / 2 - 5000, 'a pilot runs at half scale and costs VND 5,000 for the week');
+    assert.strictEqual(Math.round(g.weekFor(w, 'C', r)), on[w][r] * 7 - 5000, 'a pilot costs VND 5,000 for the week');
     assert.strictEqual(g.weekFor(w, 'A', r), 0);
   }
   const allB = [-570500, -168000, 234500, 637000, 1039500, 1442000];
   // launch week: the same for every team, known without a market card; later weeks need the card
-  assert.strictEqual(g.weekFor(0, 'B', null), -140000); assert.strictEqual(g.weekFor(0, 'C', undefined), -75000); assert.strictEqual(g.weekFor(0, 'A', null), 0);
+  assert.strictEqual(g.weekFor(0, 'B', null), -140000); assert.strictEqual(g.weekFor(0, 'C', undefined), -145000); assert.strictEqual(g.weekFor(0, 'A', null), 0);
   assert.strictEqual(g.weekFor(1, 'B', null), null); assert.strictEqual(g.weekFor(2, 'C', undefined), null); assert.strictEqual(g.weekFor(3, 'A', null), 0);
   for (let r = 0; r <= 5; r++) assert.strictEqual(g.result(['B', 'B', 'B', 'B'], r).total, allB[r]);
   for (let r = 0; r <= 5; r++) assert.strictEqual(g.result(['A', 'A', 'A', 'A'], r).total, 0, 'never accepting changes nothing');
   assert.strictEqual(g.result(['B', 'B', 'A', null], 1).total, -7000);
-  assert.strictEqual(g.result(['C', 'B', 'B', 'A'], 2).total, 173750);
+  assert.strictEqual(g.result(['C', 'B', 'B', 'A'], 2).total, 243500);
   assert.strictEqual(g.result(['B', 'B', 'B', 'B'], null), null, 'no result without a market card');
-  assert.deepStrictEqual(g.effective([null, 'C', null, 'A']), ['A', 'A', 'A', 'A'], 'Round 2 has no decision of its own; Round 1 defaults to A');
-  assert.deepStrictEqual(g.effective(['C', null, null, null]), ['C', 'C', 'A', 'A'], 'a pilot is not renewed by itself');
-  assert.deepStrictEqual(g.effective(['A', null, 'C', null]), ['A', 'A', 'C', 'A'], 'a team that waited may run its pilot in Round 3');
-  assert.deepStrictEqual(g.effective(['B', null, 'C', 'C']), ['B', 'B', 'B', 'B'], 'no pilot after MoMo was already on, and never in Round 4');
-  assert.deepStrictEqual([g.allowed(0), g.allowed(1), g.allowed(2, 'A'), g.allowed(2, 'B'), g.allowed(2, 'C'), g.allowed(3, 'A')], [['A', 'B', 'C'], [], ['A', 'B', 'C'], ['A', 'B'], ['A', 'B'], ['A', 'B']]);
+  assert.deepStrictEqual(g.effective([null, 'C', null, 'A']), ['A', 'C', 'C', 'A'], 'a week without a decision keeps the one before; week 1 defaults to A');
   assert.deepStrictEqual(g.effective(['B', null, null, null]), ['B', 'B', 'B', 'B']);
   const w = g.result(['B', 'C', 'A', 'B'], 3);
-  assert.deepStrictEqual(w.weeks.map((x) => x.total), [-140000, 406000, 0, 119000]); assert.strictEqual(w.total, 385000);
+  assert.deepStrictEqual(w.weeks.map((x) => x.total), [-140000, 401000, 0, 119000]); assert.strictEqual(w.total, 380000);
   for (const [card, [lo, hi]] of Object.entries(g.RANGE)) {
     const seen = new Set();
     for (let i = 0; i < 400; i++) { const v = g.realFor(card); assert.ok(v >= lo && v <= hi, 'real demand stays inside the card range'); seen.add(v); }
