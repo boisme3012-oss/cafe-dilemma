@@ -80,6 +80,8 @@ function resetGame(room) {
   room.revealed = false;
 }
 function choicesOf(team) { return ROUNDS.map((k) => (DECIDE.includes(k) && team.rounds && team.rounds[k] ? team.rounds[k].choice : null)); }
+// The options a team may pick in a round: the pilot is only a first step into MoMo (see game.allowed).
+function optionsFor(team, k) { return game.allowed(ROUNDS.indexOf(k), game.effective(choicesOf(team))[0]); }
 function resultOf(team) { return game.result(choicesOf(team), team.real); }
 function teamOf(room, p) { return room.teams.find((t) => t.id === p.team) || null; }
 function managerOf(team) { return team.members.find((m) => m.roles.includes('manager')) || null; }
@@ -171,7 +173,8 @@ function hostView(room) {
       const rounds = {};
       ROUNDS.forEach((k) => { const r = (t.rounds && t.rounds[k]) || freshRound(); rounds[k] = { choice: r.choice, by: r.by, votes: Object.assign({}, r.votes) }; });
       return { id: t.id, members: t.members.map((m) => ({ id: m.id, roles: m.roles })), rounds, card: t.card || null,
-        real: Number.isInteger(t.real) ? t.real : null, path: game.effective(choicesOf(t)), result: resultOf(t) };
+        real: Number.isInteger(t.real) ? t.real : null, path: game.effective(choicesOf(t)), result: resultOf(t),
+        opts: { r1: optionsFor(t, 'r1'), r3: optionsFor(t, 'r3'), r4: optionsFor(t, 'r4') } };
     }),
     lan: lanAddresses(), port: PORT,
   };
@@ -210,6 +213,7 @@ function playerView(room, p) {
     };
   });
   view.path = game.effective(choicesOf(team));
+  view.options = optionsFor(team, room.stage);
   view.card = team.card || null;
   // A pilot week tells the team its real demand in the following round.
   const at = STAGES.indexOf(room.stage), done = ROUNDS.filter((k) => STAGES.indexOf(k) < at);
@@ -461,7 +465,7 @@ const handlers = {
   'host:decide'(ws, m) {
     const room = startedRoom(ws); if (!room || !DECIDE.includes(m.round)) return;
     const team = room.teams.find((t) => t.id === m.team); if (!team) return;
-    if (m.choice !== null && !CHOICES.includes(m.choice)) return;
+    if (m.choice !== null && !optionsFor(team, m.round).includes(m.choice)) return;
     ensureRound(room);
     team.rounds[m.round].choice = m.choice; team.rounds[m.round].by = null;
     broadcast(room);
@@ -551,7 +555,7 @@ const handlers = {
     const k = s.room.stage; if (!DECIDE.includes(k) || s.room.closed[k] || s.team.rounds[k].choice) return;
     if (k !== 'r1' && !s.team.card) return;
     const votes = s.team.rounds[k].votes;
-    if (m.pick === null) delete votes[s.p.id]; else if (CHOICES.includes(m.pick)) votes[s.p.id] = m.pick; else return;
+    if (m.pick === null) delete votes[s.p.id]; else if (optionsFor(s.team, k).includes(m.pick)) votes[s.p.id] = m.pick; else return;
     broadcast(s.room);
   },
   lock(ws, m) {
@@ -563,7 +567,7 @@ const handlers = {
     if (k !== 'r1' && !s.team.card) return fail(ws, 'no_card', 'Wait for the host to draw your team\u2019s card.');
     const r = s.team.rounds[k];
     if (m.choice === null) { r.choice = null; r.by = null; }
-    else if (CHOICES.includes(m.choice)) { r.choice = m.choice; r.by = s.p.id; r.votes[s.p.id] = m.choice; }
+    else if (optionsFor(s.team, k).includes(m.choice)) { r.choice = m.choice; r.by = s.p.id; r.votes[s.p.id] = m.choice; }
     else return;
     broadcast(s.room);
   },

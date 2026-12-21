@@ -102,7 +102,7 @@ function removeFromTeams(teams, id) {
  */
 const ROUNDS = ['r1', 'r2', 'r3', 'r4'];
 const RANGE = { low: [0, 1], mod: [2, 3], high: [4, 5] };
-const PROFIT = 20000, ORDER_VALUE = 50000, SWITCHING = 40, PILOT_COST = 5000, DAYS = 7;
+const PROFIT = 20000, ORDER_VALUE = 50000, SWITCHING = 40, PILOT_COST = 5000, PILOT_SCALE = 0.5, DAYS = 7;
 const WEEKS = [
   { fee: 0.01, rush: 0, launch: true },   // week 1: launch week. 40 existing orders switch to MoMo; no new orders come yet
   { fee: 0.01, rush: 1 },   // week 2: new orders start (the market card) and the rush-hour benefit adds one more
@@ -119,23 +119,34 @@ function dailyOn(week, real) {
   const w = WEEKS[week], extra = w.launch ? 0 : real + w.rush;
   return extra * PROFIT - (SWITCHING + extra) * ORDER_VALUE * w.fee;
 }
-// A pilot week runs MoMo exactly like B; the pilot itself costs PILOT_COST once for that week.
+// A pilot week runs MoMo at half scale (half of B's result) and costs PILOT_COST for that week.
 // Returns null while the result cannot be known yet (a week after launch for a team without a market card).
 function weekFor(week, choice, real) {
   if (choice !== 'B' && choice !== 'C') return 0;
   if (!WEEKS[week].launch && !Number.isInteger(real)) return null;
-  return dailyOn(week, real) * DAYS - (choice === 'C' ? PILOT_COST : 0);
+  return choice === 'C' ? PILOT_SCALE * dailyOn(week, real) * DAYS - PILOT_COST : dailyOn(week, real) * DAYS;
 }
 function dailyFor(week, choice, real) {
   if (choice === 'B') return dailyOn(week, real);
-  if (choice === 'C') return dailyOn(week, real);
+  if (choice === 'C') return PILOT_SCALE * dailyOn(week, real);
   return 0;
 }
-// A team that did not lock a decision in a round keeps the previous week's decision; with none at all it stays without MoMo.
+// What a team may choose in each round (index 0..3). The pilot is only a first step into MoMo: in Round 1 for every team,
+// in Round 3 for a team that stayed without MoMo in Round 1, never in Round 4. Round 2 has no decision.
+function allowed(index, first) {
+  if (index === 0) return ['A', 'B', 'C'];
+  if (index === 2) return first === 'A' ? ['A', 'B', 'C'] : ['A', 'B'];
+  if (index === 3) return ['A', 'B'];
+  return [];
+}
+// The decision in force each week. Round 1 covers weeks 1 and 2. A team that does not lock in keeps its last decision,
+// except that a pilot is not renewed by itself: when it ends with no new decision the café is back without MoMo.
 function effective(choices) {
-  const out = []; let prev = 'A';
-  choices.forEach((c) => { prev = c === 'A' || c === 'B' || c === 'C' ? c : prev; out.push(prev); });
-  return out;
+  const first = allowed(0).includes(choices[0]) ? choices[0] : 'A';
+  const keep = (c) => (c === 'C' ? 'A' : c);
+  const w3 = allowed(2, first).includes(choices[2]) ? choices[2] : keep(first);
+  const w4 = allowed(3, first).includes(choices[3]) ? choices[3] : keep(w3);
+  return [first, first, w3, w4];
 }
 function result(choices, real) {
   if (!Number.isInteger(real)) return null;
@@ -145,4 +156,4 @@ function result(choices, real) {
 }
 
 module.exports = { ROLES, MAX_TEAMS, newDeck, shuffle, autoTeamCount, teamCount, teamSizes, rebalance, assignTeams, addToSmallest, removeFromTeams,
-  ROUNDS, RANGE, WEEKS, PILOT_COST, DAYS, realFor, dailyOn, dailyFor, weekFor, effective, result };
+  ROUNDS, RANGE, WEEKS, PILOT_COST, PILOT_SCALE, DAYS, realFor, dailyOn, dailyFor, weekFor, allowed, effective, result };
