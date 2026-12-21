@@ -104,8 +104,8 @@ const ROUNDS = ['r1', 'r2', 'r3', 'r4'];
 const RANGE = { low: [0, 1], mod: [2, 3], high: [4, 5] };
 const PROFIT = 20000, ORDER_VALUE = 50000, SWITCHING = 40, PILOT_COST = 5000, DAYS = 7;
 const WEEKS = [
-  { fee: 0.01, rush: 1 },   // week 1
-  { fee: 0.01, rush: 1 },   // week 2: the team learns about the rush-hour benefit and its market card
+  { fee: 0.01, rush: 0, launch: true },   // week 1: launch week. 40 existing orders switch to MoMo; no new orders come yet
+  { fee: 0.01, rush: 1 },   // week 2: new orders start (the market card) and the rush-hour benefit adds one more
   { fee: 0.02, rush: 1 },   // week 3: the launch fee ends
   { fee: 0.02, rush: 0 },   // week 4: bank QR confirms instantly too, so the rush-hour benefit is gone
 ];
@@ -116,11 +116,16 @@ function realFor(card) {
 }
 // Daily change in profit for one week (0-based index) with MoMo on.
 function dailyOn(week, real) {
-  const w = WEEKS[week], extra = real + w.rush;
+  const w = WEEKS[week], extra = w.launch ? 0 : real + w.rush;
   return extra * PROFIT - (SWITCHING + extra) * ORDER_VALUE * w.fee;
 }
 // A pilot week runs MoMo exactly like B; the pilot itself costs PILOT_COST once for that week.
-function weekFor(week, choice, real) { return dailyFor(week, choice, real) * DAYS - (choice === 'C' ? PILOT_COST : 0); }
+// Returns null while the result cannot be known yet (a week after launch for a team without a market card).
+function weekFor(week, choice, real) {
+  if (choice !== 'B' && choice !== 'C') return 0;
+  if (!WEEKS[week].launch && !Number.isInteger(real)) return null;
+  return dailyOn(week, real) * DAYS - (choice === 'C' ? PILOT_COST : 0);
+}
 function dailyFor(week, choice, real) {
   if (choice === 'B') return dailyOn(week, real);
   if (choice === 'C') return dailyOn(week, real);

@@ -184,7 +184,7 @@ function playerView(room, p) {
     pitch: { lineup: room.pitch.lineup.slice(), idx: room.pitch.idx, current: room.pitch.lineup[room.pitch.idx] || null },
     revealed: room.revealed, deckLeft: room.deck.length,
     you: { id: p.id, name: p.name, team: p.team, roles: p.roles, late: p.late },
-    team: null, rounds: null, path: null, card: null, pilot: null, real: null, result: null, isManager: false, managerName: '',
+    team: null, rounds: null, path: null, card: null, pilot: null, weekly: null, real: null, result: null, isManager: false, managerName: '',
   };
   if (!team) return view;
   ensureRound(room);
@@ -212,6 +212,8 @@ function playerView(room, p) {
   // A pilot week tells the team its real demand in the following round.
   const at = STAGES.indexOf(room.stage), done = ROUNDS.filter((k) => STAGES.indexOf(k) < at);
   if (team.card && done.some((k, i) => view.path[i] === 'C')) view.pilot = { real: team.real };
+  // Once a week is closed the team sees what that week earned. Week 1 needs no card: it is the same for every team.
+  view.weekly = ROUNDS.map((k, i) => (room.closed[k] ? game.weekFor(i, view.path[i], team.real) : null));
   if (room.revealed && (room.stage === 'debrief')) { view.real = team.real; view.result = resultOf(team); }
   return view;
 }

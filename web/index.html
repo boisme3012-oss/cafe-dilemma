@@ -68,9 +68,11 @@ details.figs summary{font-weight:700;cursor:pointer}details.figs[open] summary{m
 p.story{display:block}
 #v-round h1{font-size:1.45rem;line-height:1.15}#v-round h1.news{font-size:1.2rem;line-height:1.3;font-weight:700}
 .ask{font-weight:700;font-size:1rem}
+.strip>span b.res{font-weight:800}.strip>span b.res.pos,.wkres.pos b{color:var(--green)}.strip>span b.res.neg,.wkres.neg b{color:var(--red)}
+.wkres{padding:.8rem 1.1rem;display:grid;gap:.12rem;border-width:2px}.wkres span{font-size:.88rem;font-weight:650;color:var(--ink2)}.wkres b{font-size:1.45rem;font-weight:800;line-height:1.15}.wkres.pos{border-color:var(--green)}.wkres.neg{border-color:var(--red)}
 .strip>span.pilot{border-style:solid;border-color:var(--magenta);background:rgba(229,54,143,.14)}
 .optb .prev{justify-self:start;font-size:.72rem;font-weight:700;padding:.05rem .5rem;border-radius:2rem;border:1px solid var(--line);color:var(--ink2);margin-top:.2rem}
-table.wk{width:100%;border-collapse:collapse;font-size:.95rem}table.wk th{font-size:.78rem;font-weight:650;color:var(--ink3);text-align:left;padding:.3rem .5rem}table.wk td{padding:.5rem;border-top:1px solid var(--line)}table.wk td:last-child,table.wk th:last-child{text-align:right;font-weight:700}table.wk td small{display:block;color:var(--ink3);font-size:.75rem}table.wk .pos{color:var(--green)}table.wk .neg{color:var(--red)}table.wk tfoot td{font-weight:800;font-size:1.05rem}
+table.wk{width:100%;border-collapse:collapse;font-size:.95rem}table.wk th{font-size:.78rem;font-weight:650;color:var(--ink3);text-align:left;padding:.3rem .5rem}table.wk td{padding:.5rem;border-top:1px solid var(--line)}table.wk td:last-child,table.wk th:last-child{text-align:right;font-weight:700;white-space:nowrap}table.wk td small{display:block;color:var(--ink3);font-size:.75rem}table.wk .pos{color:var(--green)}table.wk .neg{color:var(--red)}table.wk tfoot td{font-weight:800;font-size:1.05rem}
 .feechip{justify-self:start;display:flex;align-items:baseline;gap:.5rem;padding:.35rem .85rem;border-radius:2rem;border:1px solid rgba(229,54,143,.6);background:rgba(229,54,143,.14);font-weight:650;font-size:.98rem}.feechip b{font-size:1.25rem;font-weight:800;color:var(--magenta-hi)}
 .opts.cmp .optb{padding:.55rem .85rem;gap:0 .8rem}.opts.cmp .optb .l{width:2.4rem;height:2.4rem;font-size:1.4rem;grid-row:span 3}.opts.cmp .optb .t{font-size:1.15rem}.opts.cmp .optb .d{font-size:.88rem}.opts.cmp .optb .who:empty{display:none}
 #v-r2 h1,#v-r3 h1,#v-sim h1,#v-talk h1{font-size:1.6rem}#v-round .cardwrap{height:10.5rem}#v-round .face.front{padding:.8rem 1rem;gap:.25rem}
@@ -200,6 +202,7 @@ table.wk{width:100%;border-collapse:collapse;font-size:.95rem}table.wk th{font-s
     <p class="strip" id="rdStrip" hidden></p>
     <p class="ask" id="rdAsk" hidden></p>
     <div class="panel lockedbox" id="rdLocked" hidden><span id="rdLockedLabel"></span><b id="rdLockedWhat"></b><span id="rdLockedBy"></span></div>
+    <div class="panel wkres" id="rdResult" hidden></div>
     <div class="opts cmp" id="rdOpts"></div>
     <button class="btn primary big" id="lockBtn" type="button" hidden></button>
     <button class="btn big" id="unlockBtn" type="button" hidden>Change the decision</button>
@@ -286,6 +289,13 @@ function scChip(c){var S=SCEN[c];return '<span class="bars" data-n="'+S.bars+'">
 function ordinal(n){return ['1st','2nd','3rd','4th'][n-1]||n+'th'}
 var HINT={A:'No MoMo this week',B:'MoMo on this week',C:'Pilot: costs VND 5,000 for the week, shows your real demand next round'};
 function optLine(c){return c?c+': '+OPT[c].title:''}
+var BASE_WEEK=14000000;
+function wkVal(s,i){return s.weekly&&typeof s.weekly[i]==='number'?s.weekly[i]:null}
+function wkCls(v){return v>0?'pos':v<0?'neg':''}
+function wkNum(v){return v?F.signed(v):'No change'}
+function wkWhy(s,i,v){var c=s.path[i];if(c==='A')return 'No MoMo this week: profit as usual.';
+  var p='Week profit VND '+F.n(BASE_WEEK+v)+' (usual: '+F.n(BASE_WEEK)+').';
+  return i===0?'Launch week: 40 orders switched to MoMo, no new customers yet. '+p:p}
 function optButtons(sel,final,disabled,votes,prev,last4){
   return ['A','B','C'].map(function(k){
     var who=(votes||[]).filter(function(v){return v.pick===k}).map(function(v){return '<span class="'+(v.you?'me':'')+'">'+(v.you?'You':esc(v.name))+'</span>'}).join('');
@@ -337,7 +347,7 @@ function renderRound(s){
     shownCard=sig;
   }
   var st='';
-  for(i=0;i<n-1;i++)st+='<span><i>Week '+(i+1)+'</i>'+esc(optLine(s.path[i]))+'</span>';
+  for(i=0;i<n-1;i++){var pv=wkVal(s,i);st+='<span><i>Week '+(i+1)+'</i>'+esc(optLine(s.path[i]))+(pv===null?'':' <b class="res num '+wkCls(pv)+'">'+(pv?F.signed(pv):'0')+'</b>')+'</span>'}
   if(c&&k!=='r2')st+='<span>'+scChip(c)+'<i class="num">'+SCEN[c].range+' a day</i></span>';
   if(s.pilot)st+='<span class="pilot"><i>Pilot result</i>'+s.pilot.real+' extra orders a day</span>';
   $('#rdStrip').innerHTML=st;$('#rdStrip').hidden=!st;
@@ -348,6 +358,8 @@ function renderRound(s){
   $('#rdLocked').hidden=!locked&&!closed;
   if(locked){$('#rdLockedLabel').textContent='Week '+n+' decision';$('#rdLockedWhat').textContent=optLine(r.choice);$('#rdLockedBy').textContent='Locked in by '+(r.lockedBy||'your Business Manager')}
   else if(closed){$('#rdLockedLabel').textContent='No decision locked in';$('#rdLockedWhat').textContent=optLine(s.path[n-1]);$('#rdLockedBy').textContent=n>1?'Your team keeps last week\u2019s decision':'No MoMo this week'}
+  var rv=closed?wkVal(s,n-1):null,rb=$('#rdResult');rb.hidden=rv===null;
+  if(rv!==null){rb.className='panel wkres '+wkCls(rv);rb.innerHTML='<span>Week '+n+' result</span><b class="num">'+wkNum(rv)+'</b><span>'+esc(wkWhy(s,n-1,rv))+'</span>'}
   var lb=$('#lockBtn'),ub=$('#unlockBtn'),note=$('#rdNote');
   lb.hidden=!(s.isManager&&open&&!locked);ub.hidden=!(s.isManager&&locked&&!closed);
   if(!lb.hidden){lb.disabled=!r.mine;lb.textContent=r.mine?'Lock in '+r.mine+': '+OPT[r.mine].title:'Tap an option'}
@@ -365,14 +377,17 @@ function renderPitch(s){
   var notes=$('#p4Notes');notes.hidden=pos<0;
   if(pos>=0){
     $('#p4Sheet').innerHTML='<div><dt>Market card</dt><dd'+(s.card?'>'+esc(SCEN[s.card].name)+', '+SCEN[s.card].range+' extra orders a day':' class="empty">\u2014')+'</dd></div>'+
-      ROUNDS.map(function(k,i){return '<div><dt>Week '+(i+1)+(NEWS[k]?' \u00b7 '+esc(NEWS[k].short):'')+'</dt><dd>'+esc(optLine(s.path[i]))+'</dd></div>'}).join('');
+      ROUNDS.map(function(k,i){return '<div><dt>Week '+(i+1)+(NEWS[k]?' \u00b7 '+esc(NEWS[k].short):'')+'</dt><dd>'+esc(optLine(s.path[i]))+(wkVal(s,i)===null?'':' \u00b7 <b class="num">'+(wkVal(s,i)?F.signed(wkVal(s,i)):'no change')+'</b>')+'</dd></div>'}).join('');
   }
   show('v-pitch');
 }
 function renderDebrief(s){
   var h='',R=s.result,S=s.card?SCEN[s.card]:null;
   if(!S)h+='<div class="panel mycard mix"><span>Team '+s.team.id+'</span><b>No market card</b><span>Your team has no result this game.</span></div>';
-  else if(!s.revealed||!R)h+='<div class="panel mycard mix"><span>Team '+s.team.id+' \u00b7 '+esc(S.name)+'</span><b>'+s.path.join(' \u2192 ')+'</b><span>Your result appears when the host reveals it.</span></div>';
+  else if(!s.revealed||!R){h+='<div class="panel mycard mix"><span>Team '+s.team.id+' \u00b7 '+esc(S.name)+'</span><b>'+s.path.join(' \u2192 ')+'</b><span>Your real demand and four-week total appear when the host reveals them.</span></div>';
+    h+='<table class="wk num"><thead><tr><th>Week</th><th>Decision</th><th>Week result</th></tr></thead><tbody>';
+    s.path.forEach(function(c,i){var v=wkVal(s,i),k=ROUNDS[i];h+='<tr><td>'+(i+1)+(NEWS[k]?'<small>'+esc(NEWS[k].short)+'</small>':'')+'</td><td>'+esc(optLine(c))+'</td><td class="'+(v===null?'':wkCls(v))+'">'+(v===null?'\u2014':v?F.signed(v):'0')+'</td></tr>'});
+    h+='</tbody></table>'}
   else{
     h+='<div class="panel mycard '+(R.total>0?'pos':R.total<0?'neg':'mix')+'"><span>Real demand: '+s.real+' extra orders a day ('+esc(S.name)+')</span><b class="num">'+F.signed(R.total)+'</b><span>profit change over four weeks</span></div>';
     h+='<table class="wk num"><thead><tr><th>Week</th><th>Decision</th><th>Week result</th></tr></thead><tbody>';

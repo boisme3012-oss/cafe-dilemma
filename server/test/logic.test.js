@@ -64,7 +64,7 @@ for (let n = 1; n <= 80; n++) {
 }
 // four-week results
 {
-  const on = [[-500, 19000, 38500, 58000, 77500, 97000], [-500, 19000, 38500, 58000, 77500, 97000], [-21000, -2000, 17000, 36000, 55000, 74000], [-40000, -21000, -2000, 17000, 36000, 55000]];
+  const on = [[-20000, -20000, -20000, -20000, -20000, -20000], [-500, 19000, 38500, 58000, 77500, 97000], [-21000, -2000, 17000, 36000, 55000, 74000], [-40000, -21000, -2000, 17000, 36000, 55000]];
   for (let w = 0; w < 4; w++) for (let r = 0; r <= 5; r++) {
     assert.strictEqual(Math.round(g.dailyOn(w, r)), on[w][r], `week ${w + 1}, real demand ${r}`);
     assert.strictEqual(g.dailyFor(w, 'A', r), 0);
@@ -73,16 +73,19 @@ for (let n = 1; n <= 80; n++) {
     assert.strictEqual(Math.round(g.weekFor(w, 'C', r)), on[w][r] * 7 - 5000, 'a pilot costs VND 5,000 for the week');
     assert.strictEqual(g.weekFor(w, 'A', r), 0);
   }
-  const allB = [-434000, 105000, 644000, 1183000, 1722000, 2261000];
+  const allB = [-570500, -168000, 234500, 637000, 1039500, 1442000];
+  // launch week: the same for every team, known without a market card; later weeks need the card
+  assert.strictEqual(g.weekFor(0, 'B', null), -140000); assert.strictEqual(g.weekFor(0, 'C', undefined), -145000); assert.strictEqual(g.weekFor(0, 'A', null), 0);
+  assert.strictEqual(g.weekFor(1, 'B', null), null); assert.strictEqual(g.weekFor(2, 'C', undefined), null); assert.strictEqual(g.weekFor(3, 'A', null), 0);
   for (let r = 0; r <= 5; r++) assert.strictEqual(g.result(['B', 'B', 'B', 'B'], r).total, allB[r]);
   for (let r = 0; r <= 5; r++) assert.strictEqual(g.result(['A', 'A', 'A', 'A'], r).total, 0, 'never accepting changes nothing');
-  assert.strictEqual(g.result(['B', 'B', 'A', null], 1).total, 266000);
-  assert.strictEqual(g.result(['C', 'B', 'B', 'A'], 2).total, 653000);
+  assert.strictEqual(g.result(['B', 'B', 'A', null], 1).total, -7000);
+  assert.strictEqual(g.result(['C', 'B', 'B', 'A'], 2).total, 243500);
   assert.strictEqual(g.result(['B', 'B', 'B', 'B'], null), null, 'no result without a market card');
   assert.deepStrictEqual(g.effective([null, 'C', null, 'A']), ['A', 'C', 'C', 'A'], 'a week without a decision keeps the one before; week 1 defaults to A');
   assert.deepStrictEqual(g.effective(['B', null, null, null]), ['B', 'B', 'B', 'B']);
   const w = g.result(['B', 'C', 'A', 'B'], 3);
-  assert.deepStrictEqual(w.weeks.map((x) => x.total), [406000, 401000, 0, 119000]); assert.strictEqual(w.total, 926000);
+  assert.deepStrictEqual(w.weeks.map((x) => x.total), [-140000, 401000, 0, 119000]); assert.strictEqual(w.total, 380000);
   for (const [card, [lo, hi]] of Object.entries(g.RANGE)) {
     const seen = new Set();
     for (let i = 0; i < 400; i++) { const v = g.realFor(card); assert.ok(v >= lo && v <= hi, 'real demand stays inside the card range'); seen.add(v); }
