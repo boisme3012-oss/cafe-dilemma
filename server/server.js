@@ -493,6 +493,7 @@ const handlers = {
     else if (m.action === 'reset') timerReset(t);
     else if (m.action === 'next') { if (P.idx < P.lineup.length - 1) { P.idx++; timerReset(t); } }
     else if (m.action === 'prev') { if (P.idx > 0) { P.idx--; timerReset(t); } }
+    else if (m.action === 'goto') { if (Number.isInteger(m.idx) && m.idx >= 0 && m.idx < P.lineup.length && m.idx !== P.idx) { P.idx = m.idx; timerReset(t); } }
     else return;
     broadcast(room);
   },

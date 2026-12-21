@@ -29,7 +29,7 @@ Cả ván dài khoảng 25 phút: 4 round, mỗi round là **một tuần** củ
 | Round 2 (tuần 2) | Tin "Rush hour" và thẻ thị trường | Tin, ba loại thẻ, tên đội dưới thẻ của mình. Host bốc thẻ. | Thẻ tự lật khi host bốc tới đội mình, kèm kết quả tuần 2 theo quyết định ở Round 1. Không chọn lại. |
 | Round 3 (tuần 3) | Đội chọn trước; khi host đóng round mới báo phí tăng từ 1% lên 2%, và tuần 3 tính theo 2% | Tin, bảng các đội với quyết định những tuần trước | Giữ hay đổi |
 | Round 4 (tuần 4) | QR ngân hàng cũng xác nhận ngay | Như Round 3 | Quyết định tuần cuối |
-| Pitch | | Chọn tối đa 4 đội, đồng hồ 60 giây, Start / Pause / Reset / Next Team, âm báo hết giờ | Đội đang pitch, đồng hồ, bốn phần của bài pitch; đội pitch thấy bốn quyết định của mình |
+| Pitch | | Bấm ô trống để thêm đội (tối đa 4), bấm vào một đội để đưa đội đó lên pitch và hiện tóm tắt bốn tuần của đội; đồng hồ 60 giây, Start / Pause / Reset / Next Team, âm báo hết giờ | Đội đang pitch, đồng hồ, bốn phần của bài pitch; đội pitch thấy bốn quyết định của mình |
 | Debrief | | Nút **Reveal real demand and results**, bảng kết quả các đội, nút **Start a new game** | Nhu cầu thật, kết quả từng tuần và tổng bốn tuần của đội mình |
 
 Cách tính kết quả (công thức chỉ hiện ở Debrief; kết quả từng tuần của đội hiện trên điện thoại của đội ngay khi host đóng round đó):

@@ -219,7 +219,10 @@ dialog dl.sheetd{display:grid;gap:.5rem;margin:.6rem 0}dialog dl.sheetd dt{font-
 .recap table{width:100%;border-collapse:collapse;font-size:.95rem;line-height:1.25}.recap td{padding:.22rem .5rem;border-top:1px solid var(--line);vertical-align:top}.recap td:first-child{white-space:nowrap;color:var(--ink2);font-weight:650;padding-left:0}.recap td:last-child{white-space:nowrap;font-weight:700;text-align:right;padding-right:0}
 .slots li .ord{width:1.9rem;height:1.9rem;border-radius:50%;display:grid;place-items:center;font-weight:800;background:rgba(150,178,255,.16)}
 .slots li b{font-size:1.1rem}.slots li small{display:block;color:var(--ink2);font-size:.82rem}.slots li.cur{border-color:var(--blue);background:rgba(46,123,255,.26)}.slots li.cur .ord{background:var(--blue)}.slots li.done{opacity:.55}.slots li.vacant{color:var(--ink3);border-style:dashed}
-.slots .st{font-size:.8rem;font-weight:700;color:var(--blue-hi);white-space:nowrap}
+.slots .st{font-size:.8rem;font-weight:700;color:var(--blue-hi);white-space:nowrap;display:flex;align-items:center;gap:.5rem}
+.slots li[role=button]{cursor:pointer}.slots li[role=button]:hover{border-color:var(--blue-hi)}.slots li[role=button]:focus-visible{outline:2px solid var(--blue-hi);outline-offset:2px}
+.slots .rm{width:1.6rem;height:1.6rem;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink2);font-size:1rem;line-height:1;cursor:pointer}.slots .rm:hover{color:#fff;border-color:var(--magenta-hi)}
+.addlist{display:grid;gap:.4rem;margin:.5rem 0;max-height:22rem;overflow:auto}.addlist .btn{justify-content:space-between;text-align:left;font-size:.95rem;padding:.5rem .8rem}.addlist .btn small{color:var(--ink2);font-weight:600}
 .tchip.sel{border-color:#fff;background:var(--blue);color:#fff}
 
 /* debrief: simulator */
@@ -444,7 +447,7 @@ dialog dl.sheetd{display:grid;gap:.5rem;margin:.6rem 0}dialog dl.sheetd dt{font-
     <div class="panel lineup">
       <h3 style="display:flex;justify-content:space-between;align-items:center">Presenting teams<button class="btn primary" data-go="debrief" type="button" style="padding:.35rem .8rem;font-size:.85rem">Next: Debrief</button></h3>
       <ol class="slots" id="slots"></ol>
-      <div><p class="fine" style="margin-bottom:.4rem">Choose up to four teams in pitching order. No leaderboard: a pitch is judged on its reasoning.</p><div class="tchips" id="pitchChips"></div></div>
+      <p class="fine">Select an empty slot to add a team, or a team to put it on stage. No leaderboard: a pitch is judged on its reasoning.</p>
     </div>
   </section>
 
@@ -699,14 +702,13 @@ function renderPitch(){
   $('#pitchTeam').textContent=cur?'Team '+cur:'Team \u2013';
   var h='';
   for(var i=0;i<4;i++){var id=L[i],t=id?teamById(id):null;
-    if(t)h+='<li class="'+(i===idx?'cur':i<idx?'done':'')+'"><span class="ord">'+(i+1)+'</span><span><b>Team '+id+'</b><small>'+(t.card?esc(SCEN[t.card].name):'No card')+'. Weeks: '+t.path.join(' \u2192 ')+'</small></span><span class="st">'+(i===idx?'Now pitching':i<idx?'Done':'Up next')+'</span></li>';
-    else h+='<li class="vacant"><span class="ord">'+(i+1)+'</span><span>Not selected yet</span><span></span></li>'}
+    if(t)h+='<li class="'+(i===idx?'cur':i<idx?'done':'')+'" data-slot="'+i+'" role="button" tabindex="0" aria-label="Put Team '+id+' on stage"><span class="ord">'+(i+1)+'</span><span><b>Team '+id+'</b><small>'+(t.card?esc(SCEN[t.card].name):'No card')+'. Weeks: '+t.path.join(' \u2192 ')+'</small></span><span class="st">'+(i===idx?'Now pitching':i<idx?'Done':'Up next')+'<button type="button" class="rm" data-slot-rm="'+id+'" aria-label="Remove Team '+id+' from the pitching list">\u00d7</button></span></li>';
+    else h+='<li class="vacant" data-slot-add role="button" tabindex="0"><span class="ord">'+(i+1)+'</span><span>Add a team</span><span></span></li>'}
   $('#slots').innerHTML=h;
   // The story of the team that is pitching now: what happened each week and what it chose. Results stay for the debrief.
   var rc=$('#pitchRecap'),ct=cur?teamById(cur):null;rc.hidden=!ct;
   if(ct)rc.innerHTML='<h4>Team '+ct.id+': four weeks<small>'+(ct.card?esc(SCEN[ct.card].name)+', '+SCEN[ct.card].range+' extra orders a day':'No card')+'</small></h4><table>'+
     ct.path.map(function(c,i){return '<tr><td>Week '+(i+1)+'</td><td>'+esc(STORY[i])+'</td><td>'+c+': '+esc(OPT[c].title)+(i===1?' (Round 1)':'')+'</td></tr>'}).join('')+'</table>';
-  $('#pitchChips').innerHTML=active().map(function(t){var p=L.indexOf(t.id);return '<button type="button" class="tchip'+(p>=0?' sel':'')+'" data-pitch-team="'+t.id+'" aria-pressed="'+(p>=0?'true':'false')+'" title="'+t.path.join(' \u2192 ')+'">Team '+t.id+' <small class="num">'+t.path.join('')+'</small>'+(p>=0?' <b>#'+(p+1)+'</b>':'')+'</button>'}).join('');
   $('#pNext').disabled=!(idx<L.length-1);
   $('#pSound').setAttribute('aria-pressed',sound?'true':'false');$('#pSound span').textContent=sound?'Sound on':'Sound off';
   show('h-pitch');
@@ -758,6 +760,8 @@ function recDlg(id,k){
 dlg.addEventListener('click',function(e){
   var r=e.target.closest('[data-rec]');
   if(r){dlg.close();net.send({type:'host:decide',round:r.dataset.round,team:+r.dataset.team,choice:r.dataset.rec==='none'?null:r.dataset.rec});return}
+  var ad=e.target.closest('[data-add-team]');
+  if(ad){dlg.close();net.send({type:'host:pitch',action:'lineup',lineup:state.pitch.lineup.concat([+ad.dataset.addTeam]).slice(0,4)});return}
   var b=e.target.closest('[data-dlg]');if(!b)return;dlg.close();var f=pendingOk;pendingOk=null;if(b.dataset.dlg==='ok'&&f)f()});
 dlg.addEventListener('close',function(){pendingOk=null});
 
@@ -858,12 +862,19 @@ $('#dealBtn').addEventListener('click',function(){pickTeam=null;net.send({type:'
 $('#board').addEventListener('click',function(e){var b=e.target.closest('[data-pick]');if(b){pickTeam=+b.dataset.pick;renderR2()}});
 $('#revealBtn').addEventListener('click',function(){net.send({type:'host:reveal',on:true})});
 $('#hideBtn').addEventListener('click',function(){net.send({type:'host:reveal',on:false})});
-$('#pitchChips').addEventListener('click',function(e){
-  var b=e.target.closest('[data-pitch-team]');if(!b)return;var id=+b.dataset.pitchTeam,L=state.pitch.lineup.slice(),p=L.indexOf(id);
-  if(p>=0)L.splice(p,1);else if(L.length>=4){openDlg('<h2 id="dlgTitle">Four teams are already selected</h2><p>Remove one first.</p><div class="acts"><button class="btn primary" data-dlg="cancel" type="button">Close</button></div>');return}else L.push(id);
-  net.send({type:'host:pitch',action:'lineup',lineup:L});
-});
-$('#pStart').addEventListener('click',function(){audio();net.send({type:'host:pitch',action:'start'})});
+function addTeamDlg(){
+  var L=state.pitch.lineup,free=active().filter(function(t){return L.indexOf(t.id)<0});
+  if(!free.length){openDlg('<h2 id="dlgTitle">Every team is already on the list</h2><div class="acts"><button class="btn primary" data-dlg="cancel" type="button">Close</button></div>');return}
+  openDlg('<h2 id="dlgTitle">Add a team to the pitching list</h2><div class="addlist">'+free.map(function(t){return '<button class="btn" type="button" data-add-team="'+t.id+'"><b>Team '+t.id+'</b><small>'+(t.card?esc(SCEN[t.card].name):'No card')+' \u00b7 '+t.path.join(' \u2192 ')+'</small></button>'}).join('')+'</div><div class="acts"><button class="btn" data-dlg="cancel" type="button">Cancel</button></div>');
+}
+function slotAct(e){
+  if(!state)return;var rm=e.target.closest('[data-slot-rm]');
+  if(rm){var L=state.pitch.lineup.filter(function(id){return id!==+rm.dataset.slotRm});net.send({type:'host:pitch',action:'lineup',lineup:L});return}
+  if(e.target.closest('[data-slot-add]')){addTeamDlg();return}
+  var li=e.target.closest('[data-slot]');if(li)net.send({type:'host:pitch',action:'goto',idx:+li.dataset.slot});
+}
+$('#slots').addEventListener('click',slotAct);
+$('#slots').addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&e.target.matches('li[role=button]')){e.preventDefault();slotAct(e)}});$('#pStart').addEventListener('click',function(){audio();net.send({type:'host:pitch',action:'start'})});
 $('#pPause').addEventListener('click',function(){net.send({type:'host:pitch',action:'pause'})});
 $('#pReset').addEventListener('click',function(){net.send({type:'host:pitch',action:'reset'})});
 $('#pNext').addEventListener('click',function(){net.send({type:'host:pitch',action:'next'})});
