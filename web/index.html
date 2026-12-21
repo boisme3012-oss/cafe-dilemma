@@ -287,8 +287,8 @@ function end(title,text){$('#seat').hidden=true;last=null;$('#endTitle').textCon
 function tag(r){var R=ROLES[r];return R?'<span class="roletag"><svg class="ic"><use href="#'+R.icon+'"/></svg>'+esc(R.short)+'</span>':''}
 function scChip(c){var S=SCEN[c];return '<span class="bars" data-n="'+S.bars+'"><i></i><i></i><i></i></span>'+esc(S.name)}
 function ordinal(n){return ['1st','2nd','3rd','4th'][n-1]||n+'th'}
-var HINT={A:'No MoMo this week',B:'MoMo on this week',C:'Pilot: costs VND 5,000 for the week, shows your real demand next round'};
-var HINT1={A:'No MoMo in weeks 1 and 2',B:'MoMo on in weeks 1 and 2',C:'Pilot in weeks 1 and 2: VND 5,000 a week, shows your real demand in Round 2'};
+var HINT={A:'No MoMo this week',B:'MoMo on this week',C:'Pilot: like accepting, at an extra VND 5,000 for the week'};
+var HINT1={A:'No MoMo in weeks 1 and 2',B:'MoMo on in weeks 1 and 2',C:'Pilot in weeks 1 and 2: like accepting, at an extra VND 5,000 a week'};
 function optLine(c){return c?c+': '+OPT[c].title:''}
 var BASE_WEEK=14000000;
 function wkVal(s,i){return s.weekly&&typeof s.weekly[i]==='number'?s.weekly[i]:null}
@@ -300,7 +300,7 @@ function wkWhy(s,i,v){var c=s.path[i];if(c==='A')return 'No MoMo this week: prof
 function optButtons(sel,final,disabled,votes,prev,last4,first){
   return ['A','B','C'].map(function(k){
     var who=(votes||[]).filter(function(v){return v.pick===k}).map(function(v){return '<span class="'+(v.you?'me':'')+'">'+(v.you?'You':esc(v.name))+'</span>'}).join('');
-    var hint=first?HINT1[k]:k==='C'&&last4?'Pilot: costs VND 5,000 for the week':HINT[k];
+    var hint=first?HINT1[k]:HINT[k];
     return '<button class="optb'+(final===k?' final':'')+'" type="button" data-pick="'+k+'" aria-pressed="'+((final||sel)===k?'true':'false')+'"'+(disabled?' disabled':'')+'><span class="l">'+k+'</span><span class="t">'+esc(OPT[k].title)+'</span><span class="d">'+esc(hint)+'</span>'+(prev===k?'<span class="prev">last week</span>':'')+'<span class="who">'+who+'</span></button>'}).join('');
 }
 
@@ -337,13 +337,13 @@ function renderRound(s){
   $('#rdTitle').textContent=k==='r1'?'Should Campus Caf\u00e9 accept MoMo?':quiet?'Week 3: keep your decision or change it?':NEWS[k].phone;
   $('#rdTitle').className=quiet?'':'news';
   $('#rdFee').innerHTML='<b>'+(fee2?'2%':'1%')+'</b> fee on every MoMo order';
-  $('#figMomo').innerHTML=[['Existing orders switching to MoMo','40 per day'],['Potential additional orders','0\u20135 per day'],['MoMo transaction fee',fee2?'2% (was 1%)':'1%'],['Pilot cost','VND 5,000 a week']].map(function(x){return '<dt>'+x[0]+'</dt><dd>'+x[1]+'</dd>'}).join('');
+  $('#figMomo').innerHTML=[['Existing orders switching to MoMo','40 per day'],['Extra orders with MoMo','1, 2 or 4 per day'],['MoMo transaction fee',fee2?'2% (was 1%)':'1%'],['Pilot cost','VND 5,000 a week']].map(function(x){return '<dt>'+x[0]+'</dt><dd>'+x[1]+'</dd>'}).join('');
   // Round 2: the team's market card turns over when the host draws it
   var c=s.card,fl=$('#pFlip'),sig=c?s.team.id+':'+c:'';
   $('#rdCard').hidden=k!=='r2';
   if(k==='r2'){
     if(c){var S=SCEN[c];
-      $('#pFront').innerHTML='<span class="fteam">Team '+s.team.id+'</span><span class="fname"><span class="bars" data-n="'+S.bars+'"><i></i><i></i><i></i></span>'+esc(S.name)+'</span><span class="fx"><span>Extra orders</span><b class="num">'+S.range+' a day</b></span>';
+      $('#pFront').innerHTML='<span class="fteam">Team '+s.team.id+'</span><span class="fname"><span class="bars" data-n="'+S.bars+'"><i></i><i></i><i></i></span>'+esc(S.name)+'</span><span class="fx"><span>MoMo brings</span><b class="num">'+S.extra+'</b></span>';
       fl.classList.add('shown');
       if(shownCard!==sig){fl.classList.remove('deal');void fl.offsetWidth;fl.classList.add('deal')}
     }else{fl.classList.remove('shown','deal');$('#pFront').innerHTML=''}
@@ -352,7 +352,6 @@ function renderRound(s){
   var st='';
   for(i=0;i<n-1;i++){var pv=wkVal(s,i);st+='<span><i>Week '+(i+1)+'</i>'+esc(optLine(s.path[i]))+(pv===null?'':' <b class="res num '+wkCls(pv)+'">'+(pv?F.signed(pv):'0')+'</b>')+'</span>'}
   if(c&&k!=='r2')st+='<span>'+scChip(c)+'<i class="num">'+SCEN[c].range+' a day</i></span>';
-  if(s.pilot)st+='<span class="pilot"><i>Pilot result</i>'+s.pilot.real+' extra orders a day</span>';
   $('#rdStrip').innerHTML=st;$('#rdStrip').hidden=!st;
   var cardOnly=k==='r2',open=!closed&&!needCard&&!cardOnly,ask=$('#rdAsk');
   ask.hidden=!(open&&!locked);if(!ask.hidden)ask.textContent=n===1?'This decision runs for weeks 1 and 2. You choose again in Round 3.':(n===4?'Final week. ':'')+'Keep '+prev+' or change?';
@@ -381,19 +380,19 @@ function renderPitch(s){
   // Every team sees its own recap, so it can prepare whether or not it is picked to pitch.
   var notes=$('#p4Notes');notes.hidden=false;
   $('#p4Sheet').innerHTML='<div><dt>The caf\u00e9</dt><dd>100 orders a day. With MoMo, 40 of them switch and pay the fee.</dd></div>'+
-    '<div><dt>Market card</dt><dd'+(s.card?'>'+esc(SCEN[s.card].name)+', '+SCEN[s.card].range+' extra orders a day'+(s.pilot?' \u00b7 pilot result: '+s.pilot.real+' a day':''):' class="empty">\u2014')+'</dd></div>'+
+    '<div><dt>Market card</dt><dd'+(s.card?'>'+esc(SCEN[s.card].name)+', '+SCEN[s.card].extra:' class="empty">\u2014')+'</dd></div>'+
     ROUNDS.map(function(k,i){var v=wkVal(s,i);return '<div><dt>Week '+(i+1)+' \u00b7 '+esc(STORY[i])+'</dt><dd>'+esc(optLine(s.path[i]))+(i===1?' (Round 1 decision)':'')+(v===null?'':' \u00b7 <b class="num '+wkCls(v)+'">'+(v?F.signed(v):'no change')+'</b>')+'</dd></div>'}).join('');
   show('v-pitch');
 }
 function renderDebrief(s){
   var h='',R=s.result,S=s.card?SCEN[s.card]:null;
   if(!S)h+='<div class="panel mycard mix"><span>Team '+s.team.id+'</span><b>No market card</b><span>Your team has no result this game.</span></div>';
-  else if(!s.revealed||!R){h+='<div class="panel mycard mix"><span>Team '+s.team.id+' \u00b7 '+esc(S.name)+'</span><b>'+s.path.join(' \u2192 ')+'</b><span>Your real demand and four-week total appear when the host reveals them.</span></div>';
+  else if(!s.revealed||!R){h+='<div class="panel mycard mix"><span>Team '+s.team.id+' \u00b7 '+esc(S.name)+'</span><b>'+s.path.join(' \u2192 ')+'</b><span>Your four-week total appears when the host reveals the results.</span></div>';
     h+='<table class="wk num"><thead><tr><th>Week</th><th>Decision</th><th>Week result</th></tr></thead><tbody>';
     s.path.forEach(function(c,i){var v=wkVal(s,i),k=ROUNDS[i];h+='<tr><td>'+(i+1)+(NEWS[k]?'<small>'+esc(NEWS[k].short)+'</small>':'')+'</td><td>'+esc(optLine(c))+'</td><td class="'+(v===null?'':wkCls(v))+'">'+(v===null?'\u2014':v?F.signed(v):'0')+'</td></tr>'});
     h+='</tbody></table>'}
   else{
-    h+='<div class="panel mycard '+(R.total>0?'pos':R.total<0?'neg':'mix')+'"><span>Real demand: '+s.real+' extra orders a day ('+esc(S.name)+')</span><b class="num">'+F.signed(R.total)+'</b><span>profit change over four weeks</span></div>';
+    h+='<div class="panel mycard '+(R.total>0?'pos':R.total<0?'neg':'mix')+'"><span>'+esc(S.name)+': '+S.extra+'</span><b class="num">'+F.signed(R.total)+'</b><span>profit change over four weeks</span></div>';
     h+='<table class="wk num"><thead><tr><th>Week</th><th>Decision</th><th>Week result</th></tr></thead><tbody>';
     R.weeks.forEach(function(w,i){var k=ROUNDS[i];
       h+='<tr><td>'+(i+1)+(NEWS[k]?'<small>'+esc(NEWS[k].short)+'</small>':'')+'</td><td>'+esc(optLine(w.choice))+'</td><td class="'+(w.total>0?'pos':w.total<0?'neg':'')+'">'+(w.total?F.signed(w.total):'0')+'</td></tr>'});

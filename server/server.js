@@ -213,7 +213,7 @@ function playerView(room, p) {
   view.card = team.card || null;
   // A pilot week tells the team its real demand in the following round.
   const at = STAGES.indexOf(room.stage), done = ROUNDS.filter((k) => STAGES.indexOf(k) < at);
-  if (team.card && done.some((k, i) => view.path[i] === 'C')) view.pilot = { real: team.real };
+  // (No pilot result any more: the market card itself states the extra orders.)
   // Once a week is closed the team sees what that week earned. Week 1 needs no card: it is the same for every team.
   // Week 2 has no decision of its own: it runs on the Round 1 decision, and its result shows as soon as the team has its card.
   view.weekly = ROUNDS.map((k, i) => ((k === 'r2' ? !!team.card && room.closed.r1 : room.closed[k]) ? game.weekFor(i, view.path[i], team.real) : null));

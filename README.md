@@ -34,7 +34,7 @@ Cả ván dài khoảng 25 phút: 4 round, mỗi round là **một tuần** củ
 
 Cách tính kết quả (công thức chỉ hiện ở Debrief; kết quả từng tuần của đội hiện trên điện thoại của đội ngay khi host đóng round đó):
 
-- Mỗi thẻ thị trường có một **nhu cầu thật** nằm trong khoảng của thẻ (Low 0 hoặc 1, Moderate 2 hoặc 3, High 4 hoặc 5 đơn thêm mỗi ngày), server chọn ngẫu nhiên lúc bốc thẻ. Màn hình host giấu con số này tới Debrief.
+- Mỗi thẻ thị trường ghi rõ một con số đơn thêm mỗi ngày khi quán dùng MoMo: Low +1, Moderate +2, High +4. Không còn khoảng và không còn con số bị giấu.
 - Một ngày có MoMo: `(nhu cầu thật + đơn rush hour) × 20.000 − (40 + nhu cầu thật + đơn rush hour) × 50.000 × phí`.
 - Tuần 1 là tuần ra mắt: chỉ có 40 đơn cũ chuyển sang MoMo, chưa có đơn mới, nên B = −140.000 đồng và C = −145.000 đồng cho mọi đội. Tuần 2: phí 1%, có đơn theo thẻ và rush hour +1 đơn. Tuần 3: phí 2%, rush hour +1 đơn. Tuần 4: phí 2%, hết lợi thế rush hour.
 - A = 0. B = con số trên. Kết quả tuần = một ngày × 7. C = B trừ 5.000 đồng cho cả tuần chạy thử, đổi lại đội được biết nhu cầu thật của mình từ round sau.

@@ -12,7 +12,7 @@
   window.CAFE_OPTIONS = {
     A: { title: 'Reject',      desc: 'Continue accepting cash and bank QR transfers without adding MoMo.' },
     B: { title: 'Accept',      desc: 'Add MoMo as an official payment method.' },
-    C: { title: 'Run a pilot', desc: 'Test MoMo for a week. A pilot costs VND 5,000 for the week and shows the real demand next round.' }
+    C: { title: 'Run a pilot', desc: 'Try MoMo as a pilot. It works like accepting, at an extra VND 5,000 a week.' }
   };
 
   // What changes at the start of rounds 2 to 4. Each round is one week at the café.
@@ -33,9 +33,9 @@
 
   // Round 2 market cards.
   window.CAFE_SCEN = {
-    low:  { name: 'Low Demand',      bars: 1, range: '0–1', min: 0, max: 1, desc: 'Most interested customers are existing customers who would simply switch their payment method.' },
-    mod:  { name: 'Moderate Demand', bars: 2, range: '2–3', min: 2, max: 3, desc: 'Some students indicate that accepting MoMo could encourage them to make additional purchases.' },
-    high: { name: 'High Demand',     bars: 3, range: '4–5', min: 4, max: 5, desc: 'Customer research indicates strong potential for additional purchases if the café accepts MoMo.' }
+    low:  { name: 'Low Demand',      bars: 1, range: '+1', extra: '+1 order a day', min: 1, max: 1, desc: 'Most interested customers are existing customers who would simply switch their payment method.' },
+    mod:  { name: 'Moderate Demand', bars: 2, range: '+2', extra: '+2 orders a day', min: 2, max: 2, desc: 'Some students indicate that accepting MoMo could encourage them to make additional purchases.' },
+    high: { name: 'High Demand',     bars: 3, range: '+4', extra: '+4 orders a day', min: 4, max: 4, desc: 'Customer research indicates strong potential for additional purchases if the café accepts MoMo.' }
   };
 
   // Round 3 Business Decision Sheet: [key, label, role that writes it]

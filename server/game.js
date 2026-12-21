@@ -101,7 +101,8 @@ function removeFromTeams(teams, id) {
  * All figures are hypothetical.
  */
 const ROUNDS = ['r1', 'r2', 'r3', 'r4'];
-const RANGE = { low: [0, 1], mod: [2, 3], high: [4, 5] };
+// Each market card states exactly how many extra orders a day MoMo brings (no range, nothing hidden).
+const RANGE = { low: [1, 1], mod: [2, 2], high: [4, 4] };
 const PROFIT = 20000, ORDER_VALUE = 50000, SWITCHING = 40, PILOT_COST = 5000, DAYS = 7;
 const WEEKS = [
   { fee: 0.01, rush: 0, launch: true },   // week 1: launch week. 40 existing orders switch to MoMo; no new orders come yet

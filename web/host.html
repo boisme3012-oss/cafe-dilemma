@@ -415,7 +415,7 @@ dialog dl.sheetd{display:grid;gap:.5rem;margin:.6rem 0}dialog dl.sheetd dt{font-
       <div class="tchips" id="r2Chips"></div>
       <span class="fine" id="r2Count" style="margin-left:auto"></span>
     </div>
-    <p class="fine"><svg class="ic" style="vertical-align:-.25em"><use href="#i-lock"/></svg> Draw for one team at a time, or deal all remaining cards. One card per team, no redraws. Forecasts are estimates, not guarantees.</p>
+    <p class="fine"><svg class="ic" style="vertical-align:-.25em"><use href="#i-lock"/></svg> Draw for one team at a time, or deal all remaining cards. One card per team, no redraws. Each card states the extra orders MoMo brings that café.</p>
   </section>
 
   <section class="view" id="h-news" hidden>
@@ -454,10 +454,10 @@ dialog dl.sheetd{display:grid;gap:.5rem;margin:.6rem 0}dialog dl.sheetd dt{font-
   <section class="view" id="h-debrief" hidden>
     <div class="thead">
       <div><p class="kicker">Debrief</p><h2>Four weeks at Campus Café</h2></div>
-      <div class="acts"><button class="btn" id="hideBtn" type="button" hidden>Hide results</button><button class="btn primary" id="revealBtn" type="button">Reveal real demand and results</button><button class="btn" id="nextGameBtn" type="button">Start a new game</button></div>
+      <div class="acts"><button class="btn" id="hideBtn" type="button" hidden>Hide results</button><button class="btn primary" id="revealBtn" type="button">Reveal results</button><button class="btn" id="nextGameBtn" type="button">Start a new game</button></div>
     </div>
     <div class="panel r3table dbt"><table id="dbTable"></table></div>
-    <p class="dbwait" id="dbWait">Each market card gave a range. Reveal to see every team's real demand and what its four weekly decisions earned.</p>
+    <p class="dbwait" id="dbWait">Reveal to see what every team's decisions earned in each of the four weeks.</p>
     <div class="dbrules" id="dbRules" hidden>
       <div class="panel"><h3>A day with MoMo on</h3><p>Extra orders × VND 20,000 profit, minus the fee on every MoMo order (40 switching orders + the extra ones).</p></div>
       <div class="panel"><h3>What changed each week</h3><p class="num">Week 1: launch week, no new orders yet. Weeks 2–3: faster checkout adds 1 order a day. Week 4: no longer. Fee 1% in weeks 1–2 (VND 500 an order), 2% in weeks 3–4.</p></div>
@@ -535,7 +535,7 @@ function active(){return state.teams.filter(function(t){return t.members.length}
 function closedR(k){return !!(state.closed&&state.closed[k])}
 
 /* ---------- static content ---------- */
-$('#r1Figs').innerHTML=[['Existing daily orders','100'],['Average order value','VND 50,000'],['Profit per order before fees','VND 20,000'],['Orders switching to MoMo','40 per day'],['Potential additional orders','0–5 per day'],['MoMo transaction fee','1%']].map(function(r){return '<dt>'+esc(r[0])+'</dt><dd>'+esc(r[1])+'</dd>'}).join('');
+$('#r1Figs').innerHTML=[['Existing daily orders','100'],['Average order value','VND 50,000'],['Profit per order before fees','VND 20,000'],['Orders switching to MoMo','40 per day'],['Extra orders with MoMo','1, 2 or 4 per day'],['MoMo transaction fee','1%']].map(function(r){return '<dt>'+esc(r[0])+'</dt><dd>'+esc(r[1])+'</dd>'}).join('');
 $('#pitchBar').innerHTML=PITCH.map(function(p){return '<li><b>'+p[0]+' seconds</b>'+esc(p[1])+'</li>'}).join('');
 
 /* ---------- team maths (same rule as the server) ---------- */
@@ -659,7 +659,7 @@ function renderR2(){
   $('#deckCount').innerHTML=left+' of '+state.deckSize+' cards left';
   var ld=teamById(state.lastDraw),T=active(),DECKN={low:3,mod:4,high:3},sig=ld&&ld.card?ld.id+':'+ld.card:'',fresh=sig&&shownDraw!==sig;shownDraw=sig;
   $('#types').innerHTML=['low','mod','high'].map(function(k){var S=SCEN[k],mine=T.filter(function(t){return t.card===k});
-    return '<article class="tcard'+(ld&&ld.card===k?' just':'')+'"><h3><span class="bars" data-n="'+S.bars+'"><i></i><i></i><i></i></span>'+esc(S.name)+'</h3><span class="cnt">'+DECKN[k]+' of '+state.deckSize+' cards in the deck</span><p class="fdesc">'+esc(S.desc)+'</p><div class="fx"><span>Expected additional orders</span><b class="num">'+S.range+' per day</b></div>'+
+    return '<article class="tcard'+(ld&&ld.card===k?' just':'')+'"><h3><span class="bars" data-n="'+S.bars+'"><i></i><i></i><i></i></span>'+esc(S.name)+'</h3><span class="cnt">'+DECKN[k]+' of '+state.deckSize+' cards in the deck</span><p class="fdesc">'+esc(S.desc)+'</p><div class="fx"><span>MoMo brings</span><b class="num">'+S.extra+'</b></div>'+
       '<div class="tt"><span>Teams with this card</span><div class="chips">'+(mine.length?mine.map(function(t){return '<b class="'+(t.id===state.lastDraw&&fresh?'just':'')+'">Team '+t.id+'</b>'}).join(''):'<i>None yet</i>')+'</div></div></article>'}).join('');
   var nx=nextDraw(),waitT=T.filter(function(t){return !t.card}),waiting=waitT.length;
   $('#lastDraw').textContent=nx&&ld&&ld.card?'Team '+ld.id+' drew '+SCEN[ld.card].name+'.':'';
@@ -707,7 +707,7 @@ function renderPitch(){
   $('#slots').innerHTML=h;
   // The story of the team that is pitching now: what happened each week and what it chose. Results stay for the debrief.
   var rc=$('#pitchRecap'),ct=cur?teamById(cur):null;rc.hidden=!ct;
-  if(ct)rc.innerHTML='<h4>Team '+ct.id+': four weeks<small>'+(ct.card?esc(SCEN[ct.card].name)+', '+SCEN[ct.card].range+' extra orders a day':'No card')+'</small></h4><table>'+
+  if(ct)rc.innerHTML='<h4>Team '+ct.id+': four weeks<small>'+(ct.card?esc(SCEN[ct.card].name)+', '+SCEN[ct.card].extra:'No card')+'</small></h4><table>'+
     ct.path.map(function(c,i){return '<tr><td>Week '+(i+1)+'</td><td>'+esc(STORY[i])+'</td><td>'+c+': '+esc(OPT[c].title)+(i===1?' (Round 1)':'')+'</td></tr>'}).join('')+'</table>';
   $('#pNext').disabled=!(idx<L.length-1);
   $('#pSound').setAttribute('aria-pressed',sound?'true':'false');$('#pSound span').textContent=sound?'Sound on':'Sound off';
@@ -716,10 +716,9 @@ function renderPitch(){
 function amt(v){return v?(v>0?'+':'\u2212')+F.n(v):'0'}
 function renderDebrief(){
   var T=active(),rev=!!state.revealed;
-  var h='<tr><th>Team</th><th>Market card</th><th>Real demand</th><th>Week 1</th><th>Week 2</th><th>Week 3</th><th>Week 4</th><th>Four weeks, VND</th></tr>';
+  var h='<tr><th>Team</th><th>Market card</th><th>Week 1</th><th>Week 2</th><th>Week 3</th><th>Week 4</th><th>Four weeks, VND</th></tr>';
   T.forEach(function(t){var R=t.result;
     h+='<tr><td><b>Team '+t.id+'</b></td><td>'+(t.card?scChip(t.card)+' <span class="muted num">'+SCEN[t.card].range+'</span>':'<span class="muted">No card</span>')+'</td>'+
-      '<td class="num">'+(rev&&R?'<b>'+t.real+'</b> extra a day':'<span class="muted">?</span>')+'</td>'+
       t.path.map(function(c,i){var w=R&&R.weeks[i];return '<td class="num"><b class="wkc">'+c+'</b>'+(rev&&w?'<span class="'+(w.total>0?'pos':w.total<0?'neg':'muted')+'">'+amt(w.total)+'</span>':'')+'</td>'}).join('')+
       '<td class="num tot '+(rev&&R?(R.total>0?'pos':R.total<0?'neg':''):'')+'">'+(rev&&R?amt(R.total):'<span class="muted">\u2014</span>')+'</td></tr>'});
   $('#dbTable').innerHTML=h;
