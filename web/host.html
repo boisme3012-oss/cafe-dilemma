@@ -201,12 +201,12 @@ dialog dl.sheetd{display:grid;gap:.5rem;margin:.6rem 0}dialog dl.sheetd dt{font-
 .arena{display:grid;justify-items:center;gap:.8rem}
 .arena-head{width:100%;display:flex;justify-content:space-between;align-items:flex-end;gap:1rem}
 .nowteam{font-size:1.05rem;color:var(--ink2);font-weight:600;text-align:right}.nowteam b{display:block;font-size:2.7rem;font-weight:800;color:#fff;line-height:1}
-.ring{position:relative;width:17rem;height:17rem}
+.ring{position:relative;width:11rem;height:11rem}
 .ring svg{width:100%;height:100%;transform:rotate(-90deg)}
 .ring circle{fill:none;stroke-width:10}.ring .trk{stroke:rgba(150,178,255,.16)}.ring .prg{stroke:var(--blue);stroke-linecap:round;transition:stroke-dashoffset .25s linear}
 .ring.low .prg,.ring.over .prg{stroke:var(--magenta)}
-.ring output{position:absolute;inset:0;display:grid;place-items:center;font-size:7rem;font-weight:800;letter-spacing:-.04em;line-height:1}
-.ring.over output{font-size:2.6rem;color:var(--magenta-hi);letter-spacing:0}
+.ring output{position:absolute;inset:0;display:grid;place-items:center;font-size:4.6rem;font-weight:800;letter-spacing:-.04em;line-height:1}
+.ring.over output{font-size:2rem;color:var(--magenta-hi);letter-spacing:0}
 .pctl{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center}.pctl .btn{font-size:1.02rem;padding:.6rem 1.1rem}
 .pitchbar{width:100%;display:grid;grid-template-columns:1fr 1.45fr 1.2fr 1.2fr;gap:.35rem}
 .pitchbar li{padding:.5rem .65rem;border-radius:.6rem;border:1px solid var(--line);background:rgba(6,13,36,.5);font-size:.86rem;line-height:1.25;color:var(--ink2)}
@@ -214,7 +214,9 @@ dialog dl.sheetd{display:grid;gap:.5rem;margin:.6rem 0}dialog dl.sheetd dt{font-
 .lineup{padding:1rem 1.1rem;display:grid;gap:.7rem}
 .lineup h3{font-size:1.1rem;font-weight:700}
 .slots{display:grid;gap:.4rem}
-.slots li{display:grid;grid-template-columns:1.9rem 1fr auto;gap:.6rem;align-items:center;padding:.5rem .7rem;border-radius:.6rem;border:1px solid var(--line);background:rgba(6,13,36,.5);min-height:3.2rem}
+.slots li{display:grid;grid-template-columns:1.9rem 1fr auto;gap:.6rem;align-items:center;padding:.3rem .7rem;border-radius:.6rem;border:1px solid var(--line);background:rgba(6,13,36,.5);min-height:2.7rem}.slots li.vacant{min-height:2.1rem;padding:.15rem .7rem;font-size:.9rem}.slots li.vacant .ord{width:1.5rem;height:1.5rem;font-size:.8rem;margin-left:.2rem}
+.recap{width:100%;display:grid;gap:.3rem;padding:.55rem .8rem;border-radius:.6rem;border:1px solid var(--blue);background:rgba(46,123,255,.14)}.recap h4{margin:0;font-size:1.05rem;font-weight:700;display:flex;justify-content:space-between;gap:.6rem;align-items:baseline}.recap h4 small{font-weight:650;color:var(--ink2);font-size:.9rem}
+.recap table{width:100%;border-collapse:collapse;font-size:.95rem;line-height:1.25}.recap td{padding:.22rem .5rem;border-top:1px solid var(--line);vertical-align:top}.recap td:first-child{white-space:nowrap;color:var(--ink2);font-weight:650;padding-left:0}.recap td:last-child{white-space:nowrap;font-weight:700;text-align:right;padding-right:0}
 .slots li .ord{width:1.9rem;height:1.9rem;border-radius:50%;display:grid;place-items:center;font-weight:800;background:rgba(150,178,255,.16)}
 .slots li b{font-size:1.1rem}.slots li small{display:block;color:var(--ink2);font-size:.82rem}.slots li.cur{border-color:var(--blue);background:rgba(46,123,255,.26)}.slots li.cur .ord{background:var(--blue)}.slots li.done{opacity:.55}.slots li.vacant{color:var(--ink3);border-style:dashed}
 .slots .st{font-size:.8rem;font-weight:700;color:var(--blue-hi);white-space:nowrap}
@@ -437,12 +439,12 @@ dialog dl.sheetd{display:grid;gap:.5rem;margin:.6rem 0}dialog dl.sheetd dt{font-
         <button class="btn" id="pSound" type="button" aria-pressed="true"><svg class="ic"><use href="#i-sound"/></svg><span>Sound on</span></button>
       </div>
       <ol class="pitchbar" id="pitchBar" aria-label="One-minute pitch structure"></ol>
+      <div class="recap" id="pitchRecap" hidden></div>
     </div>
     <div class="panel lineup">
       <h3 style="display:flex;justify-content:space-between;align-items:center">Presenting teams<button class="btn primary" data-go="debrief" type="button" style="padding:.35rem .8rem;font-size:.85rem">Next: Debrief</button></h3>
       <ol class="slots" id="slots"></ol>
-      <div><p class="fine" style="margin-bottom:.4rem">Choose up to four teams in pitching order. Each team shows its four weekly decisions.</p><div class="tchips" id="pitchChips"></div></div>
-      <p class="fine">A pitch is judged on the quality of its reasoning, not only on its result. There is no leaderboard.</p>
+      <div><p class="fine" style="margin-bottom:.4rem">Choose up to four teams in pitching order. No leaderboard: a pitch is judged on its reasoning.</p><div class="tchips" id="pitchChips"></div></div>
     </div>
   </section>
 
@@ -476,7 +478,7 @@ var ROLES=window.CAFE_ROLES, OPT=window.CAFE_OPTIONS, FIG=window.CAFE_FIGURES, S
     Clock=window.CafeClock, calc=window.cafeCalc, F=window.cafeFmt, esc=window.cafeEsc, Net=window.CafeNet;
 var VIEWS=['h-setup','h-lobby','h-teams','h-r1','h-r2','h-news','h-pitch','h-debrief'];
 var STEPS=[['roles','Teams'],['r1','Round 1'],['r2','Round 2'],['r3','Round 3'],['r4','Round 4'],['pitch','Pitch'],['debrief','Debrief']];
-var ROUNDS=['r1','r2','r3','r4'], NEWS=window.CAFE_NEWS;
+var ROUNDS=['r1','r2','r3','r4'], NEWS=window.CAFE_NEWS, STORY=window.CAFE_STORY;
 var saved=null, state=null, pinRequired=false, restoring=false, lastQr='', seen={}, net, failCount=0;
 var lastLeft={}, actx=null, sound=true, shownDraw='', pickTeam=null;
 try{sound=localStorage.getItem(SOUNDKEY)!=='off'}catch(e){}
@@ -700,6 +702,10 @@ function renderPitch(){
     if(t)h+='<li class="'+(i===idx?'cur':i<idx?'done':'')+'"><span class="ord">'+(i+1)+'</span><span><b>Team '+id+'</b><small>'+(t.card?esc(SCEN[t.card].name):'No card')+'. Weeks: '+t.path.join(' \u2192 ')+'</small></span><span class="st">'+(i===idx?'Now pitching':i<idx?'Done':'Up next')+'</span></li>';
     else h+='<li class="vacant"><span class="ord">'+(i+1)+'</span><span>Not selected yet</span><span></span></li>'}
   $('#slots').innerHTML=h;
+  // The story of the team that is pitching now: what happened each week and what it chose. Results stay for the debrief.
+  var rc=$('#pitchRecap'),ct=cur?teamById(cur):null;rc.hidden=!ct;
+  if(ct)rc.innerHTML='<h4>Team '+ct.id+': four weeks<small>'+(ct.card?esc(SCEN[ct.card].name)+', '+SCEN[ct.card].range+' extra orders a day':'No card')+'</small></h4><table>'+
+    ct.path.map(function(c,i){return '<tr><td>Week '+(i+1)+'</td><td>'+esc(STORY[i])+'</td><td>'+c+': '+esc(OPT[c].title)+(i===1?' (Round 1)':'')+'</td></tr>'}).join('')+'</table>';
   $('#pitchChips').innerHTML=active().map(function(t){var p=L.indexOf(t.id);return '<button type="button" class="tchip'+(p>=0?' sel':'')+'" data-pitch-team="'+t.id+'" aria-pressed="'+(p>=0?'true':'false')+'" title="'+t.path.join(' \u2192 ')+'">Team '+t.id+' <small class="num">'+t.path.join('')+'</small>'+(p>=0?' <b>#'+(p+1)+'</b>':'')+'</button>'}).join('');
   $('#pNext').disabled=!(idx<L.length-1);
   $('#pSound').setAttribute('aria-pressed',sound?'true':'false');$('#pSound span').textContent=sound?'Sound on':'Sound off';

@@ -16,6 +16,8 @@
   };
 
   // What changes at the start of rounds 2 to 4. Each round is one week at the café.
+  // One line per week for the pitch recap: what happened that week.
+  window.CAFE_STORY = ['MoMo\u2019s offer at a 1% fee. Demand unknown.', 'Market card dealt. MoMo is faster at rush hour.', 'The fee rose to 2% after teams decided.', 'Bank QR is instant too. The fee stays 2%.'];
   window.CAFE_NEWS = {
     r2: { flash: 'MARKET UPDATE!', short: 'rush hour and market card', host: 'Morning rush: with bank QR, staff check each transfer before handing over the drink. MoMo confirms every payment instantly, so the queue moves faster.', phone: 'Rush hour: MoMo payments confirm instantly, so the morning queue moves faster than with bank QR.' },
     r3: { flash: 'FEE UPDATE', short: 'fee rises to 2%', host: 'Update from MoMo: the 1% fee was a launch rate. From this week the fee is 2% on every order paid through MoMo.', phone: 'The 1% fee was a launch rate. From this week MoMo charges 2% on every MoMo order.' },

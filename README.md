@@ -126,7 +126,7 @@ Chạy server trên máy thử, một trang host và các điện thoại giả 
 | Round 2: chỉ host bốc thẻ; đội chỉ chốt sau khi có thẻ; nhu cầu thật nằm trong khoảng của thẻ và không lộ ra; đội đã chạy thử thấy nhu cầu thật của mình | Đạt |
 | Đội không chốt thì giữ quyết định tuần trước | Đạt |
 | Round 3 và 4: tin mới hiện trên cả hai màn hình, phí đổi thành 2%, đồng hồ tự chạy | Đạt |
-| Pitch: thứ tự pitch, đồng hồ 60 giây khớp, bốn quyết định của đội làm ghi chú | Đạt |
+| Pitch: thứ tự pitch, đồng hồ 60 giây khớp; điện thoại của mọi đội có bảng tóm tắt bốn tuần (tình huống, lựa chọn, kết quả); màn hình host hiện tình huống và lựa chọn từng tuần của đội đang pitch, không hiện kết quả | Đạt |
 | Đóng round nào thì đội thấy kết quả tuần đó trên điện thoại; trước Debrief không lộ công thức, điểm hòa vốn và nhu cầu thật; màn hình host không hiện kết quả | Đạt |
 | Debrief: kết quả ẩn tới khi host bấm Reveal; số trên host và điện thoại khớp với cách tính ở trên; không xếp hạng, không câu hỏi | Đạt |
 | Tải lại trang và tắt/bật lại server giữa ván: giữ nguyên bước, thẻ, quyết định, kết quả | Đạt |
