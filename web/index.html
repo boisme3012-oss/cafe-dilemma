@@ -217,7 +217,7 @@ table.wk{width:100%;border-collapse:collapse;font-size:.95rem}table.wk th{font-s
 
   <section class="view" id="v-pitch" hidden>
     <p class="kicker">Pitching arena</p>
-    <div class="panel pitchnow"><span id="p4Label">Now pitching</span><b class="num" id="p4Team"></b><span class="pc num" id="p4Clock"></span></div>
+    <div class="panel pitchnow"><span id="p4Label">Now sharing</span><b class="num" id="p4Team"></b><span class="pc num" id="p4Clock"></span></div>
     <p class="nextstep" id="p4You"></p>
     <ol class="pitchlist" id="p4List"></ol>
     <div class="panel notes" id="p4Notes" hidden><h2>Your team's four weeks: use them in your pitch</h2><dl id="p4Sheet"></dl></div>
@@ -372,7 +372,7 @@ function renderRound(s){
 function renderPitch(s){
   var P=s.pitch,cur=P.current,pos=P.lineup.indexOf(s.team.id);
   $('#p4Team').textContent=cur?'Team '+cur:'Getting ready';
-  $('#p4Label').textContent=cur?'Now pitching':'Pitching arena';
+  $('#p4Label').textContent=cur?'Now sharing':'Pitching arena';
   $('#p4You').textContent=!P.lineup.length?'The host is choosing the teams.'
     :pos<0?'Your team is not pitching. Listen and compare.'
     :cur===s.team.id?'Your team is up now.'

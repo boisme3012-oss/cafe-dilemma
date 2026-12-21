@@ -432,7 +432,7 @@ dialog dl.sheetd{display:grid;gap:.5rem;margin:.6rem 0}dialog dl.sheetd dt{font-
 
   <section class="view" id="h-pitch" hidden>
     <div class="arena">
-      <div class="arena-head"><div><p class="kicker">After week 4</p><h2>Pitching arena</h2></div><p class="nowteam">Now pitching<b class="num" id="pitchTeam">Team –</b></p></div>
+      <div class="arena-head"><div><p class="kicker">After week 4</p><h2>Pitching arena</h2></div><p class="nowteam">Now sharing<b class="num" id="pitchTeam">Team –</b></p></div>
       <div class="ring" id="ring"><svg viewBox="0 0 220 220" aria-hidden="true"><circle class="trk" cx="110" cy="110" r="100"/><circle class="prg" id="ringPrg" cx="110" cy="110" r="100" stroke-dasharray="628.32" stroke-dashoffset="0"/></svg><output class="num" id="pitchClock" aria-label="Pitch timer, seconds left">60</output></div>
       <div class="pctl">
         <button class="btn primary" id="pStart" type="button"><svg class="ic"><use href="#i-play"/></svg>Start</button>
@@ -702,7 +702,7 @@ function renderPitch(){
   $('#pitchTeam').textContent=cur?'Team '+cur:'Team \u2013';
   var h='';
   for(var i=0;i<4;i++){var id=L[i],t=id?teamById(id):null;
-    if(t)h+='<li class="'+(i===idx?'cur':i<idx?'done':'')+'" data-slot="'+i+'" role="button" tabindex="0" aria-label="Put Team '+id+' on stage"><span class="ord">'+(i+1)+'</span><span><b>Team '+id+'</b><small>'+(t.card?esc(SCEN[t.card].name):'No card')+'. Weeks: '+t.path.join(' \u2192 ')+'</small></span><span class="st">'+(i===idx?'Now pitching':i<idx?'Done':'Up next')+'<button type="button" class="rm" data-slot-rm="'+id+'" aria-label="Remove Team '+id+' from the pitching list">\u00d7</button></span></li>';
+    if(t)h+='<li class="'+(i===idx?'cur':i<idx?'done':'')+'" data-slot="'+i+'" role="button" tabindex="0" aria-label="Put Team '+id+' on stage"><span class="ord">'+(i+1)+'</span><span><b>Team '+id+'</b><small>'+(t.card?esc(SCEN[t.card].name):'No card')+'. Weeks: '+t.path.join(' \u2192 ')+'</small></span><span class="st">'+(i===idx?'Now sharing':i<idx?'Done':'Up next')+'<button type="button" class="rm" data-slot-rm="'+id+'" aria-label="Remove Team '+id+' from the pitching list">\u00d7</button></span></li>';
     else h+='<li class="vacant" data-slot-add role="button" tabindex="0"><span class="ord">'+(i+1)+'</span><span>Add a team</span><span></span></li>'}
   $('#slots').innerHTML=h;
   // The story of the team that is pitching now: what happened each week and what it chose. Results stay for the debrief.
